@@ -1450,14 +1450,14 @@ msgstr ""
 
 #: ../../co2_ir/ir_spectrum.rst:483
 msgid ""
-"今回の計算は、原子核を古典的に扱った、3原子の分子1個・800 fsの計算です。\\ "
-"零点振動などの量子効果は含まれず、熱平衡の統計平均でもありません。\\ 得られた振動数や強度は、この条件での計算結果として読んでください。"
+"今回は、原子核を古典的に扱い、3原子からなる分子1個の運動を800 fsにわたって追いました。\\ "
+"この計算には零点振動などの量子効果は含まれておらず、熱平衡での統計平均を求めたものでもありません。\\ 振動数と赤外強度は、このモデルと計算条件で得られた値です。"
 msgstr ""
-"These calculations followed one three-atom molecule for 800 fs and "
-"treated the nuclei classically. \\ They omit quantum effects such as "
-"zero-point vibration and do not provide a statistical average at thermal "
-"equilibrium. \\ Interpret the frequencies and intensities as results "
-"under these specific conditions."
+"In this work, we treated the nuclei classically and followed the motion of one three-"
+"atom molecule for 800 fs. These calculations do not include quantum effects such as "
+"zero-point vibration, nor do they provide an equilibrium statistical average. The "
+"frequencies and infrared intensities are values obtained under this model and these "
+"calculation conditions."
 
 #: ../../co2_ir/ir_spectrum.rst:488
 msgid "参考文献"

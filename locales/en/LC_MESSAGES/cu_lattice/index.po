@@ -24,11 +24,13 @@ msgid "Cuの格子定数とエネルギー曲線"
 msgstr "Lattice Constant and Energy Curve of Cu"
 
 #: ../../cu_lattice/index.rst:4
-msgid "fcc Cuの格子定数を、エネルギー曲線への状態方程式の当てはめと、応力を使う格子定数最適化（vc-relax）で求め、結果を比較します。"
+msgid ""
+"fcc Cuの格子定数を、全エネルギー曲線に状態方程式を当てはめる方法と、応力から格子を最適化する方法（vc-relax）で求めます。 "
+"両手法で得られた格子定数を比較します。"
 msgstr ""
-"We calculate the lattice constant of fcc Cu by fitting an equation of "
-"state to the energy curve and by lattice constant optimization using "
-"stress (vc-relax), and compare the results."
+"We obtain the lattice constant of fcc Cu by fitting an equation of state to the total"
+" energy curve and by relaxing the lattice using the calculated stress (vc-relax). We "
+"compare the lattice constants obtained by both methods."
 
 #: ../../cu_lattice/index.rst:8
 msgid ":doc:`計算結果を読む <lattice_constant>`"

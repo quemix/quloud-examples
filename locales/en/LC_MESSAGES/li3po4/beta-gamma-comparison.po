@@ -25,17 +25,16 @@ msgstr "Crystal Structures of the β and γ Phases"
 
 #: ../../li3po4/beta-gamma-comparison.rst:6
 msgid ""
-"CHGNetで最適化したLi₃PO₄の結晶構造は、文献DFT-PBEの結果にどの程度近いでしょうか。\\ 式量当たりの体積は、β相"
-"・γ相とも文献DFT-PBEの値と0.1%以内で一致しました。\\ "
-"実験値を基準とした格子定数の平均相対誤差も、CHGNetの1.19%・1.23%に対し、文献DFT-"
-"PBEでは1.17%・1.21%と同程度でした。"
+"CHGNetで最適化したLi₃PO₄の結晶構造は、文献DFT-PBEの結果にどの程度近いでしょうか。\\ β相とγ相をそれぞれ最適化し、式量あたりの体積を求めました。 "
+"両相とも、体積は文献DFT-PBEの値と0.1%以内で一致しました。\\ 一方、格子定数は実験値を基準に比較しました。 "
+"平均相対誤差は、CHGNetの1.19%・1.23%に対し、文献DFT-PBEでは1.17%・1.21%と同程度でした。"
 msgstr ""
-"How closely do the Li₃PO₄ crystal structures optimized with CHGNet agree "
-"with the results of DFT-PBE (Li et al.)? \\ In both the β and γ phases, "
-"the volumes per formula unit agreed with DFT-PBE (Li et al.) to within "
-"0.1%. \\ The mean relative errors in the lattice constants compared with "
-"the experimental values were also similar: 1.19% and 1.23% for CHGNet, "
-"compared with 1.17% and 1.21% for DFT-PBE (Li et al.)."
+"How close is the crystal structure of Li₃PO₄ optimized with CHGNet to the literature "
+"DFT-PBE result? We optimized the β and γ phases separately and obtained the volume "
+"per formula unit. In both phases, the volumes agreed with the literature DFT-PBE "
+"values within 0.1%. Meanwhile, we compared lattice constants against experimental "
+"values. The mean relative errors were 1.19% and 1.23% for CHGNet, comparable to 1.17%"
+" and 1.21% for the literature DFT-PBE."
 
 #: ../../li3po4/beta-gamma-comparison.rst:11
 #: ../../li3po4/beta-gamma-comparison.rst:19

@@ -105,11 +105,13 @@ msgstr ""
 "either method, the occupations are 0 or 2, so the results are unchanged."
 
 #: ../../co2_ir/reproduction.rst:25
-msgid "各計算の所要時間は、構造最適化が数分、静的計算が1点あたり1分程度、CPMDが1本あたり約1時間（WSL2）、BOMDが1本あたり45〜50分（EC2）でした。"
+msgid ""
+"構造最適化には数分、静的計算には1点あたり1分程度かかりました。 "
+"時間発展の計算は、CPMDが1本あたり約1時間（WSL2）、BOMDが1本あたり45〜50分（EC2）でした。"
 msgstr ""
-"Geometry optimization took several minutes, static calculations took "
-"about 1 minute per point, CPMD took about 1 hour per run (WSL2), and BOMD"
-" took 45–50 minutes per run (EC2)."
+"Geometry optimization took several minutes, and static calculations took about 1 "
+"minute per point. For time-evolution calculations, CPMD took about 1 hour per run "
+"(WSL2), and BOMD took 45–50 minutes per run (EC2)."
 
 #: ../../co2_ir/reproduction.rst:28
 msgid "配布ファイル"

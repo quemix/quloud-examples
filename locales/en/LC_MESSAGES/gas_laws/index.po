@@ -26,12 +26,13 @@ msgstr "Gas Volume at Standard Temperature and Pressure (0 °C, 1 atm)"
 #: ../../gas_laws/index.rst:5
 msgid ""
 "「0 ℃、1気圧で気体1 molは約22.4 L」という関係を、\\ 小さな計算セルに入れた気体の運動と圧力から調べます。\\ "
-"第1回ではArの体積を変え、第2回では分子の種類を変えて比較します。"
+"第1回ではArの体積を変え、圧力との関係から所定の圧力でのモル体積を見積もります。 第2回では気体の種類を変え、分子の速さと圧力を比べます。"
 msgstr ""
-"At 0 °C and 1 atm, one mole of gas occupies about 22.4 L. \\ We examine "
-"this relationship through the motion and pressure of a gas in a small "
-"simulation cell. \\ In Part 1, we vary the volume of Ar. In Part 2, we "
-"compare different gas species."
+"At 0 °C and 1 atm, 1 mol of gas occupies about 22.4 L. We examine this relationship "
+"using the motion and pressure of a gas in a small simulation cell. In Part 1, we vary"
+" the volume of Ar and estimate the molar volume at a given pressure from the "
+"resulting pressure–volume relation. In Part 2, we vary the gas species and compare "
+"molecular speeds and pressures."
 
 #: ../../gas_laws/index.rst:11
 msgid ":doc:`第1回 気体1 molはなぜ22.4 Lなのか？ <argon_molar_volume>`"

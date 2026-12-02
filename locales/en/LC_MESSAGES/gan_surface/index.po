@@ -24,10 +24,11 @@ msgid "GaN(0001)の表面相図"
 msgstr "GaN(0001) Surface Phase Diagram"
 
 #: ../../gan_surface/index.rst:4
-msgid "温度や分圧を変えたときに、GaN(0001)表面のどの構造が安定になるかを調べます。"
+msgid "成長温度や原料ガスの分圧を変えると、GaN(0001)表面で安定な構造はどう変わるのでしょうか。 キャリアガスの違いにも注目して調べます。"
 msgstr ""
-"We examine which GaN(0001) surface structures are stable as the "
-"temperature and partial pressures change."
+"How do the stable structures on a GaN(0001) surface change when you vary the growth "
+"temperature and the partial pressures of the source gases? We also examine how the "
+"choice of carrier gas affects the result."
 
 #: ../../gan_surface/index.rst:8
 msgid ":doc:`計算結果を読む <phase_diagram>`"

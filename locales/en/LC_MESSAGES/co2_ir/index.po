@@ -25,14 +25,15 @@ msgstr "Infrared Spectrum of CO₂"
 
 #: ../../co2_ir/index.rst:4
 msgid ""
-"第一原理分子動力学で計算したCO₂分子の双極子モーメントの時間変化から、どの振動が赤外スペクトルに現れ、どの振動が現れないかを調べます。\\ "
-"得られた振動数と赤外強度は、2つの計算手法（CPMDとBOMD）の間で比べ、実験値とも比べます。"
+"第一原理分子動力学で、CO₂ 分子の双極子モーメントが時間とともにどう変わるかを計算します。\\ "
+"その変化をもとに、赤外スペクトルに現れる振動と現れない振動を調べます。\\ "
+"得られた振動数と赤外強度は、2つの手法（CPMDとBOMD）で得た値を比較し、実験値とも照らし合わせます。"
 msgstr ""
-"From the time evolution of the dipole moment of a CO₂ molecule calculated"
-" with first-principles molecular dynamics, we determine which vibrations "
-"appear in the infrared spectrum and which do not. \\ We compare the "
-"resulting frequencies and IR intensities between two calculation methods "
-"(CPMD and BOMD) and also with experimental values."
+"Using first-principles molecular dynamics, we calculate how the dipole moment of a "
+"CO₂ molecule changes over time. Based on those changes, we examine which vibrations "
+"appear in the infrared spectrum and which do not. For the resulting frequencies and "
+"infrared intensities, we compare values obtained with two methods (CPMD and BOMD) and"
+" also check them against experimental values."
 
 #: ../../co2_ir/index.rst:9
 msgid ":doc:`計算結果を読む <ir_spectrum>`"

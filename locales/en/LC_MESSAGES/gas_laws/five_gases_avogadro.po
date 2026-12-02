@@ -35,13 +35,13 @@ msgstr ""
 
 #: ../../gas_laws/five_gases_avogadro.rst:9
 msgid ""
-"前回の :doc:`argon_molar_volume` では、Arの体積を変えて圧力を調べました。\\ "
-"今回はセルの大きさと分子数をそろえ、気体の種類だけを変えて、分子の速さと圧力を比べてみましょう。"
+"前回の :doc:`argon_molar_volume` では、Arの体積を変えて圧力を調べました。\\ 今回はセルの大きさと分子数をそろえ、気体の種類だけを変えます。"
+" そのとき、分子の重心の速さと気体の圧力に、どんな違いが出るかを比べます。"
 msgstr ""
-"In the previous part, :doc:`argon_molar_volume`, we examined how pressure"
-" changes with the volume of Ar. \\ Here we keep the cell size and number "
-"of molecules the same and vary only the gas species to compare molecular "
-"speeds and pressures."
+"In the previous part (:doc:`argon_molar_volume`), we examined pressure by varying the"
+" volume of Ar. Here, we keep the cell size and number of molecules the same and vary "
+"only the gas species. We then compare the molecular center-of-mass speeds and gas "
+"pressures."
 
 #: ../../gas_laws/five_gases_avogadro.rst:13
 msgid "計算対象と計算条件"

@@ -258,13 +258,13 @@ msgstr ""
 
 #: ../../hydrogen_chain/band_formation.rst:99
 msgid ""
-"原子数が少ないうちは準位がまばらですが、 :math:`N` = 32、64になると点が1本の滑らかな曲線を描きます。\\ "
-"たしかに、分子軌道の集まりからバンド状のエネルギースペクトルが生まれる様子が、\\ 数値実験として直接確認できました。"
+"原子数が少ないうちは準位がまばらですが、 :math:`N` = 32、64になると、準位を示す点が1本の滑らかな曲線に沿って密集します。\\ "
+"これは、端のある有限鎖でも分子軌道準位の集まりがバンド状に見えてくることを示した結果で、周期結晶のバンドそのものではありません。"
 msgstr ""
-"For small numbers of atoms, the levels are sparse, but at :math:`N` = 32 "
-"and 64 the points trace a smooth curve. \\ This numerical experiment "
-"indeed shows directly how a band-like energy spectrum \\ emerges from a "
-"collection of molecular orbitals."
+"For small numbers of atoms, the levels are sparse, but at :math:`N` = 32 and 64, the "
+"points representing the energy levels cluster along a single smooth curve. Even a "
+"finite chain with ends can thus have a band-like spectrum of molecular orbital "
+"levels. These levels are distinct from the bands of a periodic crystal."
 
 #: ../../hydrogen_chain/band_formation.rst:103
 msgid ""

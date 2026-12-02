@@ -24,10 +24,10 @@ msgid "Cu・Siのk点サンプリングと収束"
 msgstr "k-Point Sampling and Convergence for Cu and Si"
 
 #: ../../kpoints/index.rst:6
-msgid "k点を増やしたときのエネルギーや圧力の収束を、金属Cuと半導体Siで比較します。"
+msgid "金属Cuと半導体Siを対象に、k点メッシュを細かくすると全エネルギー、エネルギー差、圧力がどう収束するかを比べます。"
 msgstr ""
-"We compare how energy and pressure converge as the number of k-points "
-"increases for metallic Cu and semiconducting Si."
+"For metallic Cu and semiconducting Si, we compare how the total energy, energy "
+"differences, and pressure converge as the k-point mesh is refined."
 
 #: ../../kpoints/index.rst:10
 msgid ":doc:`計算結果を読む <kpoint_convergence>`"

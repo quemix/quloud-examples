@@ -105,14 +105,16 @@ msgid "文献との比較"
 msgstr "Comparison with the Literature"
 
 #: ../../li3po4/large-structure-rdf.rst:48
-msgid "本計算の組成から求めたLi/P比は、125原子モデルで2.875、ほかの3つで約2.906です。文献が模した薄膜の実測値（約2.9）に近く、125、503、1006原子モデルは文献と組成・原子数がそろっています。溶融・急冷の履歴もそろっているかは確認が必要です。"
+msgid ""
+"本計算の組成から求めたLi/P比は、125原子モデルで2.875、ほかの3つで約2.906です。 いずれも、文献が模した薄膜の実測値（約2.9）に近い比です。 "
+"125、503、1006原子モデルでは文献と組成・原子数がそろっています。 一方、溶融・急冷の履歴までそろっているかは、別途確認が必要です。"
 msgstr ""
-"The Li/P ratios calculated from the compositions in this work are 2.875 "
-"for the 125-atom model and about 2.906 for the other three. These are "
-"close to the measured ratio (about 2.9) of the thin film modeled by Li et"
-" al. The 125-, 503-, and 1006-atom models match those of Li et al. in "
-"composition and atom count. We still need to check whether the melt-"
-"quench histories match."
+"The Li/P ratios obtained from the compositions in this calculation are 2.875 for the "
+"125-atom model and about 2.906 for the other three. All of them are close to the "
+"measured ratio (about 2.9) of the thin film modeled in the literature. In the 125-, "
+"503-, and 1006-atom models, the composition and atom count match those in the "
+"literature. On the other hand, we have not established whether the melt-quench "
+"histories also match."
 
 #: ../../li3po4/large-structure-rdf.rst:50
 msgid ""

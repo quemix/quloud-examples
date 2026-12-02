@@ -64,10 +64,10 @@ msgid "計算環境"
 msgstr "Computing Environment"
 
 #: ../../gan_surface/reproduction.rst:20
-msgid "記事の計算は、Quloudと同じ計算コードを使い、Quloudの外で実行したものです。"
+msgid "記事の計算にはQuloudと同じ計算コードを使いましたが、実行したのはQuloudの外部環境です。"
 msgstr ""
-"We ran the calculations for the article outside Quloud using the same "
-"calculation codes that Quloud uses."
+"The calculations for the article used the same calculation codes as Quloud, but were "
+"executed in an environment outside Quloud."
 
 #: ../../gan_surface/reproduction.rst:27
 msgid "計算"

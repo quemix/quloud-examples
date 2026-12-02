@@ -35,13 +35,12 @@ msgstr ""
 
 #: ../../gas_laws/argon_molar_volume.rst:9
 msgid ""
-"ここではアルゴン（Ar）原子を1,000個だけ用意し、箱の大きさを変えたときの圧力を計算します。\\ "
-"その結果から、1気圧に対応するモル体積を求めてみましょう。\\ 使うのは、原子の運動を追う分子動力学（MD）という方法です。"
+"アルゴン（Ar）原子1,000個の運動を、分子動力学（MD）で追います。\\ "
+"箱の大きさを変えるたびに圧力を計算し、その結果を使って、1気圧に対応するモル体積を見積もります。"
 msgstr ""
-"We use just 1,000 argon (Ar) atoms to calculate the pressure at different"
-" box sizes. \\ Let’s use those results to find the molar volume at 1 atm."
-" \\ The method is molecular dynamics (MD), which tracks the motion of the"
-" atoms."
+"We track the motion of 1,000 argon (Ar) atoms using molecular dynamics (MD). Each "
+"time we change the box size, we calculate the pressure and use those results to "
+"estimate the molar volume corresponding to 1 atm."
 
 #: ../../gas_laws/argon_molar_volume.rst:14
 msgid "計算対象と計算条件"
