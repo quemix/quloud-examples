@@ -25,7 +25,7 @@ k点メッシュを細かくしながら、全エネルギー、格子定数を�
 k点メッシュ
 ===========
 
-結晶の全エネルギーや電子密度を求めるには、各バンド・各波数 :math:`\boldsymbol{k}` の状態からの寄与を占有数で重み付けて、ブリルアンゾーン（BZ）全体にわたって積分する必要があります。\
+結晶の全エネルギーや電子密度を求めるには、各バンド・各波数 :math:`\boldsymbol{k}` の状態からの寄与を\ `占有数 <https://technical-notes.quemix.com/solid/fermi_level_and_occupation.html>`__\ で重み付けて、\ `ブリルアンゾーン（BZ） <https://technical-notes.quemix.com/solid/brillouinzone.html#first-brillouin-zone>`__\ 全体にわたって積分する必要があります。\
 実際の計算では、この積分を、BZを規則正しく覆う有限個のk点、つまり **k点メッシュ** での値の平均で近似します。
 
 .. math::
@@ -39,11 +39,11 @@ k点メッシュ
 
 :math:`\Omega_\mathrm{BZ}` はBZの体積、 :math:`n` はBZを各方向に等分する数です。\
 今回は、 :math:`\Gamma` 点を含む（オフセットなしの） :math:`n\times n\times n` メッシュを使います。\
-最後の形は、対称性で等価な点をまとめた既約k点 :math:`\boldsymbol{k}_i` と重み :math:`w_i` による和です（ :numref:`{number}節 <sec-kp-irreducible>` ）。
+最後の形は、対称性で等価な点をまとめた\ `既約k点 <https://technical-notes.quemix.com/solid/irreducible_kpoints.html>`__ :math:`\boldsymbol{k}_i` と重み :math:`w_i` による和です（ :numref:`{number}節 <sec-kp-irreducible>` ）。
 
 和で積分を近似する精度は、被積分関数 :math:`A(\boldsymbol{k})` がどれだけ滑らかかで決まります。\
 半導体・絶縁体では、占有バンドがBZ全体で占有されたままなので被積分関数は滑らかで、和は :math:`n` とともに指数関数的に速く収束するはずです。\
-金属では、フェルミ面を境に占有数が1から0へ飛ぶため、被積分関数に段差があり、収束は遅く、誤差は符号を変えながら減ると予想されます。\
+金属では、\ `フェルミ面 <https://technical-notes.quemix.com/solid/fermi_level_and_occupation.html#fermi-surface>`__\ を境に占有数が1から0へ飛ぶため、被積分関数に段差があり、収束は遅く、誤差は符号を変えながら減ると予想されます。\
 この段差を扱うために、占有数をなめらかにする **スメアリング** や、段差を含んだまま積分を近似する **テトラヘドロン法** が使われます。
 
 許されるk点が結晶の周期性からどう決まるかは技術ノートの\ `ブロッホの定理と周期境界条件 <https://technical-notes.quemix.com/solid/blochstheorem.html#pbc-wavevector-count>`__\ に、等間隔の点の和の誤差が何で決まるかは\ `k点メッシュと積分誤差 <https://technical-notes.quemix.com/solid/kpoint_sampling.html>`__\ に、スメアリングとテトラヘドロン法の考え方は\ `金属のブリルアンゾーン積分 <https://technical-notes.quemix.com/solid/metal_bz_integration.html>`__\ にまとめました。\
@@ -53,12 +53,12 @@ k点メッシュ
 ==================
 
 計算するのは、面心立方（fcc）構造のCuと、ダイヤモンド構造のSiです。\
-どちらも原始胞（Cuは1原子、Siは2原子）を使います。\
+どちらも\ `原始胞 <https://technical-notes.quemix.com/solid/lattice.html#lattice-unit-cells>`__\ （Cuは1原子、Siは2原子）を使います。\
 原始胞は、3辺の長さが立方晶の格子定数 :math:`a` の :math:`1/\sqrt{2}` で、辺のなす角がすべて60°のセルです。\
 以下では、格子の大きさを立方晶の格子定数 :math:`a` で表します。
 
 格子定数は、Cuが3.60、3.64、3.68 Å、Siが5.42、5.47、5.52 Åの3通りです。\
-いずれもPBE汎関数で求まる格子定数の付近の値で、格子定数を変えたときのエネルギー差と圧力も調べるために3通り用意しました。\
+いずれも\ `PBE汎関数 <https://technical-notes.quemix.com/electronic/exchange_correlation.html#exchange-correlation-functional>`__\ で求まる格子定数の付近の値で、格子定数を変えたときのエネルギー差と圧力も調べるために3通り用意しました。\
 k点メッシュは、BZを各方向に :math:`n` 等分した :math:`n\times n\times n` のメッシュで、 :math:`n` を変えて計算します。\
 計算は平面波基底の第一原理計算コードQuantum ESPRESSO（QE） [1]_ [2]_ で行い、条件を :numref:`tab-kp-conditions` にまとめました。
 
@@ -76,7 +76,7 @@ k点メッシュは、BZを各方向に :math:`n` 等分した :math:`n\times n\
    * - 交換相関汎関数
      - PBE [3]_
      - 同左
-   * - 擬ポテンシャル
+   * - `擬ポテンシャル <https://technical-notes.quemix.com/electronic/pseudopotential_basis.html>`__
      - PAW（pslibrary 1.0.0 [4]_ ）
      - 同左
    * - セル
@@ -85,7 +85,7 @@ k点メッシュは、BZを各方向に :math:`n` 等分した :math:`n\times n\
    * - 格子定数 :math:`a`
      - 3.60、3.64、3.68 Å
      - 5.42、5.47、5.52 Å
-   * - カットオフエネルギー
+   * - `カットオフエネルギー <https://technical-notes.quemix.com/electronic/pseudopotential_basis.html#basis-set-cutoff>`__
      - 波動関数 60 Ry、電荷密度 600 Ry
      - 同左
    * - k点メッシュ :math:`n`
@@ -116,7 +116,7 @@ SCFの収束閾値を :math:`10^{-12}` Ryと厳しくしているのは、圧力
 
 結晶に対称性があると、全エネルギーのようなスカラー量の被積分関数は、対称操作で互いに移り合うk点で等しくなります。\
 そこで、メッシュの点を対称操作で移り合う組に分け、各組から1点（既約k点）だけを計算して、組の点の数に比例する重み :math:`w_i` をかけて足します（式 :eq:`kp-bz-average` の最後の形）。\
-fccのCuとダイヤモンド構造のSiは、どちらも48個の対称操作を持つ立方晶の点群に属します。\
+fccのCuとダイヤモンド構造のSiは、どちらも48個の\ `対称操作 <https://technical-notes.quemix.com/solid/symmetry_operations.html>`__\ を持つ立方晶の\ `点群 <https://technical-notes.quemix.com/solid/point_and_space_groups.html#crystal-point-group>`__\ に属します。\
 :numref:`tab-kp-irreducible-4` は、Cuの :math:`4\times4\times4` メッシュ（64点）を、QEが8個の既約k点にまとめた結果です。
 
 .. list-table:: Cuの :math:`4\times4\times4` メッシュの既約k点（QEの出力から）
@@ -162,7 +162,7 @@ fccのCuとダイヤモンド構造のSiは、どちらも48個の対称操作�
      - 0.0938
 
 重みは、同等な点の数を全点数64で割ったものです（QEの出力の ``wk`` は、スピンの縮退を含めて合計が2になるように書かれているので、表では2で割っています）。\
-L点が4点、X点が3点と少なく見えるのは、BZの境界の点は逆格子ベクトルだけずれた点と同じ点なので、メッシュの中では重複して数えないためです。
+L点が4点、X点が3点と少なく見えるのは、\ `BZの境界の点 <https://technical-notes.quemix.com/solid/brillouinzone.html#zone-boundary>`__\ は逆格子ベクトルだけずれた点と同じ点なので、メッシュの中では重複して数えないためです。
 
 メッシュを細かくしたときの既約k点の数と計算時間を :numref:`tab-kp-count` に示します。\
 既約k点の数は、 :math:`16^3` ではメッシュの点の数 :math:`n^3` の約1/28、 :math:`24^3` 以上では約1/30〜1/40です。\
@@ -261,7 +261,7 @@ Quloudの「k グリッド」の既定値は4です。\
 ==============
 
 金属の計算では、占有数の段差をならすために、占有数を幅 :math:`\sigma` のなめらかな関数に置き換えます（スメアリング）。\
-このとき自己無撞着に最小化されるのは、内部エネルギー :math:`U` から「スメアリングによるエントロピーの項」 :math:`TS` を引いた自由エネルギー :math:`F = U - TS` です。\
+このとき自己無撞着に最小化されるのは、内部エネルギー :math:`U` から「スメアリングによるエントロピーの項」 :math:`TS` を引いた\ `自由エネルギー <https://technical-notes.quemix.com/solid/metal_bz_integration.html#smearing-and-free-energy>`__ :math:`F = U - TS` です。\
 スメアリングの関数の種類と :math:`F` の性質は、技術ノートの\ `金属のブリルアンゾーン積分 <https://technical-notes.quemix.com/solid/metal_bz_integration.html#smearing>`__\ で説明しています。\
 QEの出力では、 ``!`` で始まる行の ``total energy`` が :math:`F` 、 ``smearing contrib. (-TS)`` が :math:`-TS` 、 ``internal energy E=F+TS`` が :math:`U` です。\
 :math:`\sigma \to 0` で、 :math:`F` も :math:`U` も、スメアリングのない本来の全エネルギーに近づきます（この極限の値は、 :numref:`{number}節 <sec-kp-tetra>` でテトラヘドロン法を使って確かめます）。
@@ -353,7 +353,7 @@ MVスメアリングでは、 :math:`\sigma \to 0` の値に近いのは :math:`
 右の図の圧力の :math:`32^3` の値からのずれは、 :math:`12^3` 〜 :math:`20^3` で −0.6〜+0.7 kbarの範囲で振れ、 :math:`24^3` で0.2 kbar以内に収まります。\
 3つの格子定数で、振れ方がほぼそろっていることにも注目してください。\
 圧力の誤差は、エネルギー差の誤差と同じく、近い格子定数でほぼ共通です。\
-ただし、圧力が0になる格子定数を求めるときは、2つの計算の差をとらないので、この共通の誤差は打ち消されずに残り、求まる格子定数をずらします。\
+ただし、\ `圧力が0になる格子定数 <https://technical-notes.quemix.com/electronic/structure_optimization.html#variable-cell-optimization>`__\ を求めるときは、2つの計算の差をとらないので、この共通の誤差は打ち消されずに残り、求まる格子定数をずらします。\
 3.60 Åと3.68 Åの圧力の差から、圧力の格子定数による変化は約1100 kbar/Åです（ :math:`32^3` ）。\
 圧力の誤差1 kbarは、格子定数の約0.001 Åのずれに相当します。
 
@@ -366,7 +366,7 @@ Siでは、エネルギー差も圧力も速く収束します。\
 ========================
 
 ここまでのCuの計算は、すべてスメアリングを使っていました。\
-ここでは、スメアリングを使わない **テトラヘドロン法** で同じ計算を行い、スメアリング幅0の極限の全エネルギーと、収束に必要なメッシュ、計算時間をスメアリングと比べます。\
+ここでは、スメアリングを使わない **テトラヘドロン法** で同じ計算を行い、\ `スメアリング幅0の極限 <https://technical-notes.quemix.com/solid/metal_bz_integration.html#zero-smearing-limit>`__\ の全エネルギーと、収束に必要なメッシュ、計算時間をスメアリングと比べます。\
 テトラヘドロン法は、メッシュの点を頂点とする四面体でBZを埋め、その中でバンドのエネルギーを線形に補間して、占有数の段差を含んだまま積分する方法です（技術ノートの\ `金属のブリルアンゾーン積分 <https://technical-notes.quemix.com/solid/metal_bz_integration.html#tetrahedron-method>`__）。\
 線形補間の誤差を補正したBlöchlらの方法 [6]_ と、補間を改良した最適化テトラヘドロン法 [7]_ の2つを使います。\
 QEでは、入力の ``occupations`` を ``'tetrahedra'`` （Blöchlの方法）または ``'tetrahedra_opt'`` （最適化テトラヘドロン法）にすると使えます。\
@@ -396,7 +396,7 @@ MV 0.02 Ryの :math:`F` は、 :math:`48^3` でこの値より0.12 meV/atom高�
 **圧力（右）。** 最適化テトラヘドロン法の圧力は、 :math:`14^3` で −11.55 kbar、 :math:`24^3` 以降は −11.68 kbarで変わりません。\
 Blöchlの方法の圧力は、 :math:`8^3` の −12.57 kbarから :math:`48^3` の −11.73 kbarまで一方向にゆっくり変わり、 :math:`32^3` でもまだ0.08 kbar動いています。\
 QEは、テトラヘドロン法で力や応力を計算すると、推奨しないという警告（ ``BEWARE: stress calculation with tetrahedra (not recommanded)`` ）を出力します。\
-Blöchlの補正を加えたエネルギーは変分的でないため、そこから求めた応力は、スメアリングの場合ほど信頼できません。\
+`Blöchlの補正 <https://technical-notes.quemix.com/solid/metal_bz_integration.html#tetrahedron-corrections>`__\ を加えたエネルギーは変分的でないため、そこから求めた応力は、スメアリングの場合ほど信頼できません。\
 それでも、最も細かいメッシュでの圧力は、MV 0.02 Ryが −11.71、Blöchlの方法が −11.73、最適化テトラヘドロン法が −11.68 kbarで、0.05 kbarの範囲にそろいました。
 
 **エネルギー差。** 格子定数を変えたときのエネルギー差は、テトラヘドロン法のほうが粗いメッシュで収束しました。\
@@ -440,7 +440,7 @@ SCFの反復全体で占有数の重みの計算にかかった時間（QEの出
 
 格子定数を求めるという目的では、最適化テトラヘドロン法は :math:`14^3` （既約k点104点、17秒）で、MV 0.02 Ryの :math:`24^3` （413点、18秒）と同じ精度に届きます。\
 計算時間はほぼ同じで、Quloudの画面では選べず、QEも応力の計算には推奨していないので、格子定数の計算にはMVスメアリングを使います。\
-テトラヘドロン法は、スメアリング幅の影響を受けない参照値を得たいときや、状態密度（DOS）の計算に向いています。\
+テトラヘドロン法は、スメアリング幅の影響を受けない参照値を得たいときや、\ `状態密度（DOS） <https://technical-notes.quemix.com/electronic/pdos.html>`__\ の計算に向いています。\
 QuloudのDOS計算でも、SCFのあとのNSCF計算ではテトラヘドロン法が使われます。
 
 .. _sec-kp-choice:

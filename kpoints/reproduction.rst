@@ -130,7 +130,7 @@ Quloudでの計算手順
 k グリッドの :math:`n` には、調べるメッシュの分割数を入れます。\
 Cuのスメアリング幅の比較では、スメアリング幅を0.005、0.01、0.04 Ryにします。
 
-**「対称性利用」は既定値がオフです。** オフのままでは、QEの入力に ``nosym = .true.`` が書かれ、結晶の対称性で既約k点に減らす処理が行われません（ :doc:`kpoint_convergence` の :numref:`{number}節 <sec-kp-irreducible>` ）。\
+**「対称性利用」は既定値がオフです。** オフのままでは、QEの入力に ``nosym = .true.`` が書かれ、結晶の対称性で\ `既約k点 <https://technical-notes.quemix.com/solid/irreducible_kpoints.html>`__\ に減らす処理が行われません（ :doc:`kpoint_convergence` の :numref:`{number}節 <sec-kp-irreducible>` ）。\
 計算時間が増えるほか、記事の既約k点の数と比べられなくなります。
 
 Materialの登録とJobの作成・実行の操作は、マニュアルの `原子構造の登録 <https://manual.quloud-platform.quemix.com/source/jobs_and_models_atom.html>`__ 、 `計算 Job の登録 <https://manual.quloud-platform.quemix.com/source/calculation.html>`__ 、 `Job の実行 <https://manual.quloud-platform.quemix.com/source/runjob.html>`__ の章を参照してください。

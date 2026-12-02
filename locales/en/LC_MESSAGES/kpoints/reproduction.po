@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:49+0900\n"
+"POT-Creation-Date: 2026-12-03 01:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -406,17 +406,20 @@ msgstr ""
 #: ../../kpoints/reproduction.rst:133
 #, python-brace-format
 msgid ""
-"**「対称性利用」は既定値がオフです。** オフのままでは、QEの入力に ``nosym = .true.`` "
-"が書かれ、結晶の対称性で既約k点に減らす処理が行われません（ :doc:`kpoint_convergence` の "
-":numref:`{number}節 <sec-kp-irreducible>` ）。\\ "
-"計算時間が増えるほか、記事の既約k点の数と比べられなくなります。"
+"**「対称性利用」は既定値がオフです。** オフのままでは、QEの入力に ``nosym = .true.`` が書かれ、結晶の対称性で\\ "
+"`既約k点 <https://technical-"
+"notes.quemix.com/solid/irreducible_kpoints.html>`__\\ に減らす処理が行われません（ "
+":doc:`kpoint_convergence` の :numref:`{number}節 <sec-kp-irreducible>` ）。\\"
+" 計算時間が増えるほか、記事の既約k点の数と比べられなくなります。"
 msgstr ""
-"**\"Using Symmetry\" is Off by default.** If you leave it Off, Quloud "
-"writes ``nosym = .true.`` to the QE input, so QE does not use crystal "
-"symmetry to reduce the mesh to its irreducible k-points (:numref:`Section"
-" {number} <sec-kp-irreducible>` of :doc:`kpoint_convergence`). \\ This "
-"increases the computation time and prevents you from comparing your "
-"irreducible k-point counts with those in the article."
+"**\"Using Symmetry\" is Off by default.** If you leave it Off, Quloud writes "
+"``nosym = .true.`` to the QE input, so QE does not use crystal symmetry to "
+"reduce the mesh to its `irreducible k-points "
+"<https://technical-notes.quemix.com/solid/irreducible_kpoints.html>`__ "
+"(:numref:`Section {number} <sec-kp-irreducible>` of "
+":doc:`kpoint_convergence`). \\ This increases the computation time and "
+"prevents you from comparing your irreducible k-point counts with those in "
+"the article."
 
 #: ../../kpoints/reproduction.rst:136
 msgid ""
@@ -669,22 +672,25 @@ msgstr "python analyze_kpoints.py data"
 
 #: ../../kpoints/reproduction.rst:246
 msgid ""
-"一部の計算だけを行った場合は、実行したJobから求められる数値と図だけが出力されます。\\ 参照値には、各系列で実行した中で最も細かいメッシュの値を使います。 "
-"そのため、記事より粗いメッシュまでしか実行しなければ、参照値も、それを基準にした差も記事とは異なります。\\ Jobの数を減らして試す場合は、例えばCu 3.64 Å（ "
-":math:`n` = 8、12、16、24）とSi 5.47 Å（ :math:`n` = "
+"一部の計算だけを行った場合は、実行したJobから求められる数値と図だけが出力されます。\\ "
+"参照値には、各系列で実行した中で最も細かいメッシュの値を使います。 "
+"そのため、記事より粗いメッシュまでしか実行しなければ、参照値も、それを基準にした差も記事とは異なります。\\ "
+"Jobの数を減らして試す場合は、例えばCu 3.64 Å（ :math:`n` = 8、12、16、24）とSi 5.47 Å（ "
+":math:`n` = "
 "4、6、8）をQuloudで計算し、配布した出力の同じ条件の値と全エネルギー・圧力が一致することを確かめてから、残りは配布した出力で解析する、という進め方ができます。"
 msgstr ""
-"If you run only some of the calculations, the analysis produces only the values and "
-"figures supported by those Jobs. For reference values, each series uses the result "
-"from its finest available mesh. Therefore, if you run only up to a coarser mesh than "
-"in the article, both the reference values and the differences relative to them will "
-"differ from the article. If you want to try with fewer Jobs, you can, for example, "
-"calculate Cu at 3.64 Å (:math:`n` = 8, 12, 16, and 24) and Si at 5.47 Å (:math:`n` = "
-"4, 6, and 8) in Quloud, verify that the total energies and pressures match the values"
-" for the same conditions in the distributed outputs, and then analyze the remainder "
-"using the distributed outputs."
+"If you run only some of the calculations, the analysis produces only the "
+"values and figures supported by those Jobs. For reference values, each "
+"series uses the result from its finest available mesh. Therefore, if you "
+"run only up to a coarser mesh than in the article, both the reference "
+"values and the differences relative to them will differ from the article."
+" If you want to try with fewer Jobs, you can, for example, calculate Cu "
+"at 3.64 Å (:math:`n` = 8, 12, 16, and 24) and Si at 5.47 Å (:math:`n` = "
+"4, 6, and 8) in Quloud, verify that the total energies and pressures "
+"match the values for the same conditions in the distributed outputs, and "
+"then analyze the remainder using the distributed outputs."
 
-#: ../../kpoints/reproduction.rst:250
+#: ../../kpoints/reproduction.rst:251
 msgid ""
 "スクリプトは、フォルダの中のZIPを1つずつ開き、pw.xの出力（ ``Program PWSCF`` "
 "を含むファイル）と、同じフォルダにある入力のコピー（ ``K_POINTS`` を含むファイル）から、次の内容を読み取ってJobを判定します。"
@@ -694,25 +700,25 @@ msgstr ""
 "containing ``Program PWSCF``) and the copy of its input in the same "
 "folder (the file containing ``K_POINTS``)."
 
-#: ../../kpoints/reproduction.rst:252
+#: ../../kpoints/reproduction.rst:253
 msgid "元素と原子数、格子定数（出力の ``lattice parameter (alat)`` 。 ``ibrav = 2`` の場合は立方晶の格子定数）"
 msgstr ""
 "Elements, number of atoms, and lattice constant (``lattice parameter "
 "(alat)`` in the output. With ``ibrav = 2``, this is the cubic lattice "
 "constant)."
 
-#: ../../kpoints/reproduction.rst:253
+#: ../../kpoints/reproduction.rst:254
 msgid "k点メッシュ :math:`n` （入力の ``K_POINTS automatic`` の行）"
 msgstr "k-point mesh :math:`n` (the ``K_POINTS automatic`` line in the input)"
 
-#: ../../kpoints/reproduction.rst:254
+#: ../../kpoints/reproduction.rst:255
 msgid "占有数（出力にテトラヘドロン法を使った旨が書かれていればその種類、スメアリングの幅が書かれていればその幅、どちらもなければ固定占有）"
 msgstr ""
 "Occupation numbers (the type of tetrahedron method if the output reports "
 "one, the smearing width if reported, or fixed occupations if it reports "
 "neither)"
 
-#: ../../kpoints/reproduction.rst:256
+#: ../../kpoints/reproduction.rst:257
 msgid ""
 "ZIPの名前やファイル名は判定に使わないので、ダウンロードしたままの名前で構いません。\\ "
 "同じ条件のJobが複数あるときは、最初の1つだけを使います。"
@@ -721,11 +727,11 @@ msgstr ""
 "so you can keep the downloaded names. \\ If several Jobs share the same "
 "conditions, the script uses only the first."
 
-#: ../../kpoints/reproduction.rst:260
+#: ../../kpoints/reproduction.rst:261
 msgid "計算と数値を扱う上での注意"
 msgstr "Notes on Calculations and Numerical Results"
 
-#: ../../kpoints/reproduction.rst:262
+#: ../../kpoints/reproduction.rst:263
 msgid ""
 "**SCFの収束閾値と圧力。** Cu 3.64 Å・ :math:`12^3` で、SCF 収束閾値を1e-9 "
 "Ryにすると、圧力は計算の設定（対称性の使い方、電荷密度の混合の割合）によって −11.27〜−12.35 kbarとばらつきました。1e-12 "
@@ -739,7 +745,7 @@ msgstr ""
 "−12.05 ± 0.02 kbar. The total energies agreed to 8 digits even at 1e-9 "
 "Ry. Use a tighter threshold when comparing pressures."
 
-#: ../../kpoints/reproduction.rst:263
+#: ../../kpoints/reproduction.rst:264
 #, python-brace-format
 msgid ""
 "**対称性と既約k点。** 記事の計算では、すべてのJobでQEが48個の対称操作を見つけました（出力の ``48 Sym. Ops.`` "
@@ -756,7 +762,7 @@ msgstr ""
 " 72 in Ver. 7.0.2 and later). The total energies agree to :math:`10^{-8}`"
 " Ry. The analysis script reads only output for ``ibrav = 2``."
 
-#: ../../kpoints/reproduction.rst:264
+#: ../../kpoints/reproduction.rst:265
 msgid ""
 "**参照値。** 全エネルギーの収束は、最も細かいメッシュ（Cu :math:`48^3` 、Si :math:`16^3` "
 "）の値との差で評価しています。参照値自体の誤差は、Cuの :math:`40^3` と :math:`48^3` の差（0.003 "
@@ -772,7 +778,7 @@ msgstr ""
 "(0.07 meV/atom). At a smearing width of 0.005 Ry, the results still "
 "change by about 0.08 meV/atom and 0.2 kbar even at :math:`48^3`."
 
-#: ../../kpoints/reproduction.rst:265
+#: ../../kpoints/reproduction.rst:266
 msgid ""
 "**計算時間。** 記事の時間は、WSL2のMPI 4並列で、QEの出力の最後の ``PWSCF`` "
 "の行の経過時間（WALL）です。Quloudで実行すると、選んだインスタンスによって変わります。"
