@@ -105,7 +105,7 @@ Cuでは、この表の条件に加えて2種類の計算を行います。\
 3.64 Åでスメアリング幅を0.005、0.01、0.04 Ryに変えた計算は :numref:`{number}節 <sec-kp-smearing>` で、スメアリングのかわりにテトラヘドロン法を使った計算は :numref:`{number}節 <sec-kp-tetra>` で比べます。
 
 SCFの収束閾値を :math:`10^{-12}` Ryと厳しくしているのは、圧力を比べるためです。\
-圧力（応力）は、SCFの反復に対して全エネルギーより遅く収束し、 :math:`10^{-9}` Ryでは、Cuの圧力が計算の設定により約1 kbarばらつきました（ :doc:`reproduction` の「計算と数値を扱う上での注意」）。
+圧力（応力）は、SCFの反復に対して\ `全エネルギーより遅く収束し <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-convergence-criteria>`__\ 、 :math:`10^{-9}` Ryでは、Cuの圧力が計算の設定により約1 kbarばらつきました（ :doc:`reproduction` の「計算と数値を扱う上での注意」）。
 
 以下では、エネルギーは1原子あたりの値をmeVで、圧力はQEの出力どおりkbar（10 kbar = 1 GPa）で示します。
 

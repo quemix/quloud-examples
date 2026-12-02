@@ -304,7 +304,7 @@ Jobの数を減らして試すこともできます。\
 計算と数値を扱う上での注意
 ==========================
 
-* **SCFの収束閾値と圧力。** 圧力（応力）は全エネルギーより収束が遅く、SCF収束閾値を1e-9 Ryにすると、Cuの圧力が計算の設定によって約1 kbarばらつきます（ :doc:`../kpoints/index` の :doc:`../kpoints/reproduction` ）。圧力を比べる計算では、閾値を1e-12 Ryにしてください。
+* **SCFの収束閾値と圧力。** 圧力（応力）は\ `全エネルギーより収束が遅く <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-convergence-criteria>`__\ 、SCF収束閾値を1e-9 Ryにすると、Cuの圧力が計算の設定によって約1 kbarばらつきます（ :doc:`../kpoints/index` の :doc:`../kpoints/reproduction` ）。圧力を比べる計算では、閾値を1e-12 Ryにしてください。
 * **QuloudのバージョンとSCFの入力。** QuloudのVer.7.0.2より前のバージョンでは、fccの原始胞を ``ibrav = 5`` （菱面体晶）として書きます。全エネルギーは同じですが、解析スクリプトは ``ibrav = 2`` の出力だけを読みます。
 * **エネルギーの単位。** 全エネルギーはRy、体積弾性率は1 Ry/Å\ :sup:`3` = 2179.87 GPaで換算しています。
 * **計算時間。** 記事の時間は、WSL2のMPI 4並列で、QEの出力の最後の ``PWSCF`` の行の経過時間（WALL）です。Quloudで実行すると、選んだインスタンスによって変わります。

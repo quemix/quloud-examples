@@ -140,7 +140,7 @@ O(2) 原子を固定し、Ti 変位を 1 とした公表固有ベクトルは
 とします。各変位点ではセルと原子座標を固定し、OpenMX の\
 ``MD.Type Nomd`` による\ `単点計算 <https://technical-notes.quemix.com/electronic/structure_optimization.html#structure-optimization>`__\ を行います。比較するすべての点で、\
 交換相関汎関数、擬ポテンシャル、PAO、エネルギーカットオフ、\
-:math:`k` 点メッシュ、電子温度、および SCF 収束条件を統一します。\
+:math:`k` 点メッシュ、電子温度、および\ `SCF 収束条件 <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-convergence-criteria>`__\ を統一します。\
 本結果では、参照論文との整合性を重視して LDA/CA19、500 Ry、\
 :math:`8\times8\times8` :math:`k` 点を基本条件としました。
 

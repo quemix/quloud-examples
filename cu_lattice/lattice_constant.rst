@@ -51,7 +51,7 @@ k点メッシュとスメアリング幅は、 :doc:`../kpoints/kpoint_convergen
 ==============
 
 格子定数を3.52 Åから3.76 Åまで0.02 Åずつ変えた13点で、全エネルギーと圧力を計算しました（ :numref:`fig-cl-eos` ）。\
-1点のSCF計算は、MPI 4並列で約20秒です。
+1点の\ `SCF計算 <https://technical-notes.quemix.com/electronic/scf_convergence.html>`__\ は、MPI 4並列で約20秒です。
 
 .. figure:: figures/energy_pressure.png
    :name: fig-cl-eos

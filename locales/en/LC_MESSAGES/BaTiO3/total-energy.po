@@ -4,12 +4,11 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:05+0900\n"
+"POT-Creation-Date: 2026-12-03 07:00+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -323,21 +322,21 @@ msgid ""
 "とします。各変位点ではセルと原子座標を固定し、OpenMX の\\ ``MD.Type Nomd`` による\\ `単点計算 <https"
 "://technical-notes.quemix.com/electronic/structure_optimization.html"
 "#structure-optimization>`__\\ を行います。比較するすべての点で、\\ "
-"交換相関汎関数、擬ポテンシャル、PAO、エネルギーカットオフ、\\ :math:`k` 点メッシュ、電子温度、および SCF "
-"収束条件を統一します。\\ 本結果では、参照論文との整合性を重視して LDA/CA19、500 Ry、\\ "
-":math:`8\\times8\\times8` :math:`k` 点を基本条件としました。"
+"交換相関汎関数、擬ポテンシャル、PAO、エネルギーカットオフ、\\ :math:`k` 点メッシュ、電子温度、および\\ `SCF 収束条件 "
+"<https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-"
+"convergence-criteria>`__\\ を統一します。\\ 本結果では、参照論文との整合性を重視して LDA/CA19、500 "
+"Ry、\\ :math:`8\\times8\\times8` :math:`k` 点を基本条件としました。"
 msgstr ""
 "At each displacement, we fix the cell and atomic coordinates and use the "
-"OpenMX setting \\  ``MD.Type Nomd`` to run a \\  `single-point "
-"calculation <https://technical-"
-"notes.quemix.com/electronic/structure_optimization.html#structure-"
-"optimization>`__ \\  at that geometry. Across all points in the "
-"comparison, we use the same \\  exchange-correlation functional, "
-"pseudopotentials, PAOs, energy cutoff, \\  :math:`k`-point mesh, "
-"electronic temperature, and SCF convergence criteria. \\  To keep the "
-"calculations consistent with the reference paper, we used LDA/CA19, 500 "
-"Ry, and a \\  :math:`8\\times8\\times8` :math:`k`-point mesh as the main "
-"settings."
+"OpenMX setting \\  ``MD.Type Nomd`` to run a \\  `single-point calculation "
+"<https://technical-notes.quemix.com/electronic/structure_optimization.html#structure-optimization>`__ "
+"\\  at that geometry. Across all points in the comparison, we use the same \\ "
+" exchange-correlation functional, pseudopotentials, PAOs, energy cutoff, \\  "
+":math:`k`-point mesh, electronic temperature, and `SCF convergence criteria "
+"<https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-convergence-criteria>`__. "
+"\\  To keep the calculations consistent with the reference paper, we used "
+"LDA/CA19, 500 Ry, and a \\  :math:`8\\times8\\times8` :math:`k`-point mesh as "
+"the main settings."
 
 #: ../../BaTiO3/total-energy.rst:147
 msgid "各体積では、同じ体積の :math:`Q=0` を基準として"
@@ -666,27 +665,30 @@ msgstr ":math:`-2.269` eV"
 #: ../../BaTiO3/total-energy.rst:293
 #, python-brace-format
 msgid ""
-"変位とひずみを加えると、占有 Ti :math:`3d` 重みと :math:`H_{pd}` はわずかに増加し、Ti :math:`3d`–O :math:`2p` "
-"スペクトルの重なりが系統的に変化します。\\ ただし、前者は局在基底への射影量、後者は DOS の形状がどれだけ重なるかを示す指標です。 形式的な Ti "
-":math:`d` 電子数や Hamiltonian の混成行列要素そのものではありません（技術ノートの\\ `非直交基底での射影 <https://technical-"
+"変位とひずみを加えると、占有 Ti :math:`3d` 重みと :math:`H_{pd}` はわずかに増加し、Ti :math:`3d`–O "
+":math:`2p` スペクトルの重なりが系統的に変化します。\\ ただし、前者は局在基底への射影量、後者は DOS "
+"の形状がどれだけ重なるかを示す指標です。 形式的な Ti :math:`d` 電子数や Hamiltonian "
+"の混成行列要素そのものではありません（技術ノートの\\ `非直交基底での射影 <https://technical-"
 "notes.quemix.com/electronic/pdos.html#pdos-nonorthogonal>`__）。\\ "
 "また、構造ごとに価電子帯上端（VBM）を基準に揃えているため、重心が低エネルギー側へ移っても、それを全エネルギーの変化への寄与とは解釈できません（`エネルギーの基準と価電子帯上端"
-" <https://technical-notes.quemix.com/electronic/pdos.html#pdos-energy-alignment>`__）。"
+" <https://technical-notes.quemix.com/electronic/pdos.html#pdos-energy-"
+"alignment>`__）。"
 msgstr ""
-"When displacement and strain are applied, the occupied Ti :math:`3d` weight and "
-":math:`H_{pd}` increase slightly, and the Ti :math:`3d`–O :math:`2p` spectral overlap"
-" changes systematically. The weight measures projection onto a localized basis, and "
-"the overlap index measures how much the DOS profiles overlap. Neither quantity "
-"directly gives the formal Ti :math:`d` electron count or the hybridization matrix "
-"elements of the Hamiltonian (see `projection in a nonorthogonal basis <https"
-"://technical-notes.quemix.com/electronic/pdos.html#pdos-nonorthogonal>`__ in the "
-"Technical Notes). Also, because each structure is aligned to its valence band maximum"
-" (VBM), even if the centroid shifts toward lower energy, that cannot be interpreted "
-"as a contribution to the change in total energy (`energy reference and the valence "
-"band maximum <https://technical-notes.quemix.com/electronic/pdos.html#pdos-energy-"
-"alignment>`__)."
+"When displacement and strain are applied, the occupied Ti :math:`3d` "
+"weight and :math:`H_{pd}` increase slightly, and the Ti :math:`3d`–O "
+":math:`2p` spectral overlap changes systematically. The weight measures "
+"projection onto a localized basis, and the overlap index measures how "
+"much the DOS profiles overlap. Neither quantity directly gives the formal"
+" Ti :math:`d` electron count or the hybridization matrix elements of the "
+"Hamiltonian (see `projection in a nonorthogonal basis <https://technical-"
+"notes.quemix.com/electronic/pdos.html#pdos-nonorthogonal>`__ in the "
+"Technical Notes). Also, because each structure is aligned to its valence "
+"band maximum (VBM), even if the centroid shifts toward lower energy, that"
+" cannot be interpreted as a contribution to the change in total energy "
+"(`energy reference and the valence band maximum <https://technical-"
+"notes.quemix.com/electronic/pdos.html#pdos-energy-alignment>`__)."
 
-#: ../../BaTiO3/total-energy.rst:301
+#: ../../BaTiO3/total-energy.rst:298
 msgid ""
 "Cohen 1992 の Figure 2(a) は、強誘電 PbTiO₃ と立方晶 PbTiO₃ を比較し、\\ 強誘電変位によって Ti "
 ":math:`3d`–O :math:`2p` 混成が増強され、\\ バンド固有値和が低下することを示しました。Figure 2(b) は、\\ "
@@ -700,7 +702,7 @@ msgstr ""
 "structure for both, \\  isolating the chemical difference between the "
 "A-site elements :sup:`[4]`."
 
-#: ../../BaTiO3/total-energy.rst:307
+#: ../../BaTiO3/total-energy.rst:304
 msgid ""
 "PbTiO₃ では Pb :math:`6s`–O :math:`2p` 混成が大きな正方晶ひずみを安定化するのに対し、\\ BaTiO₃ では "
 "Ba–O 相互作用はよりイオン的で、主要な共有結合成分は Ti :math:`3d`–O :math:`2p` です :sup:`[4]`。\\ "
@@ -715,11 +717,11 @@ msgstr ""
 "\\  the valence-band overlap of Ti :math:`3d` and O :math:`2p` in BaTiO₃ "
 "\\  and systematic changes in the PDOS with polar displacement."
 
-#: ../../BaTiO3/total-energy.rst:314
+#: ../../BaTiO3/total-energy.rst:311
 msgid "Ti 3d の除外試験と価電子密度に関する解釈"
 msgstr "Test Excluding Ti 3d and Interpretation of the Valence Electron Density"
 
-#: ../../BaTiO3/total-energy.rst:316
+#: ../../BaTiO3/total-energy.rst:313
 msgid ""
 "Cohen は、混成を含まないイオン模型（potential-induced-breathing モデル）と、Ti :math:`3d` "
 "の寄与を抑えた LAPW 計算の二つの方法で、\\ Ti–O 混成を抑えると強誘電不安定性が消えることを示しました :sup:`[3]`, "
@@ -742,7 +744,7 @@ msgstr ""
 " double-well potential and DOS/PDOS, by contrast, \\  provide structural "
 "and orbital evidence consistent with the same mechanism."
 
-#: ../../BaTiO3/total-energy.rst:324
+#: ../../BaTiO3/total-energy.rst:321
 msgid ""
 "現在の Quloud 計算例では価電子密度出力を利用できません。\\ したがって、以下は本計算の直接結果ではなく、Cohen–Krakauer "
 "の\\ 実空間解析から予想される挙動です。"
@@ -752,35 +754,35 @@ msgstr ""
 "from Cohen–Krakauer's \\  real-space analysis. It was not obtained "
 "directly from our calculations."
 
-#: ../../BaTiO3/total-energy.rst:328
+#: ../../BaTiO3/total-energy.rst:325
 msgid "Ba 周囲の価電子密度変形は小さいです。"
 msgstr "The valence electron density changes little around Ba."
 
-#: ../../BaTiO3/total-energy.rst:329
+#: ../../BaTiO3/total-energy.rst:326
 msgid "Ti 周囲には O :math:`2p`–Ti :math:`3d` 混成に由来する価電子密度が現れます。"
 msgstr ""
 "Valence electron density due to O :math:`2p`–Ti :math:`3d` hybridization "
 "appears around Ti."
 
-#: ../../BaTiO3/total-energy.rst:330
+#: ../../BaTiO3/total-energy.rst:327
 msgid "強誘電変位の増加に伴い、短い Ti–O 結合上で結合電荷が増加します。"
 msgstr ""
 "As the ferroelectric displacement increases, the bond charge increases "
 "along the short Ti–O bond."
 
-#: ../../BaTiO3/total-energy.rst:331
+#: ../../BaTiO3/total-energy.rst:328
 msgid "長い Ti–O 結合側では結合電荷が相対的に減少し、Ti 周囲に双極子的な密度変形が生じます。"
 msgstr ""
 "The bond charge decreases in relative terms on the longer Ti–O side, "
 "producing a dipole-like redistribution of electron density around Ti."
 
-#: ../../BaTiO3/total-energy.rst:332
+#: ../../BaTiO3/total-energy.rst:329
 msgid "軸方向 O と垂直方向 O の電子状態が非等価になります。"
 msgstr ""
 "The electronic states of the axial and transverse O atoms become "
 "inequivalent."
 
-#: ../../BaTiO3/total-energy.rst:334
+#: ../../BaTiO3/total-energy.rst:331
 msgid ""
 "この期待される実空間像は、本計算で観測された Ti :math:`3d` と\\ O :math:`2p` の占有価電子帯重なり、および変位に伴う"
 " PDOS の系統的変化と整合します。\\ ただし、静的な価電子密度差だけから Born 有効電荷や動的分極を直接決定することはできず、\\ "
@@ -797,11 +799,11 @@ msgstr ""
 "periodic crystals <https://technical-"
 "notes.quemix.com/solid/polarization.html>`__ in the Technical Notes)."
 
-#: ../../BaTiO3/total-energy.rst:342
+#: ../../BaTiO3/total-energy.rst:339
 msgid "有限温度 MD 計算への接続"
 msgstr "Connection to Finite-Temperature MD Calculations"
 
-#: ../../BaTiO3/total-energy.rst:344
+#: ../../BaTiO3/total-energy.rst:341
 msgid ""
 "本計算で得られる二重井戸ポテンシャルは、0 K における局所的な\\ ポテンシャルエネルギー面です。有限温度相転移では、局所井戸に加えて、\\ "
 "セル間の分極相関、格子ひずみ、エントロピー、および熱揺らぎを考慮する必要があります。\\ "
@@ -831,11 +833,11 @@ msgstr ""
 "temperature MD shows how that instability leads to ordering and "
 "disordering at finite temperatures."
 
-#: ../../BaTiO3/total-energy.rst:357
+#: ../../BaTiO3/total-energy.rst:354
 msgid "まとめ"
 msgstr "Summary"
 
-#: ../../BaTiO3/total-energy.rst:359
+#: ../../BaTiO3/total-energy.rst:356
 msgid ""
 "本 OpenMX/Quloud 計算は、Cohen–Krakauer の極性ソフトモードを用いて、\\ BaTiO₃ "
 "の強誘電不安定性を構造と電子状態の両面から再現しました。"
@@ -844,7 +846,7 @@ msgstr ""
 "calculations reproduced \\  the ferroelectric instability of BaTiO₃ in "
 "both the structure and the electronic states."
 
-#: ../../BaTiO3/total-energy.rst:362
+#: ../../BaTiO3/total-energy.rst:359
 msgid ""
 "Cohen–Krakauer が報告した不安定モードの振動数は約 :math:`-72\\ \\mathrm{cm^{-1}}` で、変位比は\\"
 " :math:`\\mathrm{Ba:Ti:O(1)}=0.53:1.00:-0.29` です。"
@@ -853,7 +855,7 @@ msgstr ""
 ":math:`-72\\ \\mathrm{cm^{-1}}` and a displacement ratio of \\  "
 ":math:`\\mathrm{Ba:Ti:O(1)}=0.53:1.00:-0.29`."
 
-#: ../../BaTiO3/total-energy.rst:364
+#: ../../BaTiO3/total-energy.rst:361
 msgid ""
 "同じソフトモードを :math:`[001]` と :math:`[111]` へ適用すると、\\ "
 "それぞれ正方晶型と菱面体晶型の二重井戸ポテンシャルが得られます。"
@@ -862,7 +864,7 @@ msgstr ""
 "\\  tetragonal-type and rhombohedral-type double-well potentials, "
 "respectively."
 
-#: ../../BaTiO3/total-energy.rst:366
+#: ../../BaTiO3/total-energy.rst:363
 msgid ""
 ":math:`V=64.00` Å³ では、無ひずみ :math:`[111]` 井戸が\\ 無ひずみ :math:`[001]` "
 "井戸より深いです。"
@@ -870,7 +872,7 @@ msgstr ""
 "At :math:`V=64.00` Å³, the unstrained :math:`[111]` well is deeper \\  "
 "than the unstrained :math:`[001]` well."
 
-#: ../../BaTiO3/total-energy.rst:368
+#: ../../BaTiO3/total-energy.rst:365
 msgid ""
 ":math:`c/a=1.01` の正方晶ひずみは :math:`[001]` 井戸を約 2 倍深くし、\\ :math:`[111]` "
 "井戸とほぼ同程度に安定化します。"
@@ -879,7 +881,7 @@ msgstr ""
 ":math:`[001]` well and brings the depth close to that of the \\  "
 ":math:`[111]` well."
 
-#: ../../BaTiO3/total-energy.rst:370
+#: ../../BaTiO3/total-energy.rst:367
 msgid ""
 ":math:`V=62.57` Å³ への圧縮は両井戸を約 :math:`1`–:math:`2` meV/f.u. まで浅くし、\\ "
 "強い体積依存性を示します。"
@@ -887,7 +889,7 @@ msgstr ""
 "Compression to :math:`V=62.57` Å³ reduces both well depths to about "
 ":math:`1`–:math:`2` meV/f.u., \\  showing a strong volume dependence."
 
-#: ../../BaTiO3/total-energy.rst:372
+#: ../../BaTiO3/total-energy.rst:369
 msgid ""
 "DOS/PDOS では、O :math:`2p` 価電子帯内に有限の Ti :math:`3d` 成分が存在し、\\ "
 "極性変位とひずみに伴ってそのスペクトル重なりが系統的に変化します。"
@@ -896,11 +898,11 @@ msgstr ""
 ":math:`3d` contribution, \\  with systematic changes in spectral overlap "
 "as the polar displacement and strain vary."
 
-#: ../../BaTiO3/total-energy.rst:375
+#: ../../BaTiO3/total-energy.rst:372
 msgid "以上から、本結果は"
 msgstr "Taken together, these results support Cohen's mechanism, shown below."
 
-#: ../../BaTiO3/total-energy.rst:377
+#: ../../BaTiO3/total-energy.rst:374
 #, python-brace-format
 msgid ""
 "\\text{極性ソフトモード}\n"
@@ -923,7 +925,7 @@ msgstr ""
 "\\;\\longrightarrow\\;\n"
 "\\text{double well forms}"
 
-#: ../../BaTiO3/total-energy.rst:389
+#: ../../BaTiO3/total-energy.rst:386
 msgid ""
 "という Cohen の機構を支持します。現在の計算は、構造的不安定性と軌道空間における\\ Ti–O 混成を示しています。一方、Ti "
 ":math:`3d` の直接除外試験と価電子密度の実空間可視化は\\ "
@@ -935,11 +937,11 @@ msgstr ""
 "density in real space. \\  The causal and real-space evidence for the "
 "mechanism comes from the cited studies."
 
-#: ../../BaTiO3/total-energy.rst:395
+#: ../../BaTiO3/total-energy.rst:392
 msgid "参考文献"
 msgstr "References"
 
-#: ../../BaTiO3/total-energy.rst:397
+#: ../../BaTiO3/total-energy.rst:394
 msgid ""
 ":sup:`[1]` Slater, J. C., \"The Lorentz Correction in Barium Titanate,\" "
 "*Physical Review*, **78**, 748--761, 1950. "
@@ -951,7 +953,7 @@ msgstr ""
 "`https://doi.org/10.1103/PhysRev.78.748 "
 "<https://doi.org/10.1103/PhysRev.78.748>`_"
 
-#: ../../BaTiO3/total-energy.rst:402
+#: ../../BaTiO3/total-energy.rst:399
 msgid ""
 ":sup:`[2]` Cochran, W., \"Crystal Stability and the Theory of "
 "Ferroelectricity,\" *Advances in Physics*, **9**, 387--423, 1960. "
@@ -963,7 +965,7 @@ msgstr ""
 "`https://doi.org/10.1080/00018736000101229 "
 "<https://doi.org/10.1080/00018736000101229>`_"
 
-#: ../../BaTiO3/total-energy.rst:407
+#: ../../BaTiO3/total-energy.rst:404
 msgid ""
 ":sup:`[3]` Cohen, R. E.; Krakauer, H., \"Lattice dynamics and origin of "
 "ferroelectricity in BaTiO₃: Linearized-augmented-plane-wave total-energy "
@@ -977,7 +979,7 @@ msgstr ""
 "`https://doi.org/10.1103/PhysRevB.42.6416 "
 "<https://doi.org/10.1103/PhysRevB.42.6416>`_"
 
-#: ../../BaTiO3/total-energy.rst:413
+#: ../../BaTiO3/total-energy.rst:410
 msgid ""
 ":sup:`[4]` Cohen, R. E., \"Origin of ferroelectricity in perovskite "
 "oxides,\" *Nature*, **358**, 136--138, 1992. "

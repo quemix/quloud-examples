@@ -238,7 +238,7 @@ Status が「Registered」のJobは、Job詳細画面の「ファイル」で入
      - 毎ステップ双極子モーメントを ``DIPOLE.dat`` に出力する（書き加えた行）
 
 NVEでは、熱浴のキーワード（ ``MDNHC`` など）は書き込まれません。\
-BOMDでは、各ステップで前のステップの波動関数を初期値にしてSCFを収束させます（反復の上限は「SCF 最大反復回数」）。\
+BOMDでは、各ステップで前のステップの波動関数を\ `初期値 <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-initial-guess>`__\ にしてSCFを収束させます（反復の上限は「SCF 最大反復回数」）。\
 ``MDDIPOLE`` を指定したMDの終了後、RSDFTは双極子のスペクトルを ``dfxi.json`` 、 ``dfyi.json`` 、 ``dfzi.json`` と、そのKramers–Kronig変換 ``dfxr.json`` などにも出力します。
 
 4. 出力のダウンロードと解析
