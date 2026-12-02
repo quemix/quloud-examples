@@ -47,10 +47,10 @@ UMA-S（FairChem の UMA モデル、タスク ``omat``）、SevenNet（7net-omp
      - 278
      - 393
 
-UMA-S の R→O は実験値より 5 K、SevenNet は 40 K 高くなりました。\
-O→T は、モデルによって実験値より 112～211 K 高くなりました。\
-表の計算値は、有限のセルを一定の速度で昇温した 1 本の軌跡ごとに得た **見かけの転移温度** です。\
-平衡での転移温度を評価するには、セルサイズや保持時間に加え、温度刻み、昇温速度、加熱と冷却による差を確認する必要があります :sup:`[1,2]`\ （技術ノートの\ `軌跡から読む見かけの転移温度 <https://technical-notes.quemix.com/md/heating_simulation.html#apparent-transition-temperature>`__\ と\ `昇温速度・保持時間・セルサイズの影響 <https://technical-notes.quemix.com/md/heating_simulation.html#heating-rate-and-size>`__）。
+R→O の転移温度は、実験値より UMA-S で 5 K、SevenNet で 40 K 高くなりました。\
+O→T では、モデルによって実験値を 112～211 K 上回りました。\
+ただし、表の値は有限のセルを一定速度で昇温した軌跡 1 本ごとに読み取った **見かけの転移温度** です。\
+平衡の転移温度を求めるには、セルサイズ・保持時間・温度刻み・昇温速度の影響と、加熱時と冷却時の違いを確認する必要があります :sup:`[1,2]`\ （技術ノートの\ `軌跡から読む見かけの転移温度 <https://technical-notes.quemix.com/md/heating_simulation.html#apparent-transition-temperature>`__\ と\ `昇温速度・保持時間・セルサイズの影響 <https://technical-notes.quemix.com/md/heating_simulation.html#heating-rate-and-size>`__）。
 
 **転移温度の読み取り方**
 

@@ -34,8 +34,8 @@ BaTiO₃ の分極には、Ti と O が相対的にずれる\ `極性ソフト�
   Part 1 では Ti だけを動かし、Part 2 では Ba・Ti・O の協同変位と格子ひずみ・体積の影響を調べます。
 * :numref:`{number}. {name} <batio3-doc-phase-transition>` では、分子動力学（MD）で温度を上げ、Ti の局所変位と格子定数から相の変化を追います。
 
-0 K の全エネルギーは各構造の相対安定性を比べる基準になります。\
-有限温度でどの相が安定かを熱力学的に決めるには、温度ごとの\ `自由エネルギー <https://technical-notes.quemix.com/thermo/gibbs_energy.html>`__\ が必要になります。\
-機械学習原子間ポテンシャル（MLIP）の結果は、学習データの適用範囲を踏まえ、密度汎関数理論（DFT）の結果との差を確認して解釈します。\
+0 K の全エネルギーからは、構造どうしの相対的な安定性を比べられます。\
+有限温度でどの相が安定かを熱力学的に決めるには、各温度での\ `自由エネルギー <https://technical-notes.quemix.com/thermo/gibbs_energy.html>`__\ が必要です。\
+機械学習原子間ポテンシャル（MLIP）の結果は、学習データの適用範囲を踏まえ、密度汎関数理論（DFT）の結果とどの程度一致するかを確認して解釈します。\
 MLIP の仕組みと検証の観点は技術ノートの\ `機械学習原子間ポテンシャル <https://technical-notes.quemix.com/md/mlip.html>`__\ で説明しています。
 

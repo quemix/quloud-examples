@@ -290,13 +290,10 @@ DOS/PDOS と Cohen 1992 Figure 2 との比較
      - 0.78414
      - :math:`-2.269` eV
 
-占有 Ti :math:`3d` 重みと :math:`H_{pd}` は変位とひずみに伴ってわずかに増加し、\
-Ti :math:`3d`–O :math:`2p` スペクトルの重なりが系統的に変化します。\
-ただし、これらは局在基底への射影量および DOS 形状の重なり指標であり、\
-形式的な Ti :math:`d` 電子数や Hamiltonian の混成行列要素そのものではありません\
-（技術ノートの\ `非直交基底での射影 <https://technical-notes.quemix.com/electronic/pdos.html#pdos-nonorthogonal>`__）。\
-また、各構造を独立に VBM 整列しているため、重心の低エネルギー側への移動は\
-全エネルギーの分解としては読めません（`エネルギーの基準と価電子帯上端 <https://technical-notes.quemix.com/electronic/pdos.html#pdos-energy-alignment>`__）。
+変位とひずみを加えると、占有 Ti :math:`3d` 重みと :math:`H_{pd}` はわずかに増加し、Ti :math:`3d`–O :math:`2p` スペクトルの重なりが系統的に変化します。\
+ただし、前者は局在基底への射影量、後者は DOS の形状がどれだけ重なるかを示す指標です。
+形式的な Ti :math:`d` 電子数や Hamiltonian の混成行列要素そのものではありません（技術ノートの\ `非直交基底での射影 <https://technical-notes.quemix.com/electronic/pdos.html#pdos-nonorthogonal>`__）。\
+また、構造ごとに価電子帯上端（VBM）を基準に揃えているため、重心が低エネルギー側へ移っても、それを全エネルギーの変化への寄与とは解釈できません（`エネルギーの基準と価電子帯上端 <https://technical-notes.quemix.com/electronic/pdos.html#pdos-energy-alignment>`__）。
 
 Cohen 1992 の Figure 2(a) は、強誘電 PbTiO₃ と立方晶 PbTiO₃ を比較し、\
 強誘電変位によって Ti :math:`3d`–O :math:`2p` 混成が増強され、\

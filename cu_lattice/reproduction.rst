@@ -8,9 +8,10 @@
 計算環境
 ========
 
-記事の計算は、2026年11月に、Quloudで使われているQuantum ESPRESSO 7.5とQuloudのジョブと同じ実行スクリプトをDockerに入れ、Quloudの外で実行したものです。\
+計算は2026年11月にQuloudの外で実行しました。
+Dockerイメージには、Quloudで使われているQuantum ESPRESSO 7.5と、Quloudのジョブと同じ実行スクリプトを入れています。\
 入力ファイルは、Quloud（Ver.7.0.2）が画面の設定値と構造ファイルから入力を作るプログラムに、 :numref:`{number}節 <sec-cl-repro-steps>` の設定値を渡して作りました。\
-計算はWSL2（Intel Core Ultra 5 225U、MPI 4並列）で行い、記事の計算時間はこの環境での値です。
+計算はWSL2（Intel Core Ultra 5 225U、MPI 4並列）で行い、記事に示す計算時間もこの環境で測った値です。
 
 配布ファイル
 ============
