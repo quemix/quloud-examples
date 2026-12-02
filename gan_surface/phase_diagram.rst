@@ -37,9 +37,9 @@
 
    計算した3つの表面モデル（QEで構造を最適化した後の原子配置）。上段は最上層のGa–N層と吸着原子を上から見た図で、平行四辺形が2×2の表面セル、太い輪郭が吸着原子です。下段はスラブ全体を横から見た図で、最下層のN原子に擬水素（灰色）が結合しています。
 
-表面は、Ga–Nの層を5組重ねたスラブで表します。\
+表面は、Ga–Nの層を5組重ねた\ `スラブ <https://technical-notes.quemix.com/electronic/surface_energy.html#slab-model>`__\ で表します。\
 スラブの下面には、N原子の結合の手（ダングリングボンド）が余ります。\
-この手を、価数0.75の擬水素で終端します [3]_ 。\
+この手を、価数0.75の\ `擬水素 <https://technical-notes.quemix.com/electronic/surface_energy.html#slab-passivation>`__\ で終端します [3]_ 。\
 ウルツ鉱型のGaNで、N原子の1本の結合の手には1.25個の電子があるので、0.75個の電子を足すと2個になり、結合が閉じます。\
 底面のN原子と擬水素は固定し、それ以外の原子の位置を最適化しました。\
 計算条件を :numref:`tab-gan-conditions` にまとめます。
@@ -85,7 +85,7 @@
 
 吸着した原子の数が違う表面どうしは、全エネルギーをそのまま比べることができません。\
 吸着した原子が気相にあるときのエネルギーまで含めて比べます。\
-Ideal を基準にした表面 :math:`j` のギブズエネルギーは
+Ideal を基準にした表面 :math:`j` の\ `ギブズエネルギー <https://technical-notes.quemix.com/electronic/surface_energy.html#surface-gibbs-energy>`__\ は
 
 .. math::
    :label: gan-delta-g
@@ -173,7 +173,7 @@ H₂の分圧は、N₂キャリアでもNH₃の分解で約0.17 atmあり、H�
 気相の化学ポテンシャル
 ----------------------
 
-気相の分子を理想気体とみなすと、化学ポテンシャルは並進・回転・振動の分配関数から
+気相の分子を理想気体とみなすと、化学ポテンシャルは\ `並進・回転・振動の分配関数 <https://technical-notes.quemix.com/electronic/surface_energy.html#gas-chemical-potential>`__\ から
 
 .. math::
    :label: gan-mu
@@ -242,7 +242,7 @@ Psi4の値を実験値に置き換えても、 :math:`\frac{3}{2}\tilde{\mu}_\ma
 ========
 
 成長温度900〜1300 °C、V/III比500〜5000の範囲で、 :math:`\Delta G` が最も低い表面を選びます。\
-まず、V/III = 5000での3つの表面の :math:`\Delta G` を温度に対して比べ（ :numref:`fig-gan-delta-g` ）、次に、温度とV/III比のそれぞれの点で最も安定な表面を塗り分けた相図（ :numref:`fig-gan-phase` ）を論文の相図と比べます。
+まず、V/III = 5000での3つの表面の :math:`\Delta G` を温度に対して比べ（ :numref:`fig-gan-delta-g` ）、次に、温度とV/III比のそれぞれの点で最も安定な表面を塗り分けた\ `相図 <https://technical-notes.quemix.com/electronic/surface_energy.html#surface-phase-diagram>`__\ （ :numref:`fig-gan-phase` ）を論文の相図と比べます。
 
 .. figure:: figures/delta_g.png
    :name: fig-gan-delta-g

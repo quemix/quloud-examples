@@ -104,7 +104,7 @@ k点メッシュとスメアリング幅は、 :doc:`../kpoints/kpoint_convergen
    左：2次式（破線は4点、実線は12点で当てはめたもの）と、SCFのエネルギー（青い点）の、Birch–Murnaghanの式の曲線からの差。右：2次式で求めた :math:`a_0` と当てはめた点の数。破線はBirch–Murnaghanの式（13点）の :math:`a_0` です。
 
 当てはめる範囲を広げるほど、 :math:`a_0` は大きい側へずれていき、12点では4点より0.004 Å大きくなります。\
-:numref:`fig-cl-quadratic` の左の図のように、2次式は左右対称な放物線なので、縮めた側の急な立ち上がりと伸ばした側のゆるやかな立ち上がりの両方に合わせようとして、頂点が伸ばした側へずれます。\
+:numref:`fig-cl-quadratic` の左の図のように、2次式は左右対称な放物線なので、縮めた側の急な立ち上がりと伸ばした側のゆるやかな立ち上がりの両方に合わせようとして、\ `頂点が伸ばした側へずれます <https://technical-notes.quemix.com/electronic/equation_of_state.html#quadratic-fit-bias>`__\ 。\
 範囲を狭めればずれは小さくなりますが、点が少なく、エネルギー差も小さくなるので、1点ごとの数値誤差の影響を受けやすくなります。\
 このため、2次式で求めた格子定数を比べるときは、どの範囲で当てはめたかを確認します。
 
@@ -113,18 +113,18 @@ k点メッシュとスメアリング幅は、 :doc:`../kpoints/kpoint_convergen
 状態方程式
 ==========
 
-非対称な曲線を表すために、固体の圧縮についての状態方程式を使います。\
+非対称な曲線を表すために、固体の圧縮についての\ `状態方程式 <https://technical-notes.quemix.com/electronic/equation_of_state.html>`__\ を使います。\
 ここでは、体積 :math:`V` （1原子あたり、fccでは :math:`V=a^3/4` ）の関数として、よく使われる2つの式を当てはめます。\
-:math:`E_0` は極小のエネルギー、 :math:`V_0` は極小の体積、 :math:`B_0` は体積弾性率、 :math:`B_0'` はその圧力微分です。
+:math:`E_0` は極小のエネルギー、 :math:`V_0` は極小の体積、 :math:`B_0` は\ `体積弾性率 <https://technical-notes.quemix.com/electronic/equation_of_state.html#bulk-modulus>`__\ 、 :math:`B_0'` はその圧力微分です。
 
-Murnaghanの式 [6]_ は、体積弾性率が圧力に比例して増える（ :math:`B=B_0+B_0'P` ）と仮定したものです。
+`Murnaghanの式 <https://technical-notes.quemix.com/electronic/equation_of_state.html#murnaghan-eos>`__ [6]_ は、体積弾性率が圧力に比例して増える（ :math:`B=B_0+B_0'P` ）と仮定したものです。
 
 .. math::
    :label: cl-murnaghan
 
    E(V)=E_0+\frac{B_0V}{B_0'}\left[\frac{(V_0/V)^{B_0'}}{B_0'-1}+1\right]-\frac{B_0V_0}{B_0'-1}
 
-3次のBirch–Murnaghanの式 [7]_ は、有限ひずみ :math:`f=\frac12\left[(V_0/V)^{2/3}-1\right]` の3次までの展開です。
+3次の\ `Birch–Murnaghanの式 <https://technical-notes.quemix.com/electronic/equation_of_state.html#birch-murnaghan-eos>`__ [7]_ は、有限ひずみ :math:`f=\frac12\left[(V_0/V)^{2/3}-1\right]` の3次までの展開です。
 
 .. math::
    :label: cl-bm3
@@ -183,7 +183,7 @@ SCFの圧力が0になる格子定数は3.6298 Åで、エネルギー曲線の�
 この差は、平面波の数が有限であることから生じます。\
 エネルギー曲線は、カットオフエネルギーを一定にして計算しているので、格子を変えると平面波の数が変わります。\
 一方、SCFの応力は、平面波の組を固定したまま格子をわずかに変えたときのエネルギー変化として計算されます。\
-平面波が十分に多ければ両者は一致しますが、そうでなければ差が残ります。この差を **Pulay応力** （有限基底による応力の補正）と呼びます [8]_ 。\
+平面波が十分に多ければ両者は一致しますが、そうでなければ差が残ります。この差を\ `Pulay応力 <https://technical-notes.quemix.com/electronic/equation_of_state.html#pulay-stress>`__\ （有限基底による応力の補正）と呼びます [8]_ 。\
 :numref:`{number}節 <sec-cl-cutoff>` で、この差がカットオフエネルギーとともにどう変わるかを調べます。
 
 .. _sec-cl-vcrelax:
