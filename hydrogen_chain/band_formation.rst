@@ -64,10 +64,10 @@ Tight-Binding 模型による予想
 水素原子を2個近づけると、2つの1s軌道から結合性軌道と反結合性軌道ができます。\
 さらに原子を増やすと、 :math:`N` 個の1s基底関数から :math:`N` 個の分子軌道ができます。
 
-中性の :math:`\mathrm{H}_N` 鎖には :math:`N` 個の電子があり、スピン制限の閉殻計算では、エネルギーの低い :math:`N/2` 個の分子軌道を2電子ずつ占有します。1原子あたり1電子なので、1軌道のバンド模型でいえば **半充填** の状態です。
+中性の :math:`\mathrm{H}_N` 鎖には :math:`N` 個の電子があり、スピン制限の閉殻計算では、エネルギーの低い :math:`N/2` 個の分子軌道を2電子ずつ占有します。1原子あたり1電子なので、1軌道のバンド模型でいえば\ `半充填 <https://technical-notes.quemix.com/solid/tightbinding.html#half-filling>`__\ の状態です。
 
-この状況を説明する最も簡単なモデルが、隣接原子間のホッピングだけを考える強束縛（tight-binding）模型です。\
-各原子の軌道エネルギーを :math:`\varepsilon_0` 、隣接原子間のホッピングを :math:`t` とすると、開放端の :math:`N` 原子鎖の固有値は
+この状況を説明する最も簡単なモデルが、隣接原子間のホッピングだけを考える\ `強束縛（tight-binding）模型 <https://technical-notes.quemix.com/solid/tightbinding.html>`__\ です。\
+各原子の軌道エネルギーを :math:`\varepsilon_0` 、隣接原子間のホッピングを :math:`t` とすると、\ `開放端 <https://technical-notes.quemix.com/solid/finite_chain.html#open-boundary>`__\ の :math:`N` 原子鎖の固有値は
 
 .. math::
 
@@ -81,7 +81,7 @@ Tight-Binding 模型による予想
 
    E(k) = \varepsilon_0 - 2t\cos(ka)
 
-です。有限鎖の :math:`j` 番目の準位に形式的に :math:`k_j a = j\pi/(N+1)` という **擬似波数** を割り当てると、\
+です。有限鎖の :math:`j` 番目の準位に形式的に :math:`k_j a = j\pi/(N+1)` という\ `擬似波数 <https://technical-notes.quemix.com/solid/finite_chain.html#fc-standing-waves>`__\ を割り当てると、\
 原子数を増やすほど、このコサインカーブを細かくサンプリングしていくことが分かります。
 
 分子軌道エネルギーがバンドになるか
@@ -123,7 +123,7 @@ RKS-PBEの場合とは大きく様子が異なり、はっきりとバンドギ�
    RHFで求めた分子軌道エネルギー。軸の定義と黒い破線は :numref:`fig-hchain-pbe-levels` と同じです。破線はPBEのギャップから求めた :math:`t \simeq 1.87` eVの強束縛模型を比較の基準として示しており、RHFへのフィットではありません。縦軸の表示範囲はRHFの準位に合わせています。
 
 :numref:`tab-hchain-gaps` および :numref:`fig-hchain-gaps` に、RHFおよびRKS-PBEによる、\
-最高被占有軌道（HOMO）と最低空軌道（LUMO）のエネルギー差（HOMO–LUMO軌道ギャップ）の、水素鎖長に対する変化を示しています。\
+最高被占有軌道（HOMO）と最低空軌道（LUMO）のエネルギー差（\ `HOMO–LUMO軌道ギャップ <https://technical-notes.quemix.com/electronic/orbital_energy_gap.html>`__\ ）の、水素鎖長に対する変化を示しています。\
 これをみると、RKS-PBEの場合は、水素鎖長とともに HOMO–LUMO軌道ギャップがどんどん小さくなっていくのに対し、\
 RHFの場合は、調べた鎖長の範囲では大きな軌道ギャップが残ることが分かります。\
 その結果、RHF法で水素鎖のバンドを描くと、\ :numref:`fig-hchain-rhf-levels` のようにバンドギャップが現れることになります。
@@ -182,7 +182,7 @@ RKS-PBEのギャップは原子数とともに速やかに小さくなり、原�
    \Delta_N^{\mathrm{PBE}} \simeq \frac{11.75\ \mathrm{eV}}{N+1}
 
 を考えると、\ :numref:`fig-hchain-gaps` の破線で示されるように、HOMO–LUMO軌道ギャップの水素鎖長依存性のプロットによくフィットすることが分かります。\
-上式 :eq:`rks-pbe-gaps` は、半充填の最近接強束縛模型での有限サイズギャップ
+上式 :eq:`rks-pbe-gaps` は、半充填の最近接強束縛模型での\ `有限サイズギャップ <https://technical-notes.quemix.com/solid/finite_chain.html#homo-lumo-gap-open-chain>`__
 
 .. math::
 
@@ -221,7 +221,7 @@ PBEの準位は半充填位置 :math:`ka = \pi/2` をはさんで大きな段差
 
 
 原因を探るため、隣り合う原子の間の電子的な結びつきを調べます。\
-重なり行列 :math:`S` と（スピンについて和をとった）密度行列 :math:`D` から、Löwdin直交化した密度行列
+重なり行列 :math:`S` と（スピンについて和をとった）密度行列 :math:`D` から、\ `Löwdin直交化 <https://technical-notes.quemix.com/electronic/lowdin.html>`__\ した密度行列
 
 .. math::
 
@@ -234,7 +234,7 @@ PBEの準位は半充填位置 :math:`ka = \pi/2` をはさんで大きな段差
 
   B_i = P^{\mathrm{L}}_{i,i+1}
 
-として使います（これはこの解析のための指標で、結合次数の唯一の定義ではありません）。\
+として使います（これはこの解析のための指標で、\ `結合次数 <https://technical-notes.quemix.com/electronic/bond_order.html>`__\ の唯一の定義ではありません）。\
 例えば、最近接強束縛模型の場合であれば、波動関数
 
 .. math::
@@ -288,11 +288,11 @@ PBEでは0.67と0.61程度の小さな交替にとどまります。これは、
 .. 端のある有限鎖では、単純な強束縛模型でも端に起因する結合次数の振動が生じ、鎖の中央に向かって弱まります。PBEの交替振幅が原子数とともに小さくなる傾向は、この端の効果とよく合います。これに対してRHFの交替は、少なくとも :math:`N` = 64までは鎖の中央に残り続けます。
 
 RHFの解のように、 **原子核は等間隔のまま、電子による結合の強さだけが「強・弱・強・弱」と交替する状態** は、\
-結合次数波あるいは結合秩序波（bond-order wave、BOW）と呼ばれています\
-（原子そのものが交互に変位する Peierls 歪みとは区別が必要です）。
+`結合次数波 <https://technical-notes.quemix.com/solid/peierls_instability.html#peierls-bond-order-wave>`__\ あるいは結合秩序波（bond-order wave、BOW）と呼ばれています\
+（原子そのものが交互に変位する\ `Peierls 歪み <https://technical-notes.quemix.com/solid/peierls_instability.html>`__\ とは区別が必要です）。
 
 BOW状態が無限鎖でも保たれるとすると、電子状態の周期は :math:`a` から :math:`2a` に倍化します。\
-これは、強弱2種類のホッピング :math:`t_1, t_2` を交互に並べた Su-Schrieffer-Heeger (SSH) 模型 [5]_ と呼ばれる強束縛模型で記述できる状態となっており、\
+これは、強弱2種類のホッピング :math:`t_1, t_2` を交互に並べた `Su-Schrieffer-Heeger (SSH) 模型 <https://technical-notes.quemix.com/solid/tightbinding.html#tb-ssh>`__ [5]_ と呼ばれる強束縛模型で記述できる状態となっており、\
 簡単な計算から、折り返されたバンドの境界に
 
 .. math::
@@ -309,7 +309,7 @@ BOW状態が無限鎖でも保たれるとすると、電子状態の周期は :
 スピン分極を考慮した場合
 ========================================
 
-ここまでの計算は、上向きスピンと下向きスピンの電子に同じ空間軌道を使わせるスピン制限計算でした。\
+ここまでの計算は、上向きスピンと下向きスピンの電子に同じ空間軌道を使わせる\ `スピン制限計算 <https://technical-notes.quemix.com/electronic/spin_restriction.html>`__\ でした。\
 そこで、両スピンの軌道を独立に最適化できるUHFとUKS-PBEでも計算してみました。\
 バンド風プロットの結果を :numref:`fig-hchain-uhf-spectrum` および :numref:`fig-hchain-uks-spectrum` に示します。
 
@@ -375,7 +375,7 @@ RHFで大きかったBOWはほぼ消え、代わりに **隣り合う原子ご�
 もちろん、RHF および RKS-PBE も、反強磁性的な解よりエネルギーの高い状態です\
 （\ :math:`N` = 32では、1原子あたり、RHFはUHFより約1.49 eV、RKS-PBEはUKS-PBEより約0.125 eV高くなります）。
 
-したがって、HFとPBEでそれぞれの手法内の全エネルギーを比べると、今回得られた解の中では、どちらの手法でも反強磁性的な解が最も安定です。\
+したがって、HFとPBEでそれぞれの手法内の全エネルギーを比べると、今回得られた解の中では、どちらの手法でも\ `反強磁性的な解 <https://technical-notes.quemix.com/electronic/hubbard_model.html#antiferromagnetic-mean-field>`__\ が最も安定です。\
 そしてこの「スピンの向きが異なるサイトが隣同士になっている」という状況は、とりもなおさず、\
 系の周期を2倍にするという効果につながることになります。
 
@@ -395,7 +395,7 @@ RHFで大きかったBOWはほぼ消え、代わりに **隣り合う原子ご�
 しかしその一方で「強相関電子系」と呼ばれる特別な系の記述を不得手とすることも知られています。
 
 実は、水素原子鎖は、電子相関を扱う手法のベンチマークとして広く使われている系です。\
-多体計算による研究では、原子間距離に応じてMott絶縁体的な振る舞い、準長距離の反強磁性相関、絶縁体–金属転移などの性質が報告されています [2]_ 。\
+多体計算による研究では、原子間距離に応じて\ `Mott絶縁体 <https://technical-notes.quemix.com/electronic/hubbard_model.html#mott-insulator>`__\ 的な振る舞い、準長距離の反強磁性相関、絶縁体–金属転移などの性質が報告されています [2]_ 。\
 有限の水素鎖でHF解の安定性と対称性の破れを調べた古典的な研究もあります [3]_ 。\
 また別の研究では、原子間距離1.4 Åの水素鎖について、PBEなどがほぼゼロのギャップを与える一方、密度行列繰り込み群（DMRG）による多電子計算では絶縁体ギャップが得られています [4]_ 。\
 

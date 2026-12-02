@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:49+0900\n"
+"POT-Creation-Date: 2026-12-03 01:07+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -35,19 +35,19 @@ msgstr ""
 
 #: ../../gas_laws/five_gases_avogadro.rst:9
 msgid ""
-"前回の :doc:`argon_molar_volume` では、Arの体積を変えて圧力を調べました。\\ 今回はセルの大きさと分子数をそろえ、気体の種類だけを変えます。"
-" そのとき、分子の重心の速さと気体の圧力に、どんな違いが出るかを比べます。"
+"前回の :doc:`argon_molar_volume` では、Arの体積を変えて圧力を調べました。\\ "
+"今回はセルの大きさと分子数をそろえ、気体の種類だけを変えます。 そのとき、分子の重心の速さと気体の圧力に、どんな違いが出るかを比べます。"
 msgstr ""
-"In the previous part (:doc:`argon_molar_volume`), we examined pressure by varying the"
-" volume of Ar. Here, we keep the cell size and number of molecules the same and vary "
-"only the gas species. We then compare the molecular center-of-mass speeds and gas "
-"pressures."
+"In the previous part (:doc:`argon_molar_volume`), we examined pressure by"
+" varying the volume of Ar. Here, we keep the cell size and number of "
+"molecules the same and vary only the gas species. We then compare the "
+"molecular center-of-mass speeds and gas pressures."
 
-#: ../../gas_laws/five_gases_avogadro.rst:13
+#: ../../gas_laws/five_gases_avogadro.rst:14
 msgid "計算対象と計算条件"
 msgstr "Systems and Calculation Conditions"
 
-#: ../../gas_laws/five_gases_avogadro.rst:15
+#: ../../gas_laws/five_gases_avogadro.rst:16
 msgid ""
 "今回比較するのは、H₂、N₂、O₂、Ar、CO₂の5種類です。\\ 使った分子モデルを :numref:`fig-five-gas-models`"
 " に示します。\\ Arは1原子が1個の気体粒子に相当するので、ここでは他の気体と合わせて粒子数を「分子数」と呼びます。"
@@ -57,7 +57,7 @@ msgstr ""
 " gas particle. We use “number of molecules” for the particle count across"
 " all five gases."
 
-#: ../../gas_laws/five_gases_avogadro.rst:24
+#: ../../gas_laws/five_gases_avogadro.rst:25
 msgid ""
 "各気体の440 ps時点の保存座標から代表1分子を取り出し、分子の平面を紙面に合わせて回転した図です。\\ "
 "結合距離の表示スケールは5種で共通です。球の半径は表示用の0.022 nmで、原子の物理的な大きさを表しません。\\ "
@@ -73,7 +73,7 @@ msgstr ""
 "model. \\ The registered CO₂ model allows the angle to bend slightly, so "
 "the figure also shows the bend in the saved coordinates as it is."
 
-#: ../../gas_laws/five_gases_avogadro.rst:29
+#: ../../gas_laws/five_gases_avogadro.rst:30
 msgid ""
 "条件を :numref:`tab-five-gas-conditions` にまとめます。\\ "
 "H₂・N₂・O₂を2,000原子にするのは、1,000分子をそろえるためです。\\ "
@@ -84,75 +84,75 @@ msgstr ""
 "\\ Using 1,000 atoms for every gas would give different numbers of gas "
 "particles."
 
-#: ../../gas_laws/five_gases_avogadro.rst:33
+#: ../../gas_laws/five_gases_avogadro.rst:34
 msgid "5気体の比較条件"
 msgstr "Conditions for comparing the five gases"
 
-#: ../../gas_laws/five_gases_avogadro.rst:39
+#: ../../gas_laws/five_gases_avogadro.rst:40
 msgid "項目"
 msgstr "Item"
 
-#: ../../gas_laws/five_gases_avogadro.rst:40
+#: ../../gas_laws/five_gases_avogadro.rst:41
 msgid "条件"
 msgstr "Conditions"
 
-#: ../../gas_laws/five_gases_avogadro.rst:41
+#: ../../gas_laws/five_gases_avogadro.rst:42
 msgid "分子数"
 msgstr "Number of molecules"
 
-#: ../../gas_laws/five_gases_avogadro.rst:42
+#: ../../gas_laws/five_gases_avogadro.rst:43
 msgid "各1,000。原子数はAr：1,000、H₂・N₂・O₂：各2,000、CO₂：3,000"
 msgstr ""
 "1,000 each, with 1,000 atoms for Ar, 2,000 each for H₂, N₂, and O₂, and "
 "3,000 for CO₂"
 
-#: ../../gas_laws/five_gases_avogadro.rst:43
+#: ../../gas_laws/five_gases_avogadro.rst:44
 msgid "温度・セル"
 msgstr "Temperature and cell"
 
-#: ../../gas_laws/five_gases_avogadro.rst:44
+#: ../../gas_laws/five_gases_avogadro.rst:45
 msgid "273.15 K、一辺33.3879144 nmの立方体、3方向周期境界"
 msgstr ""
 "273.15 K, cubic cell 33.3879144 nm on a side, periodic boundary "
 "conditions in all three directions"
 
-#: ../../gas_laws/five_gases_avogadro.rst:45
+#: ../../gas_laws/five_gases_avogadro.rst:46
 msgid "計算方法"
 msgstr "Calculation method"
 
-#: ../../gas_laws/five_gases_avogadro.rst:46
+#: ../../gas_laws/five_gases_avogadro.rst:47
 msgid "GROMACS 2026.2標準混合精度版、WSLローカルCPU、NVT、確率的動力学による温度制御"
 msgstr ""
 "Standard mixed-precision GROMACS 2026.2, local CPU on WSL, NVT, "
 "temperature control by stochastic dynamics"
 
-#: ../../gas_laws/five_gases_avogadro.rst:47
+#: ../../gas_laws/five_gases_avogadro.rst:48
 msgid "時間刻み"
 msgstr "Time step"
 
-#: ../../gas_laws/five_gases_avogadro.rst:48
+#: ../../gas_laws/five_gases_avogadro.rst:49
 msgid "H₂：0.5 fs、ほかの4種：2 fs"
 msgstr "0.5 fs for H₂, 2 fs for the other four gases"
 
-#: ../../gas_laws/five_gases_avogadro.rst:49
+#: ../../gas_laws/five_gases_avogadro.rst:50
 msgid "測定区間"
 msgstr "Production period"
 
-#: ../../gas_laws/five_gases_avogadro.rst:50
+#: ../../gas_laws/five_gases_avogadro.rst:51
 msgid "全440 psのうち40 psより後の400 ps。各3シード"
 msgstr "400 ps after the first 40 ps of the 440 ps run. Three seeds for each gas"
 
-#: ../../gas_laws/five_gases_avogadro.rst:51
+#: ../../gas_laws/five_gases_avogadro.rst:52
 msgid "分子内の運動"
 msgstr "Intramolecular motion"
 
-#: ../../gas_laws/five_gases_avogadro.rst:52
+#: ../../gas_laws/five_gases_avogadro.rst:53
 msgid "H₂・N₂・O₂は結合長を拘束。CO₂はC–Oを2本拘束し、角度には調和ポテンシャル"
 msgstr ""
 "Bond lengths constrained for H₂, N₂, and O₂. Two C–O bonds constrained "
 "and a harmonic potential for the bond angle in CO₂"
 
-#: ../../gas_laws/five_gases_avogadro.rst:54
+#: ../../gas_laws/five_gases_avogadro.rst:55
 #, python-brace-format
 msgid ""
 "計算には、それぞれの気体についてQuloudに登録されているモデルを使います。\\ "
@@ -170,11 +170,11 @@ msgstr ""
 "departures from the standard Quloud settings are documented in "
 ":doc:`reproduction`."
 
-#: ../../gas_laws/five_gases_avogadro.rst:61
+#: ../../gas_laws/five_gases_avogadro.rst:62
 msgid "分子の重心速度"
 msgstr "Molecular Center-of-Mass Velocity"
 
-#: ../../gas_laws/five_gases_avogadro.rst:63
+#: ../../gas_laws/five_gases_avogadro.rst:64
 msgid ""
 "軽い気体の分子は、重い気体の分子より速く動くと予想されます。\\ "
 "ただし、H₂やCO₂の原子の速度には、分子全体の移動に加えて回転や内部の動きも混ざります。\\ "
@@ -186,7 +186,7 @@ msgstr ""
 "molecule. \\ For each molecule, we therefore take the mass-weighted "
 "average of the atomic velocities to obtain its center-of-mass velocity."
 
-#: ../../gas_laws/five_gases_avogadro.rst:67
+#: ../../gas_laws/five_gases_avogadro.rst:68
 msgid ""
 "速さを比べる指標には、重心速度の二乗を分子と時刻について平均した後に平方根を取る、\\ 二乗平均平方根速度 "
 ":math:`v_{\\mathrm{rms}}` を使います。\\ 理想気体の理論式は、モル質量 :math:`M` "
@@ -197,7 +197,7 @@ msgstr ""
 "the root-mean-square speed :math:`v_{\\mathrm{rms}}`. \\ For an ideal "
 "gas, with molar mass :math:`M` in kg/mol, this is given by"
 
-#: ../../gas_laws/five_gases_avogadro.rst:71
+#: ../../gas_laws/five_gases_avogadro.rst:72
 msgid ""
 "\\begin{aligned}\n"
 "v_{\\mathrm{rms}}&=\\sqrt{\\langle|\\boldsymbol{v}_{\\mathrm{COM}}|^2\\rangle}\\\\"
@@ -211,7 +211,7 @@ msgstr ""
 "&=\\sqrt{\\frac{3RT}{M}}.\n"
 "\\end{aligned}"
 
-#: ../../gas_laws/five_gases_avogadro.rst:79
+#: ../../gas_laws/five_gases_avogadro.rst:80
 msgid ""
 "理論値とMDの測定値を :numref:`tab-five-gas-speeds` と :numref:`fig-five-gas-speeds`"
 " で比較します。\\ 理論値にはモデルが持つ原子質量の合計を用いており、MDの速度から理論線を調整してはいません。"
@@ -221,7 +221,7 @@ msgstr ""
 " the sum of the atomic masses in each model. The MD velocities were not "
 "used to adjust the theoretical curve."
 
-#: ../../gas_laws/five_gases_avogadro.rst:82
+#: ../../gas_laws/five_gases_avogadro.rst:83
 msgid "分子の重心の二乗平均平方根速度"
 msgstr "Molecular center-of-mass root-mean-square speed"
 
@@ -321,7 +321,7 @@ msgstr "393.5"
 msgid "393.4 ± 0.2"
 msgstr "393.4 ± 0.2"
 
-#: ../../gas_laws/five_gases_avogadro.rst:95
+#: ../../gas_laws/five_gases_avogadro.rst:96
 msgid ""
 "横軸はモル質量（g/mol）、縦軸は分子重心の二乗平均平方根速度（m/s）です。\\ 点と誤差棒は :numref:`tab-five-gas-"
 "speeds` のMD平均と1標準誤差、曲線は式 :eq:`eq-gas-speed` による273.15 Kの事前予測です。\\ "
@@ -337,30 +337,32 @@ msgstr ""
 "from the atomic velocities saved in the output. \\ They are not atomic "
 "speeds or values obtained from differences of the saved coordinates."
 
-#: ../../gas_laws/five_gases_avogadro.rst:100
+#: ../../gas_laws/five_gases_avogadro.rst:101
 msgid ""
 "MDの速さは、どの気体でも理論値と0.1%以内で一致しました。\\ 最も軽いH₂は約1,840 m/s、最も重いCO₂は約390 "
-"m/sで、軽い分子ほど速く、重い分子ほどゆっくり動きます。\\ "
-"ただし、今回の温度制御は各原子に温度に応じた揺らぎを直接与え、熱平衡の速度分布へ近づける方法です [2]_ 。\\ "
+"m/sで、軽い分子ほど速く、重い分子ほどゆっくり動きます。\\ ただし、今回の温度制御は各原子に温度に応じた揺らぎを直接与え、\\ "
+"`熱平衡の速度分布 <https://technical-notes.quemix.com/thermo/gas_pressure.html"
+"#maxwell-boltzmann-distribution>`__\\ へ近づける方法です [2]_ 。\\ "
 "この一致は、そのように作った分布から分子全体の運動を正しく取り出せることを確認したものです。\\ "
 "分子どうしの衝突だけで、この関係が生まれる過程を独立に示したものではありません。"
 msgstr ""
-"The MD speeds agreed with the theoretical values to within 0.1% for every"
-" gas. \\ The lightest gas, H₂, moves at about 1,840 m/s and the heaviest,"
-" CO₂, at about 390 m/s: lighter molecules move faster and heavier ones "
-"move more slowly. \\ However, the temperature control used here applies "
+"The MD speeds agreed with the theoretical values to within 0.1% for every "
+"gas. \\ The lightest gas, H₂, moves at about 1,840 m/s and the heaviest, "
+"CO₂, at about 390 m/s: lighter molecules move faster and heavier ones move "
+"more slowly. \\ However, the temperature control used here applies "
 "temperature-dependent fluctuations directly to each atom to bring the "
-"velocities toward a thermal equilibrium distribution [2]_. \\ This "
-"agreement confirms that the motion of whole molecules can be correctly "
-"extracted from a distribution generated in this way. \\ It does not "
-"independently show how this relationship arises from collisions between "
+"velocities toward a `thermal equilibrium distribution "
+"<https://technical-notes.quemix.com/thermo/gas_pressure.html#maxwell-boltzmann-distribution>`__ "
+"[2]_. \\ This agreement confirms that the motion of whole molecules can be "
+"correctly extracted from a distribution generated in this way. \\ It does "
+"not independently show how this relationship arises from collisions between "
 "molecules alone."
 
-#: ../../gas_laws/five_gases_avogadro.rst:107
+#: ../../gas_laws/five_gases_avogadro.rst:108
 msgid "圧力とアボガドロの法則"
 msgstr "Pressure and Avogadro’s Law"
 
-#: ../../gas_laws/five_gases_avogadro.rst:109
+#: ../../gas_laws/five_gases_avogadro.rst:110
 msgid ""
 "では、速さがこれだけ違う分子を同じ数だけ入れたとき、圧力はどうなるでしょうか。\\ セルの一辺33.3879144 "
 "nmは、第1回と同じく、理想気体ならちょうど1 atmになる大きさです。\\ 理想気体の予測は1.01325 bar（1 atm）です。\\ "
@@ -376,7 +378,7 @@ msgstr ""
 "ideal gas equation. \\ The results are shown in :numref:`fig-five-gas-"
 "pressure`."
 
-#: ../../gas_laws/five_gases_avogadro.rst:120
+#: ../../gas_laws/five_gases_avogadro.rst:121
 msgid ""
 "横軸は5種類の気体、縦軸は圧力（bar）です。\\ "
 "塗りつぶした丸は標準混合精度、白抜きの四角は倍精度の参考計算による各3シードのSD平均です。\\ "
@@ -402,7 +404,7 @@ msgstr ""
 "comparison because numerical convergence of the small differences between"
 " gases has not been confirmed."
 
-#: ../../gas_laws/five_gases_avogadro.rst:128
+#: ../../gas_laws/five_gases_avogadro.rst:129
 msgid ""
 "分子の速さが大きく違っても、 :numref:`tab-five-gas-conditions` "
 "の時間刻みで計算した圧力は1.0126〜1.0206 barで、5種類とも理想気体の予測から1%以内でした。\\ "
@@ -422,7 +424,7 @@ msgstr ""
 " and compared pressures, so we did not fit the volume at 1 atm itself for"
 " each gas."
 
-#: ../../gas_laws/five_gases_avogadro.rst:134
+#: ../../gas_laws/five_gases_avogadro.rst:135
 msgid ""
 "ただし、この「1%以内」は採用した時間刻みでの結果です。\\ "
 "拘束のある分子では、GROMACSの標準の混合精度版（計算の多くを単精度で行う）で時間刻みを小さくすると、計算上の誤差で圧力が高くなる条件がありました。\\"
@@ -446,18 +448,22 @@ msgstr ""
 "interpret them as differences in the properties of the gases. \\ The "
 "values and control conditions are documented in :doc:`reproduction`."
 
-#: ../../gas_laws/five_gases_avogadro.rst:142
+#: ../../gas_laws/five_gases_avogadro.rst:143
 msgid "分子の質量と運動エネルギー"
 msgstr "Molecular Mass and Kinetic Energy"
 
-#: ../../gas_laws/five_gases_avogadro.rst:144
-msgid "理想気体では、圧力と分子の重心運動の関係を、分子1個の質量を :math:`m` として\\ 次のように書けます。"
+#: ../../gas_laws/five_gases_avogadro.rst:145
+msgid ""
+"理想気体では、\\ `圧力と分子の重心運動の関係 <https://technical-"
+"notes.quemix.com/thermo/gas_pressure.html#kinetic-pressure>`__\\ "
+"を、分子1個の質量を :math:`m` として\\ 次のように書けます。"
 msgstr ""
-"For an ideal gas, the relationship between pressure and molecular center-"
-"of-mass motion, where :math:`m` denotes the mass of one molecule, \\ is "
-"given by"
+"For an ideal gas, the `relationship between pressure and molecular "
+"center-of-mass motion "
+"<https://technical-notes.quemix.com/thermo/gas_pressure.html#kinetic-pressure>`__, "
+"where :math:`m` denotes the mass of one molecule, is given by"
 
-#: ../../gas_laws/five_gases_avogadro.rst:147
+#: ../../gas_laws/five_gases_avogadro.rst:148
 msgid ""
 "\\begin{aligned}\n"
 "P&=\\frac{1}{3}\\frac{N}{V}m\\langle v_{\\mathrm{COM}}^2\\rangle,\\\\\n"
@@ -469,14 +475,14 @@ msgstr ""
 "m\\langle v_{\\mathrm{COM}}^2\\rangle&=3k_{\\mathrm B}T.\n"
 "\\end{aligned}"
 
-#: ../../gas_laws/five_gases_avogadro.rst:154
+#: ../../gas_laws/five_gases_avogadro.rst:155
 msgid "周期境界のセルには壁がありませんが、仮想的な面を横切る運動量の流れとしても同じ式を考えることができます。"
 msgstr ""
 "Although the cell with periodic boundary conditions has no walls, the "
 "same equation can be understood in terms of momentum flux across an "
 "imaginary surface."
 
-#: ../../gas_laws/five_gases_avogadro.rst:156
+#: ../../gas_laws/five_gases_avogadro.rst:157
 #, python-brace-format
 msgid ""
 "質量が大きくなると、同じ温度での速さの二乗は小さくなります。\\ この二つを掛けた量は一定なので、式を合わせると\\ "
@@ -489,54 +495,59 @@ msgstr ""
 "heavier molecules can move more slowly and still give nearly the same "
 "pressure at the same temperature."
 
-#: ../../gas_laws/five_gases_avogadro.rst:161
+#: ../../gas_laws/five_gases_avogadro.rst:162
 #, python-brace-format
 msgid ""
-"この説明は、分子間の力を無視できる希薄な気体についての近似です。\\ GROMACSの圧力には分子間力や拘束力の寄与も含まれます [1]_ 。\\"
-" また、分子の回転や変角の運動は、分子全体の並進と区別しなければなりません。\\ "
+"この説明は、分子間の力を無視できる希薄な気体についての近似です。\\ GROMACSの圧力には\\ `分子間力や拘束力の寄与 <https"
+"://technical-notes.quemix.com/thermo/gas_pressure.html#virial-"
+"pressure>`__\\ も含まれます [1]_ 。\\ また、分子の回転や変角の運動は、分子全体の並進と区別しなければなりません。\\ "
 "全体の温度の表示だけでは、これらの間に熱が十分行き渡ったかは分かりません。\\ その例を次の :numref:`{number}. {name} "
 "<gas-five-thermostat>` で示します。"
 msgstr ""
-"This explanation is an approximation for a dilute gas whose "
-"intermolecular forces can be neglected. \\ The GROMACS pressure also "
-"includes contributions from intermolecular and constraint forces [1]_. \\"
-" Molecular rotation and bending must also be distinguished from "
-"translation of the molecule as a whole. \\ The displayed overall "
-"temperature alone does not tell whether heat has been sufficiently "
-"distributed among these motions. \\ An example is shown in the next "
-"section, :numref:`{number}. {name} <gas-five-thermostat>`."
+"This explanation is an approximation for a dilute gas whose intermolecular "
+"forces can be neglected. \\ The GROMACS pressure also includes "
+"`contributions from intermolecular and constraint forces "
+"<https://technical-notes.quemix.com/thermo/gas_pressure.html#virial-pressure>`__ "
+"[1]_. \\ Molecular rotation and bending must also be distinguished from "
+"translation of the molecule as a whole. \\ The displayed overall temperature "
+"alone does not tell whether heat has been sufficiently distributed among "
+"these motions. \\ An example is shown in the next section, "
+":numref:`{number}. {name} <gas-five-thermostat>`."
 
-#: ../../gas_laws/five_gases_avogadro.rst:170
+#: ../../gas_laws/five_gases_avogadro.rst:171
 msgid "温度制御"
 msgstr "Temperature Control"
 
-#: ../../gas_laws/five_gases_avogadro.rst:172
+#: ../../gas_laws/five_gases_avogadro.rst:173
 msgid ""
 "第1回のArでは、Quloudの既定の温度制御で、全体の温度を一定に保つV-rescaleを使いました。\\ 同じV-"
 "rescaleでH₂・N₂・O₂・CO₂を計算すると、CO₂では全体の温度が約273 Kでも、重心の速さは約440〜443 "
 "m/sで理論値より約12%速く、圧力も約1.27 barになりました。\\ "
-"希薄な気体では分子どうしの衝突がまれなため、並進と回転（CO₂では変角も）の間で熱が十分行き渡っていないと考えられます。\\ "
+"希薄な気体では分子どうしの衝突がまれなため、並進と回転（CO₂では変角も）の間で\\ `熱が十分行き渡っていない <https"
+"://technical-notes.quemix.com/thermo/gas_pressure.html#translational-"
+"rotational-equilibration>`__\\ と考えられます。\\ "
 "このように、全体の温度が設定値に近くても、分子の並進が同じ温度になっているとは限りません。分子の気体では重心の速さも確かめる必要があります。\\ "
 "そこで今回は、各原子に熱浴を作用させる確率的動力学（SD）を使いました。\\ V-rescaleで計算した速さと圧力は :numref:`tab-"
 "vrescale-reference` に、温度も含む数値は配布データの ``vrescale_reference.csv`` に載せています。"
 msgstr ""
-"For Ar in Part 1, we used V-rescale, Quloud’s default temperature "
-"control, which keeps the overall temperature constant. \\ When we "
-"calculated H₂, N₂, O₂, and CO₂ with the same V-rescale, the center-of-"
-"mass speed of CO₂ was about 440–443 m/s, roughly 12% above the "
-"theoretical value, even though the overall temperature was about 273 K, "
-"and the pressure reached about 1.27 bar. \\ Collisions between molecules "
-"are rare in a dilute gas, so heat is likely not sufficiently distributed "
-"between translation and rotation (and, for CO₂, bending). \\ Thus, even "
-"when the overall temperature is close to the set value, the translation "
-"of the molecules is not necessarily at the same temperature. For "
-"molecular gases, the center-of-mass speed also needs to be checked. \\ We"
-" therefore used stochastic dynamics (SD), which applies a heat bath to "
-"each atom. \\ The speeds and pressures calculated with V-rescale are "
-"listed in :numref:`tab-vrescale-reference`, and the values including "
-"temperatures are in ``vrescale_reference.csv`` in the distributed data."
+"For Ar in Part 1, we used V-rescale, Quloud’s default temperature control, "
+"which keeps the overall temperature constant. \\ When we calculated H₂, N₂, "
+"O₂, and CO₂ with the same V-rescale, the center-of-mass speed of CO₂ was "
+"about 440–443 m/s, roughly 12% above the theoretical value, even though the "
+"overall temperature was about 273 K, and the pressure reached about 1.27 "
+"bar. \\ Collisions between molecules are rare in a dilute gas, so heat is "
+"likely `not sufficiently distributed "
+"<https://technical-notes.quemix.com/thermo/gas_pressure.html#translational-rotational-equilibration>`__ "
+"between translation and rotation (and, for CO₂, bending). \\ Thus, even when "
+"the overall temperature is close to the set value, the translation of the "
+"molecules is not necessarily at the same temperature. For molecular gases, "
+"the center-of-mass speed also needs to be checked. \\ We therefore used "
+"stochastic dynamics (SD), which applies a heat bath to each atom. \\ The "
+"speeds and pressures calculated with V-rescale are listed in "
+":numref:`tab-vrescale-reference`, and the values including temperatures are "
+"in ``vrescale_reference.csv`` in the distributed data."
 
-#: ../../gas_laws/five_gases_avogadro.rst:179
+#: ../../gas_laws/five_gases_avogadro.rst:180
 msgid ""
 "今回のSDは緩和時間0.1 psの強い熱浴を使っています。\\ "
 "速さの分布を比べる数値実験であり、実際の分子の飛び方や衝突時間を再現する計算としては使いません。"
@@ -546,11 +557,11 @@ msgstr ""
 " intended to reproduce the actual motion or collision times of real "
 "molecules."
 
-#: ../../gas_laws/five_gases_avogadro.rst:183
+#: ../../gas_laws/five_gases_avogadro.rst:184
 msgid "この数値実験から分かること"
 msgstr "What the Numerical Experiment Shows"
 
-#: ../../gas_laws/five_gases_avogadro.rst:185
+#: ../../gas_laws/five_gases_avogadro.rst:186
 #, python-brace-format
 msgid ""
 "分子の重心の二乗平均平方根速度は、5種類とも理想気体の理論値 :math:`\\sqrt{3RT/M}` "
@@ -564,7 +575,7 @@ msgstr ""
 " brought close to thermal equilibrium; it does not show that this "
 "relationship arises from collisions between molecules alone."
 
-#: ../../gas_laws/five_gases_avogadro.rst:186
+#: ../../gas_laws/five_gases_avogadro.rst:187
 msgid ""
 "同じ数の分子を同じ温度・体積に入れると、採用した時間刻みでは、5種類とも圧力が理想気体の予測（1 "
 "atm）から1%以内でした。重い分子はゆっくり動くので、分子1個の質量と速さの二乗の積は質量によらず、圧力も質量によりません。"
@@ -576,7 +587,7 @@ msgstr ""
 " square of its speed does not depend on the mass, and neither does the "
 "pressure."
 
-#: ../../gas_laws/five_gases_avogadro.rst:187
+#: ../../gas_laws/five_gases_avogadro.rst:188
 msgid "気体ごとの1%未満の圧力差は、時間刻みや計算精度で変わるため、物性の差としては扱いません。また、分子の気体では、全体の温度だけでなく分子の並進の速さも確かめる必要があります。"
 msgstr ""
 "Pressure differences of less than 1% between gases change with the time "
@@ -585,7 +596,7 @@ msgstr ""
 "temperature but also the translational speed of the molecules needs to be"
 " checked."
 
-#: ../../gas_laws/five_gases_avogadro.rst:189
+#: ../../gas_laws/five_gases_avogadro.rst:190
 msgid ""
 "今回の結果は、登録モデルによる希薄な古典気体の数値実験です。\\ "
 "H₂の量子力学的な回転・振動や、実在気体の高精度な状態方程式まで再現するものではありません。\\ "
@@ -598,7 +609,7 @@ msgstr ""
 "experiment, because interactions and the limitations of the models become"
 " more pronounced."
 
-#: ../../gas_laws/five_gases_avogadro.rst:193
+#: ../../gas_laws/five_gases_avogadro.rst:194
 msgid ""
 "GROMACS 2026.2, `Molecular Dynamics <https://manual.gromacs.org/2026.2"
 "/reference-manual/algorithms/molecular-dynamics.html>`__ 。モデルの文献は "
@@ -608,7 +619,7 @@ msgstr ""
 "/reference-manual/algorithms/molecular-dynamics.html>`__. See "
 ":doc:`reproduction` for references for the models."
 
-#: ../../gas_laws/five_gases_avogadro.rst:194
+#: ../../gas_laws/five_gases_avogadro.rst:195
 msgid ""
 "GROMACS 2026.2, `Stochastic Dynamics <https://manual.gromacs.org/2026.2"
 "/reference-manual/algorithms/stochastic-dynamics.html>`__ 。"
