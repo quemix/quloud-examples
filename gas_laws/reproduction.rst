@@ -268,7 +268,7 @@ TRRの速度の単位nm/psを1,000倍してm/sへ換算しています。\
 
 P–Vフィットは一辺30、33、33.3879144、36 nmの4点について :math:`P=a/V_m+b` の係数を両方自由に決めます。\
 推定体積は :math:`a/(1.01325-b)` です。\
-同じシードを体積間で共有する相関を、同時刻のブロックとシード間の\ `共分散で伝播 <https://technical-notes.quemix.com/md/statistical_errors.html#error-propagation>`__\ します。\
+体積ごとの圧力を同じシードで対応づけて求めた共分散と、各シード内で同時刻のブロックを対応づけて求めた共分散を使い、\ `推定体積の誤差へ伝播させます <https://technical-notes.quemix.com/md/statistical_errors.html#error-propagation>`__\ 。\
 この誤差には、相互作用モデル、積分条件、有限サイズによる偏りは含めません。
 
 全系の重心運動を除くと\ `3自由度が失われ <https://technical-notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-freedom>`__\ 、単原子の理想系では圧力の期待値が\
