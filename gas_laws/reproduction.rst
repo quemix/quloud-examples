@@ -8,7 +8,7 @@
 この例題の数値は、WSL上のDockerでGROMACS 2026.2を実行して得たものです。\
 Quloudの画面から投入したジョブではありません。\
 Quloud用のCIF入力・トポロジー生成・ローカル実行ランナーを用いました。\
-記事のArのP–V計算と5気体比較は、標準イメージの混合精度で実行しています。\
+記事のArのP–V計算と5気体比較は、標準イメージの\ `混合精度 <https://technical-notes.quemix.com/md/floating_point_precision.html#mixed-precision>`__\ で実行しています。\
 数値精度の影響を確かめるため、同じGROMACS 2026.2の倍精度ビルドで行った対照計算も保存しています。\
 モデルYAMLとトポロジー生成処理は共通です。\
 Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。
@@ -176,10 +176,12 @@ H₂は時間刻みが0.5 fsなので、出力間隔を ``nstcalcenergy = nstene
 .. important::
 
    この記事の混合精度での比較を再現するときは、時間刻みをH₂は0.5 fs、ほかは2 fsにし、表の値より小さくしないでください。\
-   `拘束力による圧力 <https://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__\ の数値誤差は、刻みを小さくするだけでは改善せず、むしろ大きくなる条件があります。\
+   `拘束力による圧力 <https://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__\ の数値誤差は、刻みを小さくするだけでは改善せず、\ `むしろ大きくなる条件 <https://technical-notes.quemix.com/md/floating_point_precision.html#precision-constraints>`__\ があります。\
    これは今回の条件を再現するための指定で、圧力が時間刻みについて収束していることを意味しません。
 
-CO₂はCoulomb項のカットオフとPME格子間隔をともに5倍（1.2 nmを6.0 nm、0.12 nmを0.6 nm）にしています [4]_ 。\
+.. _gas-reproduction-pme:
+
+CO₂はCoulomb項の\ `カットオフとPME格子間隔 <https://technical-notes.quemix.com/md/long_range_electrostatics.html#pme-parameters>`__\ をともに5倍（1.2 nmを6.0 nm、0.12 nmを0.6 nm）にしています [4]_ 。\
 LJ項のカットオフ1.2 nmは変えません。
 
 .. code-block:: ini
@@ -194,7 +196,7 @@ LJ項のカットオフ1.2 nmは変えません。
    lincs-order = 4
    lincs-iter = 1
 
-この調整は数値誤差が0になることを意味しません。\
+この調整は\ `数値誤差 <https://technical-notes.quemix.com/md/long_range_electrostatics.html#ewald-errors>`__\ が0になることを意味しません。\
 倍精度・LINCS次数8・反復2の参考条件で、同じ4つの状態からそれぞれ10ステップ進め、\
 この設定と元の1.2 nm／0.12 nm設定の圧力を比べました。\
 圧力差は各短区間の平均で−0.00070〜−0.00082 bar、瞬間値では最大0.00083 barでした。\
@@ -360,7 +362,7 @@ CO₂では倍精度への変更とLINCS条件の変更が同時に入ってい�
 次数8・反復2は1.00899 ± 0.00390 barでした。\
 また同シードの混合精度・1 fs・400 psでは1.08705 ± 0.00143 barでした。\
 H₂の0.25 fs対照も、混合精度400 psで1.04090 ± 0.00077 bar、倍精度100 psで1.01504 ± 0.00105 barです。\
-計算精度、拘束の解法、時間刻み、測定長を混同せずに比べる必要があります。\
+計算精度、拘束の解法、時間刻み、測定長を\ `混同せずに比べる <https://technical-notes.quemix.com/md/floating_point_precision.html#precision-checks>`__\ 必要があります。\
 次数8・反復2でも収束を示したわけではありません。\
 より高い次数・反復や別解法との比較、PMEの長時間比較を行うまでは、CO₂の−0.69%という参考値を物性として使いません。
 

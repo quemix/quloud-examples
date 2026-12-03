@@ -133,7 +133,7 @@ MDの圧力は、速度から理想気体の式で作るのではなく、GROMAC
 ここでは体積を固定して圧力を比べたので、各気体について1 atmの体積そのものをフィットしたわけではありません。
 
 ただし、この「1%以内」は採用した時間刻みでの結果です。\
-拘束のある分子では、GROMACSの標準の混合精度版（計算の多くを単精度で行う）で時間刻みを小さくすると、計算上の\ `誤差 <https://technical-notes.quemix.com/md/constraints.html#constraint-accuracy>`__\ で圧力が高くなる条件がありました。\
+拘束のある分子では、GROMACSの標準の\ `混合精度版 <https://technical-notes.quemix.com/md/floating_point_precision.html#mixed-precision>`__\ （計算の多くを単精度で行う）で時間刻みを小さくすると、計算上の\ `誤差 <https://technical-notes.quemix.com/md/constraints.html#constraint-accuracy>`__\ で圧力が高くなる条件がありました。\
 H₂を0.25 fsにすると理想値から約+2.7%、CO₂を1 fsにすると約+7.3%になり、「1%以内」から外れます（ :numref:`tab-mixed-timestep` ）。\
 H₂の倍精度では刻みを半分にした対照とも統計誤差の範囲で一致していますが、混合精度の圧力の収束を保証する結果ではありません。\
 1%未満の違いも精度や拘束の計算条件で変わるため、気体ごとの性質の差とは考えません。\

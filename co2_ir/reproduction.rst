@@ -167,7 +167,7 @@ Materialの登録とJobの作成・実行の操作は、マニュアルの `原�
 ``co2_static_standard.zip`` の13個の構造をそれぞれMaterialとして登録し、計算機能「自己無撞着電子状態計算（SCF）」のJobを作って実行します。\
 数値誤差を確かめる場合は、 ``co2_static_small.zip`` （13個）と ``co2_static_shift.zip`` （9個）についても同じ計算を行います。
 
-解析スクリプトは、各Jobの全エネルギーを2次・4次の多項式でフィットして、調和振動数を求めます。
+解析スクリプトは、各Jobの全エネルギーを2次・4次の多項式でフィットして、\ `調和振動数 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#harmonic-frequencies>`__\ を求めます。
 
 * 4次フィット： :math:`|u|\le 0.06` bohrの全点を :math:`E = ku^2/2 + c_3u^3 + c_4u^4` でフィットします。
 * 2次フィット： :math:`|u|\le 0.02` bohrの点だけを :math:`E = ku^2/2` でフィットします。

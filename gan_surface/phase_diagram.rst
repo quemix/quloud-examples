@@ -192,7 +192,7 @@ H₂の分圧は、N₂キャリアでもNH₃の分解で約0.17 atmあり、H�
 論文にならい、振動の分配関数には零点振動の因子を含めていません。\
 Ga原子は並進だけで、基底状態 :sup:`2`\ P\ :sub:`1/2` の縮重度 :math:`g` = 2を使います。
 
-H₂の回転定数と振動数は、Psi4で構造を最適化した後の振動数解析から取ります（ :numref:`tab-gan-h2` ）。\
+H₂の回転定数と振動数は、Psi4で構造を最適化した後の\ `振動数解析 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#harmonic-frequencies-limits>`__\ から取ります（ :numref:`tab-gan-h2` ）。\
 PBEの値は実験値より振動数が約2 %、回転定数が約2.5 %小さくなっています。
 
 .. list-table:: H₂の振動数と回転定数

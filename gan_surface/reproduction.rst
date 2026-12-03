@@ -135,7 +135,7 @@ Materialの登録とJobの作成・実行の操作は、マニュアルの `原�
 -------------------------------
 
 ``h2.xyz`` をMoleculeとして登録し、計算ソフトにPsi4、計算機能に「振動数解析（Psi4）」を選びます。\
-この計算機能は、構造最適化の後に振動数解析を行う2段のワークフローです。\
+この計算機能は、\ `構造最適化の後に振動数解析 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#residual-forces-zero-modes>`__\ を行う2段のワークフローです。\
 入力項目は次のように設定します。表にない項目は既定値のままです。
 
 .. list-table::

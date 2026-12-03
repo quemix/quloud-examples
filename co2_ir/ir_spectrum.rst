@@ -95,9 +95,9 @@ MDの各ステップでは、原子核（価電子分の電荷）と電子密度
 * **変角振動ν₂**：分子が折れ曲がる振動で、分子軸に垂直な方向に双極子が生じます。 :math:`z` 軸に沿った分子なら、 :math:`\mu_x` と :math:`\mu_y` に現れるはずです。
 * **逆対称伸縮振動ν₃**：一方のC–O結合が伸びるとき、もう一方が縮みます。分子軸方向の双極子 :math:`\mu_z` に現れるはずです。
 
-比較の目安として、同じ条件で原子を各モードに沿って少しずつ動かした静的な計算からエネルギーの曲率を求め、調和振動数を見積もりました（\ :numref:`tab-co2-harmonic`\ ）。\
+比較の目安として、同じ条件で原子を各モードに沿って少しずつ動かした静的な計算から\ `エネルギーの曲率 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#hessian-from-finite-differences>`__\ を求め、調和振動数を見積もりました（\ :numref:`tab-co2-harmonic`\ ）。\
 原子の変位 :math:`u` に対する全エネルギーを、 :math:`u` の4次までの多項式と、変位の小さい点だけを使った2次式の2通りでフィットしています。\
-2つの値の差は、フィットに使う変位の範囲による違いです。
+2つの値の差は、フィットに使う\ `変位の範囲 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#optimal-displacement>`__\ による違いです。
 
 .. list-table:: 静的な計算から求めた調和振動数（cm⁻¹）
    :name: tab-co2-harmonic
@@ -118,11 +118,11 @@ MDの各ステップでは、原子核（価電子分の電荷）と電子密度
      - 2337
 
 :math:`u` は酸素原子の変位で、重心が動かないように炭素原子も動かしています。\
-変角振動とν₃では、 :math:`u` の正負でエネルギーが等しいので、正の変位だけを計算しています。
+変角振動とν₃では、 :math:`u` の正負でエネルギーが等しいので、\ `正の変位だけ <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#harmonic-frequencies-limits>`__\ を計算しています。
 
 .. note::
 
-   実空間の格子を使う計算では、原子と格子点の相対的な位置によって、全エネルギーがわずかに変わります（egg-box効果）。\
+   実空間の格子を使う計算では、原子と格子点の相対的な位置によって、全エネルギーがわずかに変わります（\ `egg-box効果 <https://technical-notes.quemix.com/electronic/harmonic_frequencies.html#egg-box-effect>`__\ ）。\
    今回の条件で、分子の形を変えずに :math:`x` 方向へ格子間隔1つ分（0.313 bohr）平行移動させると、全エネルギーは最大91 μHa（温度に換算して約29 K）変化しました。\
    これは、変角振動で :math:`u` = 0.01 bohr動かしたときのエネルギー変化（97 μHa）と同程度です。\
    そのため、柔らかい振動の調和振動数は、変位の選び方に敏感です。\

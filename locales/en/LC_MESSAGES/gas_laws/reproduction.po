@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:41+0900\n"
+"POT-Creation-Date: 2026-12-03 14:00+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -41,19 +41,21 @@ msgstr ""
 msgid ""
 "この例題の数値は、WSL上のDockerでGROMACS 2026.2を実行して得たものです。\\ "
 "Quloudの画面から投入したジョブではありません。\\ Quloud用のCIF入力・トポロジー生成・ローカル実行ランナーを用いました。\\ "
-"記事のArのP–V計算と5気体比較は、標準イメージの混合精度で実行しています。\\ 数値精度の影響を確かめるため、同じGROMACS "
-"2026.2の倍精度ビルドで行った対照計算も保存しています。\\ モデルYAMLとトポロジー生成処理は共通です。\\ "
-"Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。"
+"記事のArのP–V計算と5気体比較は、標準イメージの\\ `混合精度 <https://technical-"
+"notes.quemix.com/md/floating_point_precision.html#mixed-precision>`__\\ "
+"で実行しています。\\ 数値精度の影響を確かめるため、同じGROMACS 2026.2の倍精度ビルドで行った対照計算も保存しています。\\ "
+"モデルYAMLとトポロジー生成処理は共通です。\\ Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。"
 msgstr ""
 "The numerical values in this example were obtained by running GROMACS "
 "2026.2 in Docker on WSL. They are not from jobs submitted through the "
 "Quloud interface. We used CIF inputs, topology generation, and a local "
 "execution runner for Quloud. The Ar P–V calculations and five-gas "
-"comparison in the article were run in mixed precision with the standard "
-"image. To check the effect of numerical precision, we also saved "
-"reference calculations run with a double-precision build of the same "
-"GROMACS 2026.2. The model YAML and topology generation process are common"
-" to both. We have not rerun these calculations through the Quloud "
+"comparison in the article were run in `mixed precision "
+"<https://technical-notes.quemix.com/md/floating_point_precision.html#mixed-precision>`__ "
+"with the standard image. To check the effect of numerical precision, we "
+"also saved reference calculations run with a double-precision build of the "
+"same GROMACS 2026.2. The model YAML and topology generation process are "
+"common to both. We have not rerun these calculations through the Quloud "
 "interface or checked their outputs against the production environment."
 
 #: ../../gas_laws/reproduction.rst:18
@@ -98,7 +100,7 @@ msgstr "Parameters of the registered models"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
 #: ../../gas_laws/analysis/precision_reference.csv:1
-#: ../../gas_laws/reproduction.rst:37 ../../gas_laws/reproduction.rst:385
+#: ../../gas_laws/reproduction.rst:37 ../../gas_laws/reproduction.rst:387
 msgid "気体"
 msgstr "Gas"
 
@@ -115,8 +117,8 @@ msgid "分子内の条件、原子電荷（e）"
 msgstr "Intramolecular settings and atomic charges (e)"
 
 #: ../../gas_laws/analysis/precision_reference.csv:1
-#: ../../gas_laws/reproduction.rst:41 ../../gas_laws/reproduction.rst:410
-#: ../../gas_laws/reproduction.rst:415
+#: ../../gas_laws/reproduction.rst:41 ../../gas_laws/reproduction.rst:412
+#: ../../gas_laws/reproduction.rst:417
 msgid "Ar"
 msgstr "Ar"
 
@@ -133,8 +135,8 @@ msgid "1原子。電荷0"
 msgstr "One atom, charge 0"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:45 ../../gas_laws/reproduction.rst:390
-#: ../../gas_laws/reproduction.rst:395
+#: ../../gas_laws/reproduction.rst:45 ../../gas_laws/reproduction.rst:392
+#: ../../gas_laws/reproduction.rst:397
 msgid "H₂"
 msgstr "H₂"
 
@@ -192,8 +194,8 @@ msgstr ""
 " 0"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:57 ../../gas_laws/reproduction.rst:400
-#: ../../gas_laws/reproduction.rst:405
+#: ../../gas_laws/reproduction.rst:57 ../../gas_laws/reproduction.rst:402
+#: ../../gas_laws/reproduction.rst:407
 msgid "CO₂"
 msgstr "CO₂"
 
@@ -542,42 +544,49 @@ msgid ""
 " = nstvout = nstxout-compressed = 2000`` 、 ``nstlog = 20000`` とします。\\ "
 "どの気体も全体440 psのうち、40 psより後の400 psを測定区間にします。"
 msgstr ""
-"Even with ``tcoupl = no``, the `friction and random forces "
-"<https://technical-notes.quemix.com/md/stochastic_thermostats.html#langevin-integration>`__ "
-"in ``sd`` itself represent a heat bath. \\ We do not use these trajectories "
-"to discuss diffusion coefficients or collision times of real gases. \\ "
-"Because the time step for H₂ is 0.5 fs, set the output intervals to "
-"``nstcalcenergy = nstenergy = 200``, \\ ``nstxout = nstvout = "
-"nstxout-compressed = 2000``, and ``nstlog = 20000``. \\ For every gas, the "
-"production period is the 400 ps after the first 40 ps of the 440 ps run."
+"Even with ``tcoupl = no``, the `friction and random forces <https"
+"://technical-notes.quemix.com/md/stochastic_thermostats.html#langevin-"
+"integration>`__ in ``sd`` itself represent a heat bath. \\ We do not use "
+"these trajectories to discuss diffusion coefficients or collision times "
+"of real gases. \\ Because the time step for H₂ is 0.5 fs, set the output "
+"intervals to ``nstcalcenergy = nstenergy = 200``, \\ ``nstxout = nstvout "
+"= nstxout-compressed = 2000``, and ``nstlog = 20000``. \\ For every gas, "
+"the production period is the 400 ps after the first 40 ps of the 440 ps "
+"run."
 
 #: ../../gas_laws/reproduction.rst:178
 msgid ""
 "この記事の混合精度での比較を再現するときは、時間刻みをH₂は0.5 fs、ほかは2 fsにし、表の値より小さくしないでください。\\ "
 "`拘束力による圧力 <https://technical-notes.quemix.com/md/constraints.html"
-"#constraint-degrees-of-freedom>`__\\ "
-"の数値誤差は、刻みを小さくするだけでは改善せず、むしろ大きくなる条件があります。\\ "
+"#constraint-degrees-of-freedom>`__\\ の数値誤差は、刻みを小さくするだけでは改善せず、\\ "
+"`むしろ大きくなる条件 <https://technical-"
+"notes.quemix.com/md/floating_point_precision.html#precision-"
+"constraints>`__\\ があります。\\ "
 "これは今回の条件を再現するための指定で、圧力が時間刻みについて収束していることを意味しません。"
 msgstr ""
-"To reproduce the mixed-precision comparison in this example, use 0.5 fs "
-"for H₂ and 2 fs for the other gases. Do not use a time step smaller than "
-"the tabulated value. \\ Reducing the time step alone does not necessarily"
-" reduce numerical errors in the `pressure from constraint forces <https"
-"://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-"
-"freedom>`__ and can increase them under some conditions. \\ These "
-"settings reproduce the conditions used here. They do not imply that the "
-"pressure has converged with respect to the time step."
+"To reproduce the mixed-precision comparison in this example, use 0.5 fs for "
+"H₂ and 2 fs for the other gases. Do not use a time step smaller than the "
+"tabulated value. \\ Reducing the time step alone does not necessarily reduce "
+"numerical errors in the `pressure from constraint forces "
+"<https://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__ "
+"and can `increase them under some conditions "
+"<https://technical-notes.quemix.com/md/floating_point_precision.html#precision-constraints>`__. "
+"\\ These settings reproduce the conditions used here. They do not imply that "
+"the pressure has converged with respect to the time step."
 
-#: ../../gas_laws/reproduction.rst:182
+#: ../../gas_laws/reproduction.rst:184
 msgid ""
-"CO₂はCoulomb項のカットオフとPME格子間隔をともに5倍（1.2 nmを6.0 nm、0.12 nmを0.6 nm）にしています [4]_"
-" 。\\ LJ項のカットオフ1.2 nmは変えません。"
+"CO₂はCoulomb項の\\ `カットオフとPME格子間隔 <https://technical-"
+"notes.quemix.com/md/long_range_electrostatics.html#pme-parameters>`__\\ "
+"をともに5倍（1.2 nmを6.0 nm、0.12 nmを0.6 nm）にしています [4]_ 。\\ LJ項のカットオフ1.2 "
+"nmは変えません。"
 msgstr ""
-"For CO₂, both the Coulomb cutoff and the PME grid spacing are increased "
-"by a factor of five (from 1.2 nm to 6.0 nm and from 0.12 nm to 0.6 nm) "
-"[4]_. \\ The LJ cutoff of 1.2 nm is unchanged."
+"For CO₂, both the `Coulomb cutoff and the PME grid spacing "
+"<https://technical-notes.quemix.com/md/long_range_electrostatics.html#pme-parameters>`__ "
+"are increased by a factor of five (from 1.2 nm to 6.0 nm and from 0.12 nm "
+"to 0.6 nm) [4]_. \\ The LJ cutoff of 1.2 nm is unchanged."
 
-#: ../../gas_laws/reproduction.rst:185
+#: ../../gas_laws/reproduction.rst:187
 msgid ""
 "coulombtype = PME\n"
 "rlist = 6.0\n"
@@ -599,27 +608,29 @@ msgstr ""
 "lincs-order = 4\n"
 "lincs-iter = 1"
 
-#: ../../gas_laws/reproduction.rst:197
+#: ../../gas_laws/reproduction.rst:199
 msgid ""
-"この調整は数値誤差が0になることを意味しません。\\ "
-"倍精度・LINCS次数8・反復2の参考条件で、同じ4つの状態からそれぞれ10ステップ進め、\\ この設定と元の1.2 nm／0.12 "
-"nm設定の圧力を比べました。\\ 圧力差は各短区間の平均で−0.00070〜−0.00082 bar、瞬間値では最大0.00083 "
-"barでした。\\ 一方向の差があり、参考値の統計標準誤差と同程度です。\\ 400 "
+"この調整は\\ `数値誤差 <https://technical-"
+"notes.quemix.com/md/long_range_electrostatics.html#ewald-errors>`__\\ "
+"が0になることを意味しません。\\ 倍精度・LINCS次数8・反復2の参考条件で、同じ4つの状態からそれぞれ10ステップ進め、\\ "
+"この設定と元の1.2 nm／0.12 nm設定の圧力を比べました。\\ 圧力差は各短区間の平均で−0.00070〜−0.00082 "
+"bar、瞬間値では最大0.00083 barでした。\\ 一方向の差があり、参考値の統計標準誤差と同程度です。\\ 400 "
 "ps平均の系統誤差の上限を与える検証ではなく、長時間のPME収束確認は残っています。"
 msgstr ""
-"This adjustment does not mean that the numerical error becomes zero. \\ "
-"Under the reference conditions of double precision with LINCS order 8 and"
-" two iterations, we advanced each of the same four states by 10 steps \\ "
-"and compared the pressures with these settings and with the original 1.2 "
-"nm/0.12 nm settings. \\ The pressure differences were −0.00070 to "
-"−0.00082 bar as averages over each short interval, with a maximum of "
-"0.00083 bar in instantaneous values. \\ The differences have a consistent"
-" sign and are comparable to the statistical standard error of the "
-"reference value. \\ This test does not give an upper bound on the "
-"systematic error of the 400 ps average, and confirmation of PME "
-"convergence over long runs remains to be done."
+"This adjustment does not mean that the `numerical error "
+"<https://technical-notes.quemix.com/md/long_range_electrostatics.html#ewald-errors>`__ "
+"becomes zero. \\ Under the reference conditions of double precision with "
+"LINCS order 8 and two iterations, we advanced each of the same four states "
+"by 10 steps \\ and compared the pressures with these settings and with the "
+"original 1.2 nm/0.12 nm settings. \\ The pressure differences were −0.00070 "
+"to −0.00082 bar as averages over each short interval, with a maximum of "
+"0.00083 bar in instantaneous values. \\ The differences have a consistent "
+"sign and are comparable to the statistical standard error of the reference "
+"value. \\ This test does not give an upper bound on the systematic error of "
+"the 400 ps average, and confirmation of PME convergence over long runs "
+"remains to be done."
 
-#: ../../gas_laws/reproduction.rst:204
+#: ../../gas_laws/reproduction.rst:206
 msgid ""
 "全5種で記事の混合精度SDには ``lincs-order = 4`` 、 ``lincs-iter = 1`` を使います。\\ "
 "倍精度CO₂の参考値（ :numref:`tab-precision-reference` ）だけは次数8・反復2です。"
@@ -629,11 +640,11 @@ msgstr ""
 "CO₂ reference values (:numref:`tab-precision-reference`) use order 8 and "
 "two iterations."
 
-#: ../../gas_laws/reproduction.rst:210
+#: ../../gas_laws/reproduction.rst:212
 msgid "出力と解析"
 msgstr "Output and Analysis"
 
-#: ../../gas_laws/reproduction.rst:212
+#: ../../gas_laws/reproduction.rst:214
 msgid ""
 "Jobの一括ダウンロードで得たZIPを一つのフォルダへ集め、次のスクリプトに渡します。\\ "
 "ZIPの名前は問いません。解析はファイルの内容から気体・分子数・質量・体積を読み取ります。\\ 必要な出力は ``nvt.edr`` 、 "
@@ -653,7 +664,7 @@ msgstr ""
 "checked that it stayed constant in all saved frames and agreed with the "
 "TPR and GRO files."
 
-#: ../../gas_laws/reproduction.rst:219
+#: ../../gas_laws/reproduction.rst:221
 msgid ""
 ":download:`analyze_gases.py <scripts/analyze_gases.py>` "
 "：EDRの抽出、TPRの分子ID・質量とTRRの速度による重心速度解析。"
@@ -662,23 +673,23 @@ msgstr ""
 " and analyzes center-of-mass velocities using molecule IDs and masses "
 "from the TPR and velocities from the TRR."
 
-#: ../../gas_laws/reproduction.rst:220
+#: ../../gas_laws/reproduction.rst:222
 msgid ":download:`theory.py <scripts/theory.py>` ：MDと独立した理想気体の予測。"
 msgstr ""
 ":download:`theory.py <scripts/theory.py>` computes ideal gas predictions "
 "independently of the MD results."
 
-#: ../../gas_laws/reproduction.rst:221
+#: ../../gas_laws/reproduction.rst:223
 msgid ":download:`make_figures.py <scripts/make_figures.py>` ：抽出データから図と集計を生成。"
 msgstr ""
 ":download:`make_figures.py <scripts/make_figures.py>` generates figures "
 "and summaries from the extracted data."
 
-#: ../../gas_laws/reproduction.rst:223
+#: ../../gas_laws/reproduction.rst:225
 msgid "3本のスクリプトを同じフォルダへ保存し、次のように実行します。"
 msgstr "Save the three scripts in the same folder and run them as follows."
 
-#: ../../gas_laws/reproduction.rst:225
+#: ../../gas_laws/reproduction.rst:227
 msgid ""
 "python analyze_gases.py downloaded_zips --out analysis\n"
 "python theory.py --out analysis\n"
@@ -688,7 +699,7 @@ msgstr ""
 "python theory.py --out analysis\n"
 "python make_figures.py analysis --figures figures"
 
-#: ../../gas_laws/reproduction.rst:231
+#: ../../gas_laws/reproduction.rst:233
 msgid ""
 "Python 3、NumPy、Matplotlib、GROMACS 2026.2を使います。\\ ``gmx`` が別名なら ``--gmx "
 "gmx_mpi`` のように指定できます。\\ 全6図を出力ZIPから作る場合は、混合精度の本文用33計算に加え、\\ "
@@ -709,7 +720,7 @@ msgstr ""
 "extract it and run \\ ``python make_figures.py analysis --figures "
 "figures``. GROMACS is not needed in this case."
 
-#: ../../gas_laws/reproduction.rst:240
+#: ../../gas_laws/reproduction.rst:242
 msgid ""
 "``analyze_gases.py`` は、TRRから保存された速度を読み、分子ごとに\\ "
 ":math:`\\boldsymbol{v}_{\\mathrm{COM}}=\\sum_i "
@@ -725,7 +736,7 @@ msgstr ""
 "the gas constant from the product of the Boltzmann constant and the "
 "Avogadro constant [5]_, which are exactly defined in the SI."
 
-#: ../../gas_laws/reproduction.rst:246
+#: ../../gas_laws/reproduction.rst:248
 msgid ""
 "生データの ``energy_raw.csv`` と ``velocity_raw.csv`` 、ブロック長ごとの "
 "``block_scan.csv`` 、\\ 各計算の ``summary.json`` を出力します。\\ "
@@ -745,11 +756,11 @@ msgstr ""
 "mean-square speed. \\ It differs from the speed of an individual atom or "
 "the arithmetic mean of the speeds themselves."
 
-#: ../../gas_laws/reproduction.rst:257
+#: ../../gas_laws/reproduction.rst:259
 msgid "統計誤差と有限サイズ"
 msgstr "Statistical Error and Finite Size"
 
-#: ../../gas_laws/reproduction.rst:259
+#: ../../gas_laws/reproduction.rst:261
 msgid ""
 "圧力と速さの二乗について、測定区間を5、10、20、40、80 psのブロックに分け、\\ `ブロック平均 <https://technical-"
 "notes.quemix.com/thermo/gas_pressure.html#block-average>`__\\ "
@@ -771,7 +782,7 @@ msgstr ""
 "than 95% confidence intervals. \\ With only three seeds, this approach is"
 " unsuitable for detecting small differences."
 
-#: ../../gas_laws/reproduction.rst:267
+#: ../../gas_laws/reproduction.rst:269
 msgid ""
 "P–Vフィットは一辺30、33、33.3879144、36 nmの4点について :math:`P=a/V_m+b` "
 "の係数を両方自由に決めます。\\ 推定体積は :math:`a/(1.01325-b)` です。\\ "
@@ -785,7 +796,7 @@ msgstr ""
 "synchronized blocks and across seeds. \\ The error excludes biases due to"
 " the interaction model, integration settings, and finite system size."
 
-#: ../../gas_laws/reproduction.rst:272
+#: ../../gas_laws/reproduction.rst:274
 msgid ""
 "全系の重心運動を除くと\\ `3自由度が失われ <https://technical-"
 "notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-"
@@ -800,28 +811,28 @@ msgid ""
 "拘束だけを除いた自由度（それぞれ3,000、5,000、7,000）で同じ運動エネルギーを換算すると、各気体とも273.15 "
 "K付近になります。\\ この換算値と元の温度は ``temperature_dof.csv`` に分けて保存しています。"
 msgstr ""
-"Removing the center-of-mass motion of the entire system `eliminates three "
-"degrees of freedom "
-"<https://technical-notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-freedom>`__ "
-"and scales the expected pressure of an ideal monatomic system by \\ "
-":math:`(N-1)/N`. For 1,000 particles the expected pressure falls by 0.1%. \\ "
-"This expression applies when the center-of-mass velocity is held at exactly "
-"zero. \\ `In stochastic dynamics, random forces generate a center-of-mass "
-"velocity even between center-of-mass removal steps "
-"<https://technical-notes.quemix.com/md/stochastic_thermostats.html#global-vs-local-thermostat>`__, "
-"so we also checked the actual center-of-mass velocity using the saved "
-"velocities. \\ The mean EDR temperatures for these SD runs are 273.28–273.43 "
-"K, and we record the output values in the CSV as they are. \\ The `degrees "
-"of freedom "
-"<https://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__ "
+"Removing the center-of-mass motion of the entire system `eliminates three"
+" degrees of freedom <https://technical-"
+"notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-freedom>`__"
+" and scales the expected pressure of an ideal monatomic system by \\ "
+":math:`(N-1)/N`. For 1,000 particles the expected pressure falls by 0.1%."
+" \\ This expression applies when the center-of-mass velocity is held at "
+"exactly zero. \\ `In stochastic dynamics, random forces generate a "
+"center-of-mass velocity even between center-of-mass removal steps <https"
+"://technical-notes.quemix.com/md/stochastic_thermostats.html#global-vs-"
+"local-thermostat>`__, so we also checked the actual center-of-mass "
+"velocity using the saved velocities. \\ The mean EDR temperatures for "
+"these SD runs are 273.28–273.43 K, and we record the output values in the"
+" CSV as they are. \\ The `degrees of freedom <https://technical-"
+"notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__ "
 "for temperature calculation in the TPR are 2,997 for Ar, 4,997 for the "
-"diatomic gases, and 6,997 for CO₂. \\ Converting the same kinetic energy to "
-"temperature using degrees of freedom with only the constraints removed "
-"(3,000, 5,000, and 7,000, respectively) gives about 273.15 K for each gas. "
-"\\ We record the converted and original temperatures separately in "
+"diatomic gases, and 6,997 for CO₂. \\ Converting the same kinetic energy "
+"to temperature using degrees of freedom with only the constraints removed"
+" (3,000, 5,000, and 7,000, respectively) gives about 273.15 K for each "
+"gas. \\ We record the converted and original temperatures separately in "
 "``temperature_dof.csv``."
 
-#: ../../gas_laws/reproduction.rst:281
+#: ../../gas_laws/reproduction.rst:283
 msgid ""
 "この重心運動の扱いの違いは、第1回のAr（V-rescale、33.3879 nm、1.01184 bar）と第2回のAr（SD、1.01260 "
 "bar）の圧力の差にも関係します。\\ "
@@ -846,11 +857,11 @@ msgstr ""
 "distinguished before attributing small differences from literature values"
 " to nonideality inherent in the model."
 
-#: ../../gas_laws/reproduction.rst:289
+#: ../../gas_laws/reproduction.rst:291
 msgid "Arの圧力の二体近似による予測"
 msgstr "Prediction of the Ar Pressure in the Two-Body Approximation"
 
-#: ../../gas_laws/reproduction.rst:291
+#: ../../gas_laws/reproduction.rst:293
 #, python-brace-format
 msgid ""
 "第1回の :numref:`fig-argon-pv` の下段に示した予測の求め方です。\\ ArのLJポテンシャルを "
@@ -868,7 +879,7 @@ msgstr ""
 "coefficient for the pressure contribution by evaluating the following "
 "integral numerically."
 
-#: ../../gas_laws/reproduction.rst:296
+#: ../../gas_laws/reproduction.rst:298
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -883,7 +894,7 @@ msgstr ""
 "g(r)&=\\exp\\!\\left[-\\frac{u(r)-u(r_c)}{RT}\\right].\n"
 "\\end{aligned}"
 
-#: ../../gas_laws/reproduction.rst:304
+#: ../../gas_laws/reproduction.rst:306
 msgid ""
 "式のエネルギーと気体定数は同じ単位系にそろえます。\\ ``theory.py`` "
 "はモデルのσ、ε、カットオフだけを入力とし、MD圧力を読みません。\\ 圧力用の係数は約−15.772 "
@@ -899,7 +910,7 @@ msgstr ""
 "cutoff and the force is truncated there. \\ It is distinct from the "
 "second virial coefficient of the untruncated LJ potential."
 
-#: ../../gas_laws/reproduction.rst:310
+#: ../../gas_laws/reproduction.rst:312
 #, python-brace-format
 msgid ""
 "希薄な二体近似と全体の重心運動の除去を組み合わせた予測は、\\ 各体積の実測平均温度を :math:`\\overline{T}` "
@@ -910,7 +921,7 @@ msgstr ""
 "temperature at each volume denoted by :math:`\\overline{T}`, the "
 "prediction is"
 
-#: ../../gas_laws/reproduction.rst:313
+#: ../../gas_laws/reproduction.rst:315
 msgid ""
 "\\begin{aligned}\n"
 "P_{\\mathrm{pred}}&=\\frac{RT}{V_m}\n"
@@ -926,7 +937,7 @@ msgstr ""
 "T&=273.15\\ \\mathrm{K},\\quad N=1000.\n"
 "\\end{aligned}"
 
-#: ../../gas_laws/reproduction.rst:322
+#: ../../gas_laws/reproduction.rst:324
 msgid ""
 "温度の小さな違いにはこの式の一次補正を使い、係数の温度微分や三体以上の項は含めていません。\\ ``argon_virial.json`` "
 "に係数と積分条件、``argon_deviations.csv`` に6体積の予測・測定・残差を保存しています。\\ "
@@ -940,11 +951,11 @@ msgstr ""
 "residuals for the six volumes. \\ This comparison is independent of the "
 "coefficients fitted freely to the pressures."
 
-#: ../../gas_laws/reproduction.rst:327
+#: ../../gas_laws/reproduction.rst:329
 msgid "温度制御と計算精度による違い"
 msgstr "Effects of Temperature Control and Calculation Precision"
 
-#: ../../gas_laws/reproduction.rst:329
+#: ../../gas_laws/reproduction.rst:331
 msgid ""
 "V-rescaleでは全体の温度が約273 Kでも、CO₂の並進が過熱しました。\\ その結果を :numref:`tab-vrescale-"
 "reference` に示します。\\ 各試行の温度も含む数値は配布データの ``vrescale_reference.csv`` "
@@ -960,7 +971,7 @@ msgstr ""
 "these runs, including those that completed, from any comparison of small "
 "differences in gas properties."
 
-#: ../../gas_laws/reproduction.rst:335
+#: ../../gas_laws/reproduction.rst:337
 msgid "V-rescaleの試行結果（混合精度、40〜440 ps）"
 msgstr "V-rescale runs (mixed precision, 40–440 ps)"
 
@@ -1173,7 +1184,7 @@ msgstr "Stopped by LINCS warning"
 msgid "—"
 msgstr "—"
 
-#: ../../gas_laws/reproduction.rst:342
+#: ../../gas_laws/reproduction.rst:344
 msgid ""
 "全体の温度制御だけでは、希薄な気体の並進と内部運動の温度が短時間でそろうとは限りません。\\ "
 "標準設定の適用範囲を考える際にも、この区別が必要です。\\ SDでは熱浴が各原子に直接作用するため、熱平衡の分布を作る方法として使っています。"
@@ -1184,7 +1195,7 @@ msgstr ""
 "default settings apply. \\ In SD, the heat bath acts directly on each "
 "atom, so we use SD to generate a thermal equilibrium distribution."
 
-#: ../../gas_laws/reproduction.rst:346
+#: ../../gas_laws/reproduction.rst:348
 msgid ""
 "圧力の計算精度依存性を :numref:`tab-precision-reference` に示します。\\ "
 "比較の温度制御はどちらもSDで、各3シード・400 psの時間平均です。\\ "
@@ -1198,7 +1209,7 @@ msgstr ""
 "differences in physical properties between gases. \\ The same applies to "
 "the source data in ``gas_summary.csv`` and ``precision_reference.csv``."
 
-#: ../../gas_laws/reproduction.rst:351
+#: ../../gas_laws/reproduction.rst:353
 msgid "混合精度と倍精度の参考比較（平均±1統計標準誤差）"
 msgstr ""
 "Reference comparison of mixed precision and double precision (mean ± 1 "
@@ -1265,7 +1276,7 @@ msgid "+0.00560"
 msgstr "+0.00560"
 
 #: ../../gas_laws/analysis/precision_reference.csv:1
-#: ../../gas_laws/reproduction.rst:414
+#: ../../gas_laws/reproduction.rst:416
 msgid "1.01260 ± 0.00040"
 msgstr "1.01260 ± 0.00040"
 
@@ -1289,32 +1300,34 @@ msgstr "1.00626 ± 0.00095"
 msgid "+0.01431"
 msgstr "+0.01431"
 
-#: ../../gas_laws/reproduction.rst:358
+#: ../../gas_laws/reproduction.rst:360
 msgid ""
 "CO₂では倍精度への変更とLINCS条件の変更が同時に入っています。\\ 同じ1 fs・シード1101・100 "
 "ps測定の倍精度対照で、次数4・反復1は1.02000 ± 0.00390 bar、\\ 次数8・反復2は1.00899 ± 0.00390 "
 "barでした。\\ また同シードの混合精度・1 fs・400 psでは1.08705 ± 0.00143 barでした。\\ H₂の0.25 "
 "fs対照も、混合精度400 psで1.04090 ± 0.00077 bar、倍精度100 psで1.01504 ± 0.00105 "
-"barです。\\ 計算精度、拘束の解法、時間刻み、測定長を混同せずに比べる必要があります。\\ "
-"次数8・反復2でも収束を示したわけではありません。\\ "
+"barです。\\ 計算精度、拘束の解法、時間刻み、測定長を\\ `混同せずに比べる <https://technical-"
+"notes.quemix.com/md/floating_point_precision.html#precision-checks>`__\\ "
+"必要があります。\\ 次数8・反復2でも収束を示したわけではありません。\\ "
 "より高い次数・反復や別解法との比較、PMEの長時間比較を行うまでは、CO₂の−0.69%という参考値を物性として使いません。"
 msgstr ""
 "For CO₂, we changed the LINCS settings at the same time as switching to "
 "double precision. \\ In the double-precision controls with the same 1 fs "
 "time step, seed 1101, and 100 ps production period, order 4 with one "
 "iteration gave 1.02000 ± 0.00390 bar, \\ and order 8 with two iterations "
-"gave 1.00899 ± 0.00390 bar. \\ The mixed-precision run with the same seed"
-" and 1 fs time step gave 1.08705 ± 0.00143 bar over 400 ps. \\ For H₂ at "
-"0.25 fs, the controls gave 1.04090 ± 0.00077 bar in mixed precision over "
-"400 ps and 1.01504 ± 0.00105 bar in double precision over 100 ps. \\ The "
-"comparison needs to account for differences in numerical precision, the "
-"constraint solver, the time step, and the production period. \\ Even "
-"order 8 with two iterations does not demonstrate convergence. \\ We do "
-"not treat the −0.69% reference deviation for CO₂ as a physical property "
-"until we compare higher orders and iteration counts, other constraint "
-"solvers, and longer PME runs."
+"gave 1.00899 ± 0.00390 bar. \\ The mixed-precision run with the same seed "
+"and 1 fs time step gave 1.08705 ± 0.00143 bar over 400 ps. \\ For H₂ at 0.25 "
+"fs, the controls gave 1.04090 ± 0.00077 bar in mixed precision over 400 ps "
+"and 1.01504 ± 0.00105 bar in double precision over 100 ps. \\ The "
+"`comparison needs to account for "
+"<https://technical-notes.quemix.com/md/floating_point_precision.html#precision-checks>`__ "
+"differences in numerical precision, the constraint solver, the time step, "
+"and the production period. \\ Even order 8 with two iterations does not "
+"demonstrate convergence. \\ We do not treat the −0.69% reference deviation "
+"for CO₂ as a physical property until we compare higher orders and iteration "
+"counts, other constraint solvers, and longer PME runs."
 
-#: ../../gas_laws/reproduction.rst:367
+#: ../../gas_laws/reproduction.rst:369
 msgid ""
 "Ar・O₂の混合精度SDの値は、各3シードを新しい出力先で一度ずつ計算し直したものです。\\ "
 "最初に計算した6条件は、同じ出力先に対する実行キューの重複が疑われ、各入力と出力を一対一に保証できないため解析から除外しました。\\ "
@@ -1329,11 +1342,11 @@ msgstr ""
 " were actually overwritten, so we did not adopt even those marked as "
 "completed successfully."
 
-#: ../../gas_laws/reproduction.rst:372
+#: ../../gas_laws/reproduction.rst:374
 msgid "倍精度の参考計算"
 msgstr "Double-Precision Reference Calculations"
 
-#: ../../gas_laws/reproduction.rst:374
+#: ../../gas_laws/reproduction.rst:376
 msgid ""
 "時間刻みと粒子数を変えた結果を :numref:`tab-gas-controls` に示します。\\ "
 "すべて倍精度の確率的動力学で、CO₂のLINCSは次数8・反復2です。\\ H₂・CO₂は同じ初期構造のシード1101を比べています。\\ "
@@ -1345,88 +1358,88 @@ msgstr ""
 "compare runs using the same initial structure from seed 1101. \\ For Ar, "
 "we combine the results from three seeds per condition."
 
-#: ../../gas_laws/reproduction.rst:379
+#: ../../gas_laws/reproduction.rst:381
 msgid "時間刻み・粒子数を変えた対照計算"
 msgstr "Control runs with different time steps and particle counts"
 
-#: ../../gas_laws/reproduction.rst:386
+#: ../../gas_laws/reproduction.rst:388
 msgid "分子数"
 msgstr "Number of molecules"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:387
+#: ../../gas_laws/reproduction.rst:389
 msgid "刻み（fs）"
 msgstr "Time step (fs)"
 
-#: ../../gas_laws/reproduction.rst:388
+#: ../../gas_laws/reproduction.rst:390
 msgid "測定（ps）"
 msgstr "Production period (ps)"
 
-#: ../../gas_laws/reproduction.rst:389
+#: ../../gas_laws/reproduction.rst:391
 msgid "圧力±1標準誤差（bar）"
 msgstr "Pressure ± 1 standard error (bar)"
 
-#: ../../gas_laws/reproduction.rst:391 ../../gas_laws/reproduction.rst:396
-#: ../../gas_laws/reproduction.rst:401 ../../gas_laws/reproduction.rst:406
-#: ../../gas_laws/reproduction.rst:411
+#: ../../gas_laws/reproduction.rst:393 ../../gas_laws/reproduction.rst:398
+#: ../../gas_laws/reproduction.rst:403 ../../gas_laws/reproduction.rst:408
+#: ../../gas_laws/reproduction.rst:413
 msgid "1,000"
 msgstr "1,000"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:392
+#: ../../gas_laws/reproduction.rst:394
 msgid "0.5"
 msgstr "0.5"
 
-#: ../../gas_laws/reproduction.rst:393 ../../gas_laws/reproduction.rst:403
-#: ../../gas_laws/reproduction.rst:413 ../../gas_laws/reproduction.rst:418
+#: ../../gas_laws/reproduction.rst:395 ../../gas_laws/reproduction.rst:405
+#: ../../gas_laws/reproduction.rst:415 ../../gas_laws/reproduction.rst:420
 msgid "400"
 msgstr "400"
 
-#: ../../gas_laws/reproduction.rst:394
+#: ../../gas_laws/reproduction.rst:396
 msgid "1.01431 ± 0.00057"
 msgstr "1.01431 ± 0.00057"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:397
+#: ../../gas_laws/reproduction.rst:399
 msgid "0.25"
 msgstr "0.25"
 
-#: ../../gas_laws/reproduction.rst:398 ../../gas_laws/reproduction.rst:408
+#: ../../gas_laws/reproduction.rst:400 ../../gas_laws/reproduction.rst:410
 msgid "100"
 msgstr "100"
 
-#: ../../gas_laws/reproduction.rst:399
+#: ../../gas_laws/reproduction.rst:401
 msgid "1.01504 ± 0.00105"
 msgstr "1.01504 ± 0.00105"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:402 ../../gas_laws/reproduction.rst:412
-#: ../../gas_laws/reproduction.rst:417
+#: ../../gas_laws/reproduction.rst:404 ../../gas_laws/reproduction.rst:414
+#: ../../gas_laws/reproduction.rst:419
 msgid "2"
 msgstr "2"
 
-#: ../../gas_laws/reproduction.rst:404
+#: ../../gas_laws/reproduction.rst:406
 msgid "1.00679 ± 0.00167"
 msgstr "1.00679 ± 0.00167"
 
 #: ../../gas_laws/analysis/mixed_timestep_controls.csv:1
-#: ../../gas_laws/reproduction.rst:407
+#: ../../gas_laws/reproduction.rst:409
 msgid "1"
 msgstr "1"
 
-#: ../../gas_laws/reproduction.rst:409
+#: ../../gas_laws/reproduction.rst:411
 msgid "1.00899 ± 0.00390"
 msgstr "1.00899 ± 0.00390"
 
-#: ../../gas_laws/reproduction.rst:416
+#: ../../gas_laws/reproduction.rst:418
 msgid "2,000"
 msgstr "2,000"
 
-#: ../../gas_laws/reproduction.rst:419
+#: ../../gas_laws/reproduction.rst:421
 msgid "1.01245 ± 0.00030"
 msgstr "1.01245 ± 0.00030"
 
-#: ../../gas_laws/reproduction.rst:421
+#: ../../gas_laws/reproduction.rst:423
 msgid ""
 "元データは配布ZIPの ``numerical_controls.csv`` と各計算の ``summary.json`` です。\\ "
 "この表の倍精度に限れば、時間刻みを半分にした結果や、Arの分子数を倍にした結果との差は、今回見積もった統計誤差と同程度以下でした。\\ "
@@ -1445,11 +1458,11 @@ msgstr ""
 "precision pressures used in the main text of the article (:numref:`tab-"
 "mixed-timestep`)."
 
-#: ../../gas_laws/reproduction.rst:427
+#: ../../gas_laws/reproduction.rst:429
 msgid "混合精度の時間刻み依存性"
 msgstr "Time-Step Dependence in Mixed Precision"
 
-#: ../../gas_laws/reproduction.rst:429
+#: ../../gas_laws/reproduction.rst:431
 msgid ""
 "混合精度で時間刻みを変えた結果を :numref:`tab-mixed-timestep` に示します。\\ "
 "すべてSD、シード1101、1,000分子、最初の40 psを除いた400 psの測定です。\\ "
@@ -1461,7 +1474,7 @@ msgstr ""
 "order 4 and one iteration. For CO₂, PME uses a cutoff of 6 nm and a grid "
 "spacing of 0.6 nm."
 
-#: ../../gas_laws/reproduction.rst:433
+#: ../../gas_laws/reproduction.rst:435
 msgid "混合精度で刻みを半分にした対照（平均±1統計標準誤差）"
 msgstr ""
 "Mixed-precision controls with half the time step (mean ± 1 statistical "
@@ -1503,7 +1516,7 @@ msgstr "1.08705 ± 0.00143"
 msgid "+7.28%"
 msgstr "+7.28%"
 
-#: ../../gas_laws/reproduction.rst:440
+#: ../../gas_laws/reproduction.rst:442
 msgid ""
 "H₂では0.5 fsから0.25 fsへ、CO₂では2 fsから1 fsへ変えると、圧力のずれは数%まで増えました。\\ "
 "今回の混合精度の圧力は、時間刻みについて収束した数値ではありません。\\ :numref:`fig-five-gas-pressure` "
@@ -1517,11 +1530,11 @@ msgstr ""
 "numerical precision; they are not values corrected for the time-step "
 "dependence of the mixed-precision results."
 
-#: ../../gas_laws/reproduction.rst:445
+#: ../../gas_laws/reproduction.rst:447
 msgid "時間相関と追加の対照"
 msgstr "Time Correlations and Additional Controls"
 
-#: ../../gas_laws/reproduction.rst:447
+#: ../../gas_laws/reproduction.rst:449
 msgid ""
 "測定区間の前半・後半の温度と圧力、結合長、CO₂の角度、全系の重心速度は\\ ``stability.csv`` に保存しています。\\ "
 "採用した5気体の各シードについて、前半と後半の平均圧力の差の絶対値は最大約0.0028 barでした。\\ ブロック長ごとの誤差は "
@@ -1539,7 +1552,7 @@ msgstr ""
 "conservation is not a pass criterion. \\ The temperature and energy time "
 "series are saved separately in ``energy_raw.csv``."
 
-#: ../../gas_laws/reproduction.rst:454
+#: ../../gas_laws/reproduction.rst:456
 msgid ""
 "``autocorrelation.csv`` に圧力の積分自己相関時間を併記しています。\\ 標本間隔は0.1 "
 "psで、自己相関の隣接2項の和が初めて非正となる前までを積分しました。\\ 独立な標本なら積分時間は標本間隔の半分になる定義です。\\ "
@@ -1558,7 +1571,7 @@ msgstr ""
 "absent. \\ Note that the error estimate from 80 ps blocks is rough "
 "because there are only five such blocks."
 
-#: ../../gas_laws/reproduction.rst:461
+#: ../../gas_laws/reproduction.rst:463
 msgid ""
 "二原子分子の速さがそろって理論値より約0.07%低い理由の切り分けは未完了です。\\ "
 "速度の保存時刻と拘束・有限時間刻みの影響も含めた対照が必要で、熱浴の種類だけを原因と決めていません。"
@@ -1569,7 +1582,7 @@ msgstr ""
 " constraints and a finite time step. We have not attributed the "
 "discrepancy to the type of heat bath alone."
 
-#: ../../gas_laws/reproduction.rst:464
+#: ../../gas_laws/reproduction.rst:466
 msgid ""
 "Arのシード1101では、リスト更新を10ステップ、リスト半径1.3 nm、\\ ``verlet-buffer-tolerance = -1``"
 " に固定した440 psの対照も行いました。\\ ログでも0.1 nmのバッファを確認し、40〜440 psの平均圧力は1.01145 ± "
@@ -1585,7 +1598,7 @@ msgstr ""
 " \\ This check covers one condition and does not guarantee neighbor-list "
 "convergence for all other gases or densities."
 
-#: ../../gas_laws/reproduction.rst:470
+#: ../../gas_laws/reproduction.rst:472
 msgid ""
 "N₂の倍精度SDでは、熱浴の緩和時間を0.1 psから10 psへ弱めた対照を追加しました。\\ 全640 psのうち最初の240 "
 "psを除いた400 psで、圧力は1.01492 ± 0.00444 bar、\\ 重心rms速さは493.72 ± 1.11 m/sでした。\\"
@@ -1606,34 +1619,34 @@ msgstr ""
 " models are independent of heat-bath strength. \\ The conditions and "
 "values are also recorded in ``review_controls.csv``."
 
-#: ../../gas_laws/reproduction.rst:479
+#: ../../gas_laws/reproduction.rst:481
 msgid "参考文献"
 msgstr "References"
 
-#: ../../gas_laws/reproduction.rst:481
-msgid ""
-"J\\. Vrabec, J. Stoll and H. Hasse, A Set of Molecular Models for "
-"Symmetric Quadrupolar Fluids, J. Phys. Chem. B **105**, 12126–12133 "
-"(2001). https://doi.org/10.1021/jp012542o"
-msgstr ""
-"J\\. Vrabec, J. Stoll and H. Hasse, A Set of Molecular Models for "
-"Symmetric Quadrupolar Fluids, J. Phys. Chem. B **105**, 12126–12133 "
-"(2001). https://doi.org/10.1021/jp012542o"
-
-#: ../../gas_laws/reproduction.rst:482
-msgid ""
-"S\\. Wang, K. Hou and H. Heinz, Accurate and Compatible Force Fields for "
-"Molecular Oxygen, Nitrogen, and Hydrogen to Simulate Gases, Electrolytes,"
-" and Heterogeneous Interfaces, J. Chem. Theory Comput. **17**, 5198–5213 "
-"(2021). https://doi.org/10.1021/acs.jctc.0c01132"
-msgstr ""
-"S\\. Wang, K. Hou and H. Heinz, Accurate and Compatible Force Fields for "
-"Molecular Oxygen, Nitrogen, and Hydrogen to Simulate Gases, Electrolytes,"
-" and Heterogeneous Interfaces, J. Chem. Theory Comput. **17**, 5198–5213 "
-"(2021). https://doi.org/10.1021/acs.jctc.0c01132"
-
 #: ../../gas_laws/reproduction.rst:483
 msgid ""
+"J\\. Vrabec, J. Stoll and H. Hasse, A Set of Molecular Models for "
+"Symmetric Quadrupolar Fluids, J. Phys. Chem. B **105**, 12126–12133 "
+"(2001). https://doi.org/10.1021/jp012542o"
+msgstr ""
+"J\\. Vrabec, J. Stoll and H. Hasse, A Set of Molecular Models for "
+"Symmetric Quadrupolar Fluids, J. Phys. Chem. B **105**, 12126–12133 "
+"(2001). https://doi.org/10.1021/jp012542o"
+
+#: ../../gas_laws/reproduction.rst:484
+msgid ""
+"S\\. Wang, K. Hou and H. Heinz, Accurate and Compatible Force Fields for "
+"Molecular Oxygen, Nitrogen, and Hydrogen to Simulate Gases, Electrolytes,"
+" and Heterogeneous Interfaces, J. Chem. Theory Comput. **17**, 5198–5213 "
+"(2021). https://doi.org/10.1021/acs.jctc.0c01132"
+msgstr ""
+"S\\. Wang, K. Hou and H. Heinz, Accurate and Compatible Force Fields for "
+"Molecular Oxygen, Nitrogen, and Hydrogen to Simulate Gases, Electrolytes,"
+" and Heterogeneous Interfaces, J. Chem. Theory Comput. **17**, 5198–5213 "
+"(2021). https://doi.org/10.1021/acs.jctc.0c01132"
+
+#: ../../gas_laws/reproduction.rst:485
+msgid ""
 "J\\. J. Potoff and J. I. Siepmann, Vapor–Liquid Equilibria of Mixtures "
 "Containing Alkanes, Carbon Dioxide, and Nitrogen, AIChE J. **47**, "
 "1676–1682 (2001). https://doi.org/10.1002/aic.690470719"
@@ -1642,7 +1655,7 @@ msgstr ""
 "Containing Alkanes, Carbon Dioxide, and Nitrogen, AIChE J. **47**, "
 "1676–1682 (2001). https://doi.org/10.1002/aic.690470719"
 
-#: ../../gas_laws/reproduction.rst:484
+#: ../../gas_laws/reproduction.rst:486
 msgid ""
 "GROMACS 2026.2, `MDP options, Ewald <https://manual.gromacs.org/2026.2"
 "/user-guide/mdp-options.html#ewald>`__ 、 `gmx energy "
@@ -1652,7 +1665,7 @@ msgstr ""
 "/user-guide/mdp-options.html#ewald>`__ and `gmx energy "
 "<https://manual.gromacs.org/2026.2/onlinehelp/gmx-energy.html>`__"
 
-#: ../../gas_laws/reproduction.rst:485
+#: ../../gas_laws/reproduction.rst:487
 msgid ""
 "BIPM, `The International System of Units: Defining constants "
 "<https://www.bipm.org/en/measurement-units/si-defining-constants>`__ 。"
@@ -1784,4 +1797,3 @@ msgstr ""
 
 #~ msgid "Arのずれの独立予測"
 #~ msgstr "Independent Prediction of the Deviation for Ar"
-
