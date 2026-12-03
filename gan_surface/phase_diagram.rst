@@ -95,7 +95,7 @@ Ideal を基準にした表面 :math:`j` の\ `ギブズエネルギー <https:/
    - \frac{n_{\mathrm{H},j}}{2}\,\tilde{\mu}_{\mathrm{H_2}}(T, p_{\mathrm{H_2}})
 
 です [2]_ 。\
-:math:`n_{\mathrm{Ga},j}` 、 :math:`n_{\mathrm{H},j}` は吸着したGa原子とH原子の数、 :math:`E_{\mathrm{ads},j}` は絶対零度での吸着エネルギー
+:math:`n_{\mathrm{Ga},j}` 、 :math:`n_{\mathrm{H},j}` は吸着したGa原子とH原子の数、 :math:`E_{\mathrm{ads},j}` は絶対零度での\ `吸着エネルギー <https://technical-notes.quemix.com/electronic/adsorption_energy.html#adsorption-energy-definition>`__
 
 .. math::
    :label: gan-eads
@@ -308,7 +308,7 @@ H3サイトのままでは、N₂キャリアでも高V/III側に 3Ga-H が現�
 T4サイトに置いた場合（下段）は :numref:`fig-gan-phase` と同じ相図で、現れる表面の種類と並び方が論文と一致します。
 
 構造最適化（BFGS）は、原子に働く力に沿って原子を動かします。\
-高い対称性の位置に置いた原子には、その対称性を破る向きの力が働かないので、原子は別のサイトへ移りません。\
+高い対称性の位置に置いた原子には、その\ `対称性を破る向きの力が働かない <https://technical-notes.quemix.com/electronic/adsorption_energy.html#adsorption-sites>`__\ ので、原子は別のサイトへ移りません。\
 構造最適化が収束しても、「その位置が最も安定」の証拠にはなりません。\
 吸着サイトは、最適化した後の座標から、吸着原子の真下に何の原子があるかで確かめます。\
 :doc:`reproduction` の解析スクリプトは、この判定をしてから表面の名前を付けます。
@@ -323,7 +323,7 @@ T4サイトに置いた場合（下段）は :numref:`fig-gan-phase` と同じ�
 * 論文の9通りの表面構造 [2]_ のうち3つだけを比べています。ここで比べていない表面構造（Ga adlayer、N adatom など）の方が安定な条件では、相図は変わります。
 * (000−1)面は扱っていません。N面のスラブの底面には、価数1.25の擬水素が要ります。
 * 表面の原子の振動は含めていません。気相の分子の振動は含めていますが、零点振動のエネルギーは気相・表面とも含めていません（論文と同じ）。
-* スラブの計算はスピン分極を考えていません。Ga原子の参照エネルギーはスピン分極ありで計算しました。Ga原子をスピン分極なしで計算すると全エネルギーが0.245 eV高くなり、Ga adatom の吸着エネルギーが同じだけ変わります。
+* スラブの計算はスピン分極を考えていません。Ga原子の\ `参照エネルギー <https://technical-notes.quemix.com/electronic/adsorption_energy.html#adsorption-corrections>`__\ はスピン分極ありで計算しました。Ga原子をスピン分極なしで計算すると全エネルギーが0.245 eV高くなり、Ga adatom の吸着エネルギーが同じだけ変わります。
 * 底面の擬水素は、QEの ``ld1.x`` で作ったノルム保存型の擬ポテンシャルです。原子の自己無撞着計算と ``pw.x`` での1原子の計算は通りましたが、表面での転移性やカットオフエネルギーへの収束は確かめていません。
 * スラブの計算はQE 7.6、Ga原子とH₂の計算はQE 7.5で行いました（ :numref:`tab-gan-conditions` ）。版による全エネルギーの違いは確かめていません。
 * 成長部の分圧は、論文の分解モデル（式 :eq:`gan-pressure` ）によります。分解率 :math:`\alpha` を変えると、特にH₂の分圧と 3Ga-H の領域が変わります。

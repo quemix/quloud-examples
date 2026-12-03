@@ -167,7 +167,7 @@ RegisteredのJobで次も変更します。これはGROMACSの確率的動力学
    tau-t = 0.1
    pcoupl = no
 
-``tcoupl = no`` でも、 ``sd`` 自体の摩擦と乱数が熱浴を表します。\
+``tcoupl = no`` でも、 ``sd`` 自体の\ `摩擦と乱数 <https://technical-notes.quemix.com/md/stochastic_thermostats.html#langevin-integration>`__\ が熱浴を表します。\
 今回の軌跡を使って実在気体の拡散係数や衝突時間を議論することはしません。\
 H₂は時間刻みが0.5 fsなので、出力間隔を ``nstcalcenergy = nstenergy = 200`` 、\
 ``nstxout = nstvout = nstxout-compressed = 2000`` 、 ``nstlog = 20000`` とします。\
@@ -272,7 +272,7 @@ P–Vフィットは一辺30、33、33.3879144、36 nmの4点について :math:
 全系の重心運動を除くと\ `3自由度が失われ <https://technical-notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-freedom>`__\ 、単原子の理想系では圧力の期待値が\
 :math:`(N-1)/N` 倍になります。1,000粒子では圧力の期待値が0.1%下がります。\
 この式は重心速度を厳密に0に保つ場合のものです。\
-確率的動力学では乱数によって除去の間にも重心速度が生じるため、実際の重心速度も保存速度から検査しています。\
+`確率的動力学では乱数によって除去の間にも重心速度が生じる <https://technical-notes.quemix.com/md/stochastic_thermostats.html#global-vs-local-thermostat>`__\ ため、実際の重心速度も保存速度から検査しています。\
 今回のSDのEDR平均温度は273.28〜273.43 Kで、出力をそのままCSVへ記録しています。\
 TPRで温度計算に使う\ `自由度 <https://technical-notes.quemix.com/md/constraints.html#constraint-degrees-of-freedom>`__\ はArが2,997、二原子分子が4,997、CO₂が6,997です。\
 拘束だけを除いた自由度（それぞれ3,000、5,000、7,000）で同じ運動エネルギーを換算すると、各気体とも273.15 K付近になります。\

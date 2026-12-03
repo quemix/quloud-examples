@@ -54,7 +54,7 @@ H₂・N₂・O₂を2,000原子にするのは、1,000分子をそろえるた�
 
 計算には、それぞれの気体についてQuloudに登録されているモデルを使います。\
 とくにCO₂は文献の完全剛体TraPPEから変更されたモデルです。\
-温度制御は、第1回のV-rescaleではなく、各原子に熱浴を作用させる確率的動力学（SD）にしました。\
+温度制御は、第1回のV-rescaleではなく、各原子に熱浴を作用させる\ `確率的動力学 <https://technical-notes.quemix.com/md/stochastic_thermostats.html#langevin-dynamics>`__\ （SD）にしました。\
 その理由は :numref:`{number}. {name} <gas-five-thermostat>` で説明します。\
 モデルと数値条件の詳細、Quloudの標準設定との差は :doc:`reproduction` にまとめています。
 
@@ -170,14 +170,14 @@ GROMACSの圧力には\ `分子間力や拘束力の寄与 <https://technical-no
 温度制御
 ========
 
-第1回のArでは、Quloudの既定の温度制御で、全体の温度を一定に保つV-rescaleを使いました。\
+第1回のArでは、Quloudの既定の温度制御で、全体の温度を一定に保つ\ `V-rescale <https://technical-notes.quemix.com/md/stochastic_thermostats.html#stochastic-velocity-rescaling>`__\ を使いました。\
 同じV-rescaleでH₂・N₂・O₂・CO₂を計算すると、CO₂では全体の温度が約273 Kでも、重心の速さは約440〜443 m/sで理論値より約12%速く、圧力も約1.27 barになりました。\
 希薄な気体では分子どうしの衝突がまれなため、並進と回転（CO₂では変角も）の間で\ `熱が十分行き渡っていない <https://technical-notes.quemix.com/thermo/gas_pressure.html#translational-rotational-equilibration>`__\ と考えられます。\
-このように、全体の温度が設定値に近くても、分子の並進が同じ温度になっているとは限りません。分子の気体では重心の速さも確かめる必要があります。\
+このように、\ `全体の温度が設定値に近くても <https://technical-notes.quemix.com/md/stochastic_thermostats.html#global-vs-local-thermostat>`__\ 、分子の並進が同じ温度になっているとは限りません。分子の気体では重心の速さも確かめる必要があります。\
 そこで今回は、各原子に熱浴を作用させる確率的動力学（SD）を使いました。\
 V-rescaleで計算した速さと圧力は :numref:`tab-vrescale-reference` に、温度も含む数値は配布データの ``vrescale_reference.csv`` に載せています。
 
-今回のSDは緩和時間0.1 psの強い熱浴を使っています。\
+今回のSDは緩和時間0.1 psの\ `強い熱浴 <https://technical-notes.quemix.com/md/stochastic_thermostats.html#thermostat-dynamics>`__\ を使っています。\
 速さの分布を比べる数値実験であり、実際の分子の飛び方や衝突時間を再現する計算としては使いません。
 
 この数値実験から分かること
