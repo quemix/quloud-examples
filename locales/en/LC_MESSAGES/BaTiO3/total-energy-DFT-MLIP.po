@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 18:53+0900\n"
+"POT-Creation-Date: 2026-12-03 15:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -237,22 +237,23 @@ msgstr "OpenMX: Single-Point Total Energy Calculation at a Fixed Structure"
 
 #: ../../BaTiO3/total-energy-DFT-MLIP.rst:113
 msgid ""
-"以下は、:math:`a_0 = 4.020` Å の立方晶 BaTiO₃ で、Ti 原子を ``+0.08 Å`` だけ z 方向にずらした OpenMX "
-"の入力例です。\\ 理想位置 ``z = 2.01 Å`` に対し、Ti の z 座標を ``2.09 Å`` に変更しています。\\ "
-"ここでの格子定数は入力例の値であり、結果の図で使った OpenMX の最適化格子定数 4.022 Å とは異なります。\\ "
-"別の変位量を試すには、``Atoms.SpeciesAndCoordinates`` 内の Ti の行で z 座標だけを変更します。 ``MD.Type Nomd`` "
-"を使うので、入力構造は緩和せず、全エネルギーだけを評価します。"
+"以下は、:math:`a_0 = 4.020` Å の立方晶 BaTiO₃ で、Ti 原子を ``+0.08 Å`` だけ z 方向にずらした "
+"OpenMX の入力例です。\\ 理想位置 ``z = 2.01 Å`` に対し、Ti の z 座標を ``2.09 Å`` "
+"に変更しています。\\ ここでの格子定数は入力例の値であり、結果の図で使った OpenMX の最適化格子定数 4.022 Å とは異なります。\\"
+" 別の変位量を試すには、``Atoms.SpeciesAndCoordinates`` 内の Ti の行で z 座標だけを変更します。 "
+"``MD.Type Nomd`` を使うので、入力構造は緩和せず、全エネルギーだけを評価します。"
 msgstr ""
-"Below is an OpenMX input example for cubic BaTiO₃ with :math:`a_0 = 4.020` Å, in "
-"which the Ti atom is displaced by ``+0.08 Å`` along the z direction. Relative to the "
-"ideal position ``z = 2.01 Å``, the z coordinate of Ti has been changed to ``2.09 Å``."
-" The lattice constant here is the value in the input example and differs from the "
-"optimized OpenMX lattice constant of 4.022 Å used in the results figures. To try "
+"Below is an OpenMX input example for cubic BaTiO₃ with :math:`a_0 = "
+"4.020` Å, in which the Ti atom is displaced by ``+0.08 Å`` along the z "
+"direction. Relative to the ideal position ``z = 2.01 Å``, the z "
+"coordinate of Ti has been changed to ``2.09 Å``. The lattice constant "
+"here is the value in the input example and differs from the optimized "
+"OpenMX lattice constant of 4.022 Å used in the results figures. To try "
 "another displacement, change only the z coordinate in the Ti row inside "
-"``Atoms.SpeciesAndCoordinates``. Because ``MD.Type Nomd`` is used, the input "
-"structure is not relaxed and only the total energy is evaluated."
+"``Atoms.SpeciesAndCoordinates``. Because ``MD.Type Nomd`` is used, the "
+"input structure is not relaxed and only the total energy is evaluated."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:126
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:125
 msgid ""
 "#\n"
 "# File Name\n"
@@ -386,11 +387,11 @@ msgstr ""
 "# Fixed single-point calculation\n"
 "MD.Type                    Nomd"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:201
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:200
 msgid "CHGNet：LAMMPSによる単点全エネルギー計算"
 msgstr "CHGNet: Single-Point Total Energy Calculation with LAMMPS"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:203
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:202
 msgid ""
 "以下の ``in.QuloudJob`` は、``QuloudJob.lmp`` に記述された構造を読み込み、\\ CHGNet により "
 "``run 0`` の単点エネルギー計算を実行する入力例です。\\ Ti の変位量は ``in.QuloudJob`` "
@@ -401,7 +402,7 @@ msgstr ""
 "The Ti displacement is not set in ``in.QuloudJob``. Change it in the "
 "Atoms section of ``QuloudJob.lmp``."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:207
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:206
 msgid ""
 ":math:`a_0 = 4.036` Å の場合、理想的な Ti の Cartesian z 座標は ``2.018 Å`` です。\\ "
 "したがって、``+0.08 Å`` の変位では Ti の z 座標を ``2.098 Å``、\\ ``-0.08 Å`` の変位では "
@@ -414,7 +415,7 @@ msgstr ""
 "Å``. Check the atom IDs assigned by Quloud for each job, \\  and edit "
 "only the z coordinate in the row whose atom type corresponds to Ti."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:218
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:217
 #, python-brace-format
 msgid ""
 "# CHGNet/LAMMPS single-point total-energy calculation\n"
@@ -469,7 +470,7 @@ msgstr ""
 "print \"volume_A3 ${V}\" append singlepoint_energy.dat\n"
 "print \"pressure_bar ${P}\" append singlepoint_energy.dat"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:251
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:250
 msgid ""
 "``QuloudJob.lmp`` では、Atoms セクションの基本形式\\ ``atom-ID atom-type x y z`` "
 "を確認し、Ti に対応する行のみを編集します。\\ 例えば Ti が atom type 2 である場合、``+0.08 Å`` の z "
@@ -483,15 +484,15 @@ msgstr ""
 "edit. Use the atom ID and type that Quloud actually generated for your "
 "job."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:256
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:255
 msgid "2  2  2.018000  2.018000  2.098000"
 msgstr "2  2  2.018000  2.018000  2.098000"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:262
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:261
 msgid "SevenNet：ASE入力と分率座標によるTi変位"
 msgstr "SevenNet: ASE Input and Ti Displacements in Fractional Coordinates"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:264
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:263
 msgid ""
 "以下は、SevenNet の入力ファイル ``ase.in`` の例です。\\ ``latopt`` を ``false`` "
 "とし、セルを変化させない最小ステップの計算設定としています。\\ Ti の変位量は ``ase.in`` ではなく、``rsdft.atoms``"
@@ -502,7 +503,7 @@ msgstr ""
 "calculation. \\  The Ti displacement is not set in ``ase.in``. Specify it"
 " using the Ti fractional coordinates in ``rsdft.atoms``."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:274
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:273
 #, python-brace-format
 msgid ""
 "{\n"
@@ -527,7 +528,7 @@ msgstr ""
 "  \"model_name\": \"7net-mf-ompa\"\n"
 "}"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:292
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:291
 msgid ""
 ":math:`a_0 = 4.035` Å、``Δz = +0.08 Å`` の場合、Ti の分率座標は\\ ``(0.50000000, "
 "0.50000000, 0.51982652)`` となります。\\ ``Δz = -0.08 Å`` の場合は、z 座標を "
@@ -540,7 +541,7 @@ msgstr ""
 "replace only the z component of Ti and leave the fractional coordinates "
 "of Ba and O fixed."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:297
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:296
 msgid ""
 "# Ti fractional coordinate for Δz = +0.08 Å with a lattice constant of "
 "4.035 Å\n"
@@ -558,7 +559,7 @@ msgstr ""
 "4.035 Å\n"
 "Ti  0.50000000  0.50000000  0.48017348"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:305
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:304
 msgid ""
 "``mode = \"opt\"`` と ``ntime = 1`` を用いる場合は、出力構造を確認し、\\ "
 "エネルギーを読み取る対象が入力変位構造であること、および Ti 座標が意図せず更新されていないことを確認します。\\ "
@@ -571,43 +572,43 @@ msgstr ""
 " calculation settings the same at every displacement \\  is important for"
 " consistently comparing the relative energy curves."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:314
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:313
 msgid "変位走査と相対エネルギーの整理"
 msgstr "Displacement Scan and Relative Energies"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:316
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:315
 msgid "基準構造として ``Δz = 0 Å`` の入力を準備します。"
 msgstr "Prepare an input with ``Δz = 0 Å`` as the reference structure."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:317
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:316
 msgid "Ti の z 座標だけを変更し、正負の各変位構造を作成します。"
 msgstr ""
 "Change only the Ti z coordinate to create structures with each positive "
 "and negative displacement."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:318
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:317
 msgid "各構造について、原子位置とセルを緩和せずに全エネルギーを計算します。"
 msgstr ""
 "Calculate the total energy of each structure with its atomic positions "
 "and cell fixed."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:319
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:318
 msgid "各変位点の全エネルギーから ``Δz = 0 Å`` の全エネルギーを差し引きます。"
 msgstr ""
 "Subtract the total energy at ``Δz = 0 Å`` from the total energy at each "
 "displacement."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:320
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:319
 msgid "相対エネルギーを meV/f.u. に変換し、Ti 変位量に対してプロットします。"
 msgstr ""
 "Convert the relative energy to meV/f.u. and plot it against Ti "
 "displacement."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:322
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:321
 msgid "\\Delta E(\\Delta z) = E(\\Delta z) - E(0)"
 msgstr "\\Delta E(\\Delta z) = E(\\Delta z) - E(0)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:326
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:325
 msgid ""
 "この走査では、変位量以外の条件を変更してはなりません。\\ 特に、各手法の同一曲線内では格子定数、原子順序、モデルまたは擬ポテンシャル、\\ k "
 "点、カットオフ、および収束条件を固定する必要があります。"
@@ -616,24 +617,24 @@ msgstr ""
 "curve, keep the lattice constant, atom order, model or pseudopotential, "
 "\\  k-points, cutoff, and convergence criteria fixed."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:333
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:332
 msgid "計算結果"
 msgstr "Calculation Results"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:335
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:334
 msgid "基準の格子定数における相対エネルギー。4 手法とも浅い二重井戸が現れます。"
 msgstr ""
 "Relative energy at the reference lattice constant. All four methods show "
 "shallow double wells."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:340
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:339
 msgid "基準の格子定数 :math:`a_0` での二重井戸。横軸は Ti 変位、縦軸は変位ゼロを基準とした相対エネルギー。"
 msgstr ""
 "Double-well potentials at the reference lattice constant :math:`a_0`. The"
 " horizontal axis shows Ti displacement, and the vertical axis shows "
 "energy relative to zero displacement."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:342
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:341
 msgid ""
 ":math:`a_0` での OpenMX DFT 計算では、Ti の変位に対して浅い二重井戸が現れました。\\ Ti "
 "が立方晶の中心からわずかにずれるとエネルギーが低下することは、強誘電的不安定性を示します。\\ SevenNet と FairChem "
@@ -648,13 +649,13 @@ msgstr ""
 "instability. \\  The energy decreased less with small displacements in "
 "CHGNet, so it underestimated the ferroelectric instability."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:347
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:346
 msgid "格子を拡大すると全手法で井戸が深くなり、SevenNet と FairChem の井戸は OpenMX より深いです。"
 msgstr ""
 "Expanding the lattice deepens the wells for all methods. SevenNet and "
 "FairChem give deeper wells than OpenMX."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:352
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:351
 msgid ""
 "格子定数を :math:`1.05a_0` に拡大したときの二重井戸。縦軸の表示範囲は :math:`a_0` の図より広いです。\\ "
 "OpenMX の最小エネルギーは、:math:`a_0` での −6.16 meV/f.u. から −101.26 meV/f.u. "
@@ -665,7 +666,7 @@ msgstr ""
 "\\  The OpenMX minimum energy fell from −6.16 meV/f.u. at :math:`a_0` to "
 "−101.26 meV/f.u."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:355
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:354
 msgid ""
 "格子定数を :math:`1.05a_0` に拡大した場合、すべての手法で二重井戸が\\ より明瞭になりました。この傾向は、:math:`a_0`"
 " ではほぼ平坦で、:math:`1.05a_0` で明瞭な二重井戸が現れるという Sehrawat らの報告（Fig. 2(c)）と整合します "
@@ -678,100 +679,100 @@ msgstr ""
 "lattice moved the minimum-energy Ti position farther from the center and "
 "made the ferroelectric instability more pronounced."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:359
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:358
 msgid "二重井戸の極小の位置とエネルギー"
 msgstr "Positions and energies of the double-well minima"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:364
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:406
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:363
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:405
 msgid "条件"
 msgstr "Condition"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:365
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:364
 msgid "OpenMX DFT"
 msgstr "OpenMX DFT"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:366
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:365
 msgid "SevenNet"
 msgstr "SevenNet"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:367
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:366
 msgid "FairChem"
 msgstr "FairChem"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:368
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:367
 msgid "CHGNet"
 msgstr "CHGNet"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:369
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:368
 msgid ":math:`a_0` の最小位置 (Å)"
 msgstr "Position of minima at :math:`a_0` (Å)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:370
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:372
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:369
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:371
 msgid "±0.12"
 msgstr "±0.12"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:371
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:373
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:370
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:372
 msgid "±0.10"
 msgstr "±0.10"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:374
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:373
 msgid ":math:`a_0` の最小エネルギー (meV/f.u.)"
 msgstr "Minimum energy at :math:`a_0` (meV/f.u.)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:375
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:374
 msgid "-6.16"
 msgstr "-6.16"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:376
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:375
 msgid "-8.14"
 msgstr "-8.14"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:377
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:376
 msgid "-10.25"
 msgstr "-10.25"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:378
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:377
 msgid "-1.69"
 msgstr "-1.69"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:379
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:378
 msgid ":math:`1.05a_0` の最小位置 (Å)"
 msgstr "Position of minima at :math:`1.05a_0` (Å)"
 
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:379
 #: ../../BaTiO3/total-energy-DFT-MLIP.rst:380
 #: ../../BaTiO3/total-energy-DFT-MLIP.rst:381
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:382
 msgid "±0.24"
 msgstr "±0.24"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:383
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:382
 msgid "±0.26"
 msgstr "±0.26"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:384
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:383
 msgid ":math:`1.05a_0` の最小エネルギー (meV/f.u.)"
 msgstr "Minimum energy at :math:`1.05a_0` (meV/f.u.)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:385
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:384
 msgid "-101.26"
 msgstr "-101.26"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:386
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:385
 msgid "-136.51"
 msgstr "-136.51"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:387
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:386
 msgid "-138.66"
 msgstr "-138.66"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:388
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:387
 msgid "-102.69"
 msgstr "-102.69"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:390
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:389
 msgid ""
 "各 Ti 変位点で MLIP と OpenMX Nomd の相対エネルギーを比較し、\\ "
 "その差の絶対値を全変位点で平均した平均絶対誤差（MAE）を求めました。"
@@ -780,7 +781,7 @@ msgstr ""
 "displacement \\  and computed the mean absolute error (MAE) by averaging "
 "the absolute differences over all displacement points."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:393
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:392
 msgid ""
 "\\mathrm{MAE} =\n"
 "\\frac{1}{N}\n"
@@ -796,59 +797,59 @@ msgstr ""
 "E_{\\mathrm{MLIP}}(x_i) - E_{\\mathrm{DFT}}(x_i)\n"
 "\\right|"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:402
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:401
 msgid "DFTに対するMLIP相対エネルギーのMAE"
 msgstr "MAE of MLIP relative energies against DFT"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:407
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:406
 msgid "SevenNet (meV/f.u.)"
 msgstr "SevenNet (meV/f.u.)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:408
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:407
 msgid "FairChem (meV/f.u.)"
 msgstr "FairChem (meV/f.u.)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:409
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:408
 msgid "CHGNet (meV/f.u.)"
 msgstr "CHGNet (meV/f.u.)"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:410
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:409
 msgid ":math:`a_0`"
 msgstr ":math:`a_0`"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:411
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:410
 msgid "3.49"
 msgstr "3.49"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:412
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:411
 msgid "5.14"
 msgstr "5.14"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:413
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:412
 msgid "3.16"
 msgstr "3.16"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:414
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:413
 msgid ":math:`1.05a_0`"
 msgstr ":math:`1.05a_0`"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:415
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:414
 msgid "38.51"
 msgstr "38.51"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:416
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:415
 msgid "39.22"
 msgstr "39.22"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:417
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:416
 msgid "13.88"
 msgstr "13.88"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:420
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:419
 msgid "考察"
 msgstr "Discussion"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:422
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:421
 msgid ""
 ":math:`a_0` では、SevenNet と FairChem は DFT と同様に小変位領域で負の曲率を示し、\\ "
 "BaTiO₃の強誘電的不安定性を確認するうえで有効です。\\ 一方、CHGNet は全変位範囲でのMAEは小さいものの、小変位領域の曲率を\\ "
@@ -861,7 +862,7 @@ msgstr ""
 "curvature \\  at small displacements, so it should be used with care to "
 "assess the ferroelectric instability at :math:`a_0`."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:427
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:426
 msgid ""
 ":math:`1.05a_0` では、すべての MLIP で Ti "
 "が中心からずれるとエネルギーが下がり、強誘電性に伴う二重井戸が定性的に再現されました。\\ しかし、SevenNet と FairChem "
@@ -878,7 +879,7 @@ msgstr ""
 "displacements at :math:`1.05a_0`, \\  it gives an energy rise relatively "
 "close to the DFT result."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:433
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:432
 msgid ""
 "Sehrawatらは、BaTiO₃に特化して学習されたACEポテンシャルが、\\ DFT の二重井戸ポテンシャルをよく再現し、特に大きな Ti "
 "変位\\ （0.1 Å 以上）においてもDFTとの差が概ね 20 meV/f.u. 以内であることを\\ 報告しています "
@@ -903,32 +904,37 @@ msgstr ""
 "://technical-notes.quemix.com/solid/soft_mode.html#double-well-"
 "potential>`__ in the Technical Notes)."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:443
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:442
 msgid ""
 "以上より、:math:`a_0` における強誘電的不安定性の確認には SevenNet と FairChem が\\ CHGNet "
 "よりも明瞭な負の曲率を与えます。一方、:math:`1.05a_0` ではすべてのMLIPが\\ "
 "二重井戸を示し、高対称位置の周囲に局所極性極小が存在する描像と\\ "
 "整合します。ただし、この一自由度の静的曲線だけでは、高温常誘電相の多次元自由エネルギー面や\\ "
 "局所極小間の遷移頻度を証明できません。DFTとの定量的比較では、\\ 体積拡大および大変位領域におけるMLIP依存性が大きいため、\\ "
-"最終的な基準としてはDFTとの比較が不可欠です。"
+"最終的な基準としてはDFTとの比較が不可欠です（汎用MLIPの参照DFTと学習データの範囲は技術ノートの\\ "
+"`汎用の学習済みモデルと参照DFTの選び方 <https://technical-notes.quemix.com/md/mlip.html"
+"#mlip-pretrained>`__）。"
 msgstr ""
 "These results show that, at :math:`a_0`, SevenNet and FairChem give more "
 "pronounced negative curvature \\  than CHGNet when assessing the "
-"ferroelectric instability. At :math:`1.05a_0`, by contrast, all MLIPs \\"
-"  show a double well, consistent with the presence of local polar minima "
-"\\  around the high-symmetry position. This one-dimensional static curve "
-"alone, however, cannot establish the multidimensional free-energy surface"
-" of the high-temperature paraelectric phase \\  or the frequency of "
-"transitions between local minima. The results depend strongly on the "
-"choice of MLIP when the volume is expanded \\  and displacements are "
-"large. \\  Quantitative assessment therefore requires comparison with a "
-"DFT reference."
+"ferroelectric instability. At :math:`1.05a_0`, by contrast, all MLIPs \\  "
+"show a double well, consistent with the presence of local polar minima \\  "
+"around the high-symmetry position. This one-dimensional static curve alone, "
+"however, cannot establish the multidimensional free-energy surface of the "
+"high-temperature paraelectric phase \\  or the frequency of transitions "
+"between local minima. The results depend strongly on the choice of MLIP "
+"when the volume is expanded \\  and displacements are large. \\  Quantitative "
+"assessment therefore requires comparison with a DFT reference (for the "
+"reference DFT and training data of universal MLIPs, see \\ `Universal "
+"Pretrained Models and the Choice of Reference DFT "
+"<https://technical-notes.quemix.com/md/mlip.html#mlip-pretrained>`__ in the "
+"technical notes)."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:452
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:451
 msgid "まとめ"
 msgstr "Summary"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:454
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:453
 msgid ""
 "格子を広げると、Ti を :math:`[001]` に変位させたときの二重井戸が深くなりました。\\ 基準の格子定数 :math:`a_0` "
 "でも、Ti がわずかに中心からずれるとエネルギーが下がり、強誘電的不安定性が現れました。"
@@ -938,7 +944,7 @@ msgstr ""
 "slight displacement of Ti from the center lowered the energy, revealing a"
 " ferroelectric instability."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:457
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:456
 msgid ""
 "MLIPの比較では、SevenNet と FairChem は :math:`a_0` における小変位領域の\\ "
 "負の曲率をよく再現し、強誘電的不安定性を確認するうえで有効です。\\ 一方、CHGNet は :math:`a_0` "
@@ -959,7 +965,7 @@ msgstr ""
 "interest <https://technical-notes.quemix.com/md/mlip.html#mlip-"
 "validation>`__ in the Technical Notes)."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:465
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:464
 msgid ""
 "Ti が中心からずれるとエネルギーが下がることは、BaTiO₃ の強誘電性の起源を理解する出発点になります。\\ :doc:`Part 2 "
 "<total-energy>` では、Ba・Ti・O の協同変位を含めて調べます。"
@@ -969,11 +975,11 @@ msgstr ""
 "<total-energy>` extends the analysis to include cooperative displacements"
 " of Ba, Ti, and O."
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:469
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:468
 msgid "参考文献"
 msgstr "References"
 
-#: ../../BaTiO3/total-energy-DFT-MLIP.rst:471
+#: ../../BaTiO3/total-energy-DFT-MLIP.rst:470
 msgid ""
 ":sup:`[1]` Sehrawat, A.; Albe, K.; Rohrer, J., \"Machine-learning "
 "interatomic potential for BaTiO3: phase transitions, domain walls, and "

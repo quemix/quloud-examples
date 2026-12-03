@@ -78,6 +78,8 @@ Psi4入力スクリプト
 
 ``rhf_orbitals.csv`` が得られます。記事の :numref:`fig-hchain-rhf-levels` と :numref:`tab-hchain-gaps` のRHFの列の元データです。CSVには収束した系だけが書き出されます。この条件では :math:`N` = 80, 100が500反復以内に収束せず、結果から除外されました。
 
+.. _hchain-reproduction-rks-pbe:
+
 2. RKS-PBEの原子数依存性
 ------------------------
 
@@ -85,13 +87,13 @@ Psi4入力スクリプト
 
    python hydrogen_chain_psi4.py --method rks --xc pbe --a 1.8 --ns 2 4 8 16 24 32 --prefix pbe_core
 
-:math:`N` = 48, 64では、初期推定をSADに変えて計算しました。 ``hydrogen_chain_psi4.py`` の ``set_options`` にある ``'guess': 'core'`` を ``'guess': 'sad'`` に書き換えたコピー（ここでは ``pbe_sad_input.py`` とします）を使います。
+:math:`N` = 48, 64では、初期推定を\ `SAD <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-guess-atomic>`__\ に変えて計算しました。 ``hydrogen_chain_psi4.py`` の ``set_options`` にある ``'guess': 'core'`` を ``'guess': 'sad'`` に書き換えたコピー（ここでは ``pbe_sad_input.py`` とします）を使います。
 
 .. code-block:: bash
 
    python pbe_sad_input.py --method rks --xc pbe --a 1.8 --ns 32 48 64 --prefix pbe_sad
 
-コアハミルトニアン初期推定では、 :math:`N` = 64が500反復以内に収束しませんでした。 :math:`N` = 32では2つの初期推定のギャップが表示桁数で一致し、図と表にはコアハミルトニアン初期推定の結果を使っています。 ``pbe_core_orbitals.csv`` と ``pbe_sad_orbitals.csv`` は、記事の :numref:`fig-hchain-pbe-levels` と :numref:`tab-hchain-gaps` のRKS-PBEの列の元データです。
+`コアハミルトニアン初期推定 <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-guess-core>`__\ では、 :math:`N` = 64が500反復以内に収束しませんでした。 :math:`N` = 32では2つの初期推定のギャップが表示桁数で一致し、図と表にはコアハミルトニアン初期推定の結果を使っています。 ``pbe_core_orbitals.csv`` と ``pbe_sad_orbitals.csv`` は、記事の :numref:`fig-hchain-pbe-levels` と :numref:`tab-hchain-gaps` のRKS-PBEの列の元データです。
 
 3. 結合次数とRHFの安定性解析
 ----------------------------
@@ -102,6 +104,8 @@ Psi4入力スクリプト
 
 ``hydrogen_chain_bond_order.csv`` が得られます。記事で示した :math:`N` = 32の鎖中央の結合次数（RHFの0.862と0.378、RKS-PBEの0.666と0.608）は、このファイルで確かめられます。Psi4 1.10の安定性解析は密度フィッティングのSCFに対応していないため、このスクリプトはPK積分を使います。RHF→RHFとRHF→UHFの安定性固有値は、ログの ``Lowest singlet (RHF->RHF) stability eigenvalues`` と ``Lowest triplet (RHF->UHF) stability eigenvalues`` に出力されます。
 
+.. _hchain-reproduction-unrestricted:
+
 4. スピン制限解と非制限解の比較
 ------------------------------------
 
@@ -111,7 +115,7 @@ Psi4入力スクリプト
 
 ``hydrogen_chain_spin_summary.csv`` 、 ``hydrogen_chain_spin_sites.csv`` 、 ``hydrogen_chain_spin_bonds.csv`` 、 ``hydrogen_chain_spin_orbitals.csv`` （α・β軌道のエネルギー）が得られます。 ``hydrogen_chain_spin_summary.csv`` の :math:`N` = 32の行が、記事の :numref:`tab-hchain-spin` の値です。 ``hydrogen_chain_spin_orbitals.csv`` は配布していません。
 
-非制限計算の初期軌道は次のようにつくります。まず同じ手法の制限解（RHFまたはRKS-PBE）のFock行列またはKohn–Sham行列をLöwdin直交化し、対角成分に :math:`\pm 0.5\ E_\mathrm{h}` の交互の場をαとβで逆符号に加えて対角化します。得られた軌道をPsi4の ``restart_file`` として読み込ませます。この場は初期軌道の生成だけに使い、SCF本計算には加えていません。ログに ``Reading orbitals`` が出力されていることで、初期軌道の読み込みを確認できます。単純なHOMO–LUMO混合による初期推定では、 :math:`N` = 16のUHFが500反復以内に収束しませんでした。
+`非制限計算の初期軌道 <https://technical-notes.quemix.com/electronic/scf_convergence.html#scf-guess-symmetry-breaking>`__\ は次のようにつくります。まず同じ手法の制限解（RHFまたはRKS-PBE）のFock行列またはKohn–Sham行列をLöwdin直交化し、対角成分に :math:`\pm 0.5\ E_\mathrm{h}` の交互の場をαとβで逆符号に加えて対角化します。得られた軌道をPsi4の ``restart_file`` として読み込ませます。この場は初期軌道の生成だけに使い、SCF本計算には加えていません。ログに ``Reading orbitals`` が出力されていることで、初期軌道の読み込みを確認できます。単純なHOMO–LUMO混合による初期推定では、 :math:`N` = 16のUHFが500反復以内に収束しませんでした。
 
 5. 図の作成
 -----------

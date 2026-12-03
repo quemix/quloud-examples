@@ -261,14 +261,14 @@ TRRの速度の単位nm/psを1,000倍してm/sへ換算しています。\
 圧力と速さの二乗について、測定区間を5、10、20、40、80 psのブロックに分け、\
 `ブロック平均 <https://technical-notes.quemix.com/thermo/gas_pressure.html#block-average>`__\ の標準偏差をブロック数の平方根で割った平均の標準誤差を求めます。\
 短い対照計算では、4ブロック以上を取れるブロック長だけを使います。\
-各計算では、使ったブロック長の中で最大の標準誤差を採用します。\
+各計算では、使ったブロック長の中で最大の標準誤差を採用します（この選び方の注意は技術ノートの\ `ブロック長を変えたときの平坦部 <https://technical-notes.quemix.com/md/statistical_errors.html#block-average-correlation-time>`__）。\
 3シードをまとめた誤差は、シード間の標準誤差と、各シード内のブロック誤差を伝播した値の大きい方です。\
 図の誤差棒は1標準誤差で、95%信頼区間ではありません。\
-3シードしかないので、小さな差の検出には向きません。
+3シードしかないので、小さな差の検出には向きません（\ `独立な軌跡が少ないときの信頼区間 <https://technical-notes.quemix.com/md/statistical_errors.html#replica-errors>`__）。
 
 P–Vフィットは一辺30、33、33.3879144、36 nmの4点について :math:`P=a/V_m+b` の係数を両方自由に決めます。\
 推定体積は :math:`a/(1.01325-b)` です。\
-同じシードを体積間で共有する相関を、同時刻のブロックとシード間の共分散で伝播します。\
+同じシードを体積間で共有する相関を、同時刻のブロックとシード間の\ `共分散で伝播 <https://technical-notes.quemix.com/md/statistical_errors.html#error-propagation>`__\ します。\
 この誤差には、相互作用モデル、積分条件、有限サイズによる偏りは含めません。
 
 全系の重心運動を除くと\ `3自由度が失われ <https://technical-notes.quemix.com/thermo/gas_pressure.html#pressure-degrees-of-freedom>`__\ 、単原子の理想系では圧力の期待値が\
@@ -443,6 +443,8 @@ H₂では0.5 fsから0.25 fsへ、CO₂では2 fsから1 fsへ変えると、�
 今回の混合精度の圧力は、時間刻みについて収束した数値ではありません。\
 :numref:`fig-five-gas-pressure` の倍精度系列は、別の数値精度で得た参考結果を並べたもので、混合精度の刻み依存性を補正した値ではありません。
 
+.. _gas-reproduction-correlation:
+
 時間相関と追加の対照
 ====================
 
@@ -453,8 +455,8 @@ H₂では0.5 fsから0.25 fsへ、CO₂では2 fsから1 fsへ変えると、�
 温度制御中は熱浴とエネルギーを交換するため、全エネルギーの保存を合否基準にはしていません。\
 温度・エネルギーの時系列は ``energy_raw.csv`` に分けて保存しています。
 
-``autocorrelation.csv`` に圧力の積分自己相関時間を併記しています。\
-標本間隔は0.1 psで、自己相関の隣接2項の和が初めて非正となる前までを積分しました。\
+``autocorrelation.csv`` に圧力の\ `積分自己相関時間 <https://technical-notes.quemix.com/md/statistical_errors.html#integrated-autocorrelation-time>`__\ を併記しています。\
+標本間隔は0.1 psで、自己相関の隣接2項の和が\ `初めて非正となる前まで <https://technical-notes.quemix.com/md/statistical_errors.html#autocorrelation-estimation>`__\ を積分しました。\
 独立な標本なら積分時間は標本間隔の半分になる定義です。\
 今回の採用計算の推定値は約0.062〜0.133 psで、5 ps以上のブロックより短い値でした。\
 短い記録からの推定であり、平衡化や全ての遅い変動の不存在を証明する指標ではありません。\

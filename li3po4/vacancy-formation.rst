@@ -31,5 +31,6 @@ OpenMXを基準とする平均絶対差は、UMAで0.598 eV、SevenNetで0.706 e
 ------
 
 この構造では、3つのモデルが全12サイトでOpenMXより低い形成エネルギーを与え、平均絶対差はCHGNetで最も大きくなりました。\
+OpenMXの計算条件は各モデルの参照DFTとも異なるため、この差を汎用MLIPの\ `エネルギー面の軟化 <https://technical-notes.quemix.com/md/mlip.html#mlip-softening>`__\ の例とは判定できません。\
 形成エネルギーが表すのは空孔を作るコストです。\ `空孔の濃度 <https://technical-notes.quemix.com/electronic/defect_formation.html#defect-concentration>`__\ を見積もるには、温度や欠陥の状態も考慮する必要があります。\
 できた空孔にLiが移る経路と障壁は、 :numref:`{number}. {name} <li3po4-doc-vacancy-paths>` と :numref:`{number}. {name} <li3po4-doc-vacancy-barriers>` で調べます。

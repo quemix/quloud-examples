@@ -16,7 +16,7 @@ CHGNet では最低温から斜方晶で、菱面体晶は確認できません�
 Quloud GPU で得た転移温度
 -------------------------
 
-UMA-S（FairChem の UMA モデル、タスク ``omat``）、SevenNet（7net-ompa）、CHGNet で、圧力を制御しながら温度を上げる NPT 昇温計算を行いました（アンサンブルは技術ノートの\ `NVE・NVT・NPTで固定する量 <https://technical-notes.quemix.com/md/ensembles.html#statistical-ensembles>`__）。\
+UMA-S（FairChem の UMA モデル、タスク ``omat``）、SevenNet（モデル ``7net-mf-ompa``）、CHGNet で、圧力を制御しながら温度を上げる NPT 昇温計算を行いました（アンサンブルは技術ノートの\ `NVE・NVT・NPTで固定する量 <https://technical-notes.quemix.com/md/ensembles.html#statistical-ensembles>`__）。\
 3 モデルともセルサイズは 8 × 8 × 8（2560 原子）、昇温速度は 10 K/ps としました。
 
 .. list-table:: 昇温軌跡から読み取った転移温度と実験値（K）
