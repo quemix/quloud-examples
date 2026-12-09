@@ -41,6 +41,10 @@ Quloudの計算事例
 
      Quantum ESPRESSOで鉄を圧縮し、体心立方構造の磁気モーメントと、六方最密構造が安定になる圧力を求めます。
 
+   * :doc:`cu_surface/index`
+
+     EAM、第一原理計算、3種の機械学習ポテンシャルで銅の3面を比べ、表面エネルギーの比から平衡形状に残る面を求めます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -55,3 +59,4 @@ Quloudの計算事例
    gan_surface/index
    gas_laws/index
    fe_magnetism/index
+   cu_surface/index

@@ -191,10 +191,29 @@ html[data-theme="dark"] .slide-style-table caption {
     font-weight: 650;
 }
 
+@media (max-width: 575px) {
+    .bd-article table.cu-energy-ratios :is(td, th) {
+        font-size: 0.875rem;
+        padding: 0.35rem 0.12rem;
+        white-space: nowrap;
+    }
+
+    .bd-article table.cu-energy-ratios p {
+        margin-bottom: 0;
+    }
+}
+
+.cu-surface-wulff,
 .hchain-spin-spectra {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+}
+
+.cu-surface-wulff figure {
+    flex: 1 1 230px;
+    min-width: 0;
+    margin: 0;
 }
 
 .hchain-spin-spectra figure {
