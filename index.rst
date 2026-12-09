@@ -37,6 +37,10 @@ Quloudの計算事例
 
      GROMACSで希薄気体を計算し、Arの体積と圧力の関係や、気体の種類による違いを調べます。
 
+   * :doc:`cu_surface/index`
+
+     EAM、第一原理計算、3種の機械学習ポテンシャルで銅の3面を比べ、表面エネルギーの比から平衡形状に残る面を求めます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -50,3 +54,4 @@ Quloudの計算事例
    cu_lattice/index
    gan_surface/index
    gas_laws/index
+   cu_surface/index
