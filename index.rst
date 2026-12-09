@@ -45,6 +45,10 @@ Quloudの計算事例
 
      EAM、第一原理計算、3種の機械学習ポテンシャルで銅の3面を比べ、表面エネルギーの比から平衡形状に残る面を求めます。
 
+   * :doc:`cu_quench/index`
+
+     溶けた銅を異なる速さで冷やし、300 Kに戻った原子がどこまで結晶の配列を取り戻すかを調べます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -60,3 +64,4 @@ Quloudの計算事例
    gas_laws/index
    fe_magnetism/index
    cu_surface/index
+   cu_quench/index
