@@ -37,6 +37,10 @@ Quloudの計算事例
 
      GROMACSで希薄気体を計算し、Arの体積と圧力の関係や、気体の種類による違いを調べます。
 
+   * :doc:`cu_quench/index`
+
+     溶けた銅を異なる速さで冷やし、300 Kに戻った原子がどこまで結晶の配列を取り戻すかを調べます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -50,3 +54,4 @@ Quloudの計算事例
    cu_lattice/index
    gan_surface/index
    gas_laws/index
+   cu_quench/index
