@@ -37,6 +37,10 @@ Quloudの計算事例
 
      GROMACSで希薄気体を計算し、Arの体積と圧力の関係や、気体の種類による違いを調べます。
 
+   * :doc:`fe_magnetism/index`
+
+     Quantum ESPRESSOで鉄を圧縮し、体心立方構造の磁気モーメントと、六方最密構造が安定になる圧力を求めます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -50,3 +54,4 @@ Quloudの計算事例
    cu_lattice/index
    gan_surface/index
    gas_laws/index
+   fe_magnetism/index
