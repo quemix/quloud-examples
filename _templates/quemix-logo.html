@@ -1,11 +1,11 @@
 {#- ヘッダー右端（navbar_end の最後）の、区切り線と Quemix のロゴ（計算事例と技術ノートで同一に保つ）。
-    ロゴは Quloud 製品ページへのリンク。
+    ロゴは Quemix 公式サイトのトップへのリンク。
     ダーク用の画像は JavaScript が無いと切り替わらないので、テーマと同じく pst-js-only を付ける。 -#}
-{% from "quemix-macros.html" import quloud_product_url with context %}
-{%- set logo_alt = 'Quemix (Quloud product page)' if language == 'en' else 'Quemix（Quloudの製品ページ）' %}
+{% from "quemix-macros.html" import quemix_site_url with context %}
+{%- set logo_alt = 'Quemix website' if language == 'en' else 'Quemix公式サイト' %}
 <div class="quemix-brand">
   <span class="quemix-brand__divider" aria-hidden="true"></span>
-  <a class="quemix-brand__logo" href="{{ quloud_product_url('header-logo') }}">
+  <a class="quemix-brand__logo" href="{{ quemix_site_url('header-logo') }}">
     <img src="{{ pathto('_static/quemix-logo.png', 1) }}" class="quemix-brand__image only-light" alt="{{ logo_alt }}" width="117" height="28"/>
     <img src="{{ pathto('_static/quemix-logo-dark.png', 1) }}" class="quemix-brand__image only-dark pst-js-only" alt="{{ logo_alt }}" width="117" height="28"/>
   </a>

@@ -1,5 +1,6 @@
 /* Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（計算事例と技術ノートで同一に保つ）。
-   製品ページへはロゴ・ヘッダーのリンク・トップのカード、公式サイトのトップへはフッターのリンク。
+   ロゴはヘッダー右端に置き、公式サイトのトップへのリンク。ほかに公式サイトのトップへはフッターのリンク、
+   製品ページへはヘッダーのナビの「Quloud」・トップのカード。
    色はロゴの紺 #003282 とオレンジ #ec6c00 から。オレンジは文字に使わない（白地で3.1:1）。
    各色の背景とのコントラスト比は meta/plans/2026-12-10-quemix-brand-funnel-implementation.md に記録。 */
 html[data-theme="light"] {
@@ -22,13 +23,14 @@ html[data-theme="dark"] {
     --pst-color-secondary-bg: #1c2b4a;
 }
 
-/* ヘッダー右端: 区切り線 | ロゴ（quemix-logo.html。navbar_end の最後）。ボタンと同じ高さの中央にそろえる */
+/* ヘッダー右端: 言語切り替え | 区切り線 | ロゴ（quemix-logo.html。navbar_end の最後）。
+   区切り線の左右の余白をそろえるため、ラッパー（.navbar-item とその中の .quemix-brand）を display: contents で外し、
+   区切り線とロゴを navbar_end の直接の項目にする。これで、区切り線の左右どちらの余白もテーマが項目の間に取る
+   column-gap（ヘッダーは 1.12rem、ドロワーは 1rem）になり、テーマの値が変わっても追従する。
+   項目はボタンと同じ高さの中央にそろえる（テーマの align-items: center） */
+.navbar-item:has(> .quemix-brand),
 .quemix-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-left: 0.5rem;
-    flex-shrink: 0;
+    display: contents;
 }
 
 .quemix-brand__logo {
@@ -43,7 +45,7 @@ html[data-theme="dark"] {
 }
 
 .quemix-brand__divider {
-    align-self: center;
+    flex-shrink: 0;
     width: 1px;
     height: 1.5rem;
     background: var(--pst-color-border);

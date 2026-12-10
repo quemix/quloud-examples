@@ -67,7 +67,7 @@ html_title = 'Quloud Calculation Examples' if language == 'en' else 'Quloudの�
 html_short_title = html_title
 html_context = {
     'default_mode': 'light',
-    # Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html、技術ノートと共通）のサイトごとの値。
+    # Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html など、技術ノートと共通）のサイトごとの値。
     'quemix_utm_source': 'quloud-examples',
     'quemix_card_text': (
         'The calculations on this site can be run on Quloud, a cloud computing platform.'
