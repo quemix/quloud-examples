@@ -6,6 +6,10 @@ html[data-theme="light"] {
     --pst-color-secondary: #1f5fbf;
     --pst-color-accent: #ec6c00;
     --quemix-color-orange: #ec6c00;
+    /* テーマ既定の青緑・紫が残る変数（ページ先頭へ戻るボタンのホバーなど）。白文字との比 7.83:1、文字は本文色との比 11.76:1 */
+    --pst-color-primary-highlight: #00286b;
+    --pst-color-secondary-highlight: #174fa3;
+    --pst-color-secondary-bg: #dbe6f7;
 }
 
 html[data-theme="dark"] {
@@ -13,6 +17,10 @@ html[data-theme="dark"] {
     --pst-color-secondary: #c6d9ff;
     --pst-color-accent: #ff9a40;
     --quemix-color-orange: #ff9a40;
+    /* 白文字との比 5.97:1（先頭へ戻るボタン）、#14181e の文字との比 6.44:1（primary-highlight） */
+    --pst-color-primary-highlight: #6d9bf0;
+    --pst-color-secondary-highlight: #2f5fc0;
+    --pst-color-secondary-bg: #1c2b4a;
 }
 
 /* ヘッダー左: ロゴ | サイト名 */
@@ -53,8 +61,29 @@ html[data-theme="dark"] {
         height: 20px;
     }
 
+    .quemix-brand__divider {
+        display: none;
+    }
+
+    /* 狭い画面ではサイト名を省略記号で縮め、ヘッダー全体を画面幅に収める */
+    .bd-header .navbar-header-items__start,
+    .bd-header .navbar-header-items__start .navbar-item,
+    .quemix-brand,
+    .quemix-brand__site {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    /* 390px でサイト名が省略されないよう、トグルボタンの余白を詰める */
+    .bd-header button.sidebar-toggle {
+        margin-inline: 0;
+    }
+
     .quemix-brand__site .logo__title {
-        font-size: 1rem;
+        font-size: 0.9375rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
@@ -81,6 +110,13 @@ html[data-theme="dark"] {
     border-radius: 0.5rem;
     background: var(--pst-color-surface);
     font-size: 0.875rem;
+}
+
+/* 本文は幅1200px以上で左に2rem（テーマの.bd-article）寄るので、本文末尾のカードも同じ左端にそろえる */
+@media (min-width: 1200px) {
+    .bd-footer-article .quloud-card {
+        margin-left: 2rem;
+    }
 }
 
 .quloud-card__title {
