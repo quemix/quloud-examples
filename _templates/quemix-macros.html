@@ -1,14 +1,19 @@
-{#- Quemix のロゴと Quloud 製品ページへの動線（技術ノートと同一に保つ）。
+{#- Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（技術ノートと同一に保つ）。
     サイトごとの値は conf.py の html_context で渡す: quemix_utm_source, quemix_card_text。
     呼ぶ側は {% from "quemix-macros.html" import ... with context %} で読み込む。 -#}
 {%- macro quloud_product_url(place) -%}
 https://www.quemix.com/{{ 'en/' if language == 'en' else '' }}quloud?utm_source={{ quemix_utm_source }}&amp;utm_medium=referral&amp;utm_content={{ place }}
 {%- endmacro %}
 
+{#- Quemix 公式サイトのトップページ（日本語は /、英語は /en/）。 -#}
+{%- macro quemix_site_url(place) -%}
+https://www.quemix.com/{{ 'en/' if language == 'en' else '' }}?utm_source={{ quemix_utm_source }}&amp;utm_medium=referral&amp;utm_content={{ place }}
+{%- endmacro %}
+
+{#- Quloud の案内カード。タイトル行が製品ページへのリンク、本文が quemix_card_text。見た目は各サイトの CSS で決める。 -#}
 {%- macro quloud_card(place) -%}
 <aside class="quloud-card" aria-label="Quloud">
-  <p class="quloud-card__title">Quloud</p>
+  <p class="quloud-card__title"><a class="quloud-card__link" href="{{ quloud_product_url(place) }}">{{ 'About Quloud' if language == 'en' else 'Quloudについて' }}</a></p>
   <p class="quloud-card__text">{{ quemix_card_text | e }}</p>
-  <a class="quloud-card__link" href="{{ quloud_product_url(place) }}">{{ 'About Quloud' if language == 'en' else 'Quloudについて' }}</a>
 </aside>
 {%- endmacro %}
