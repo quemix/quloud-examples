@@ -1,0 +1,45 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_quench/index.rst:2
+msgid "Cuの融解と急冷"
+msgstr "Melting and Quenching of Cu"
+
+#: ../../cu_quench/index.rst:4
+msgid ""
+"銅を溶かした後、同じ300 Kまで冷やしても、元の結晶に戻るとは限りません。 10〜1000 "
+"psの冷却で、原子の並び方、体積、エンタルピーがどう変わるかを調べます。256原子で冷却時間ごとに初速度を4通りに変えた結果と、セルを256原子から2048原子に広げた結果を比べます。"
+msgstr ""
+"Molten copper does not always recover its original crystal structure, "
+"even when cooled back to the 300 K at which it started. We examine how "
+"the atomic arrangement, volume, and enthalpy change with cooling times of"
+" 10–1000 ps. We compare the results for 256 atoms, with four sets of "
+"initial velocities at each cooling time, with the results for a cell "
+"enlarged from 256 to 2048 atoms."
+
+#: ../../cu_quench/index.rst:9
+msgid ":doc:`quench`"
+msgstr ":doc:`quench`"
+
+#: ../../cu_quench/index.rst:10
+msgid ":doc:`reproduction`"
+msgstr ":doc:`reproduction`"
+

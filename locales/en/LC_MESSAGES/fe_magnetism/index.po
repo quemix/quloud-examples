@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../fe_magnetism/index.rst:2
+msgid "Feの圧縮と磁性"
+msgstr "Compression and Magnetism of Fe"
+
+#: ../../fe_magnetism/index.rst:4
+msgid ""
+"鉄を押し縮めると、どのくらいの圧力で磁石の性質が失われるのでしょうか。 Quantum "
+"ESPRESSOで体心立方の鉄を圧縮し、磁気モーメントを追います。六方最密構造とのエンタルピーが交差する圧力をエネルギー曲線から求め、室温の実験と比べます。"
+" この交差圧はFeの擬ポテンシャルによって変わり、PAWでは13.6 GPa、Quloudの既定のウルトラソフト擬ポテンシャルでは26.0 "
+"GPaです。"
+msgstr ""
+"At what pressure does iron lose its ferromagnetism under compression? We "
+"use Quantum ESPRESSO to compress body-centered cubic iron and track its "
+"magnetic moment. From the energy curves, we find the pressure at which "
+"the enthalpy of body-centered cubic iron equals that of hexagonal close-"
+"packed iron and compare this pressure with room-temperature experiments. "
+"The transition pressure depends on the Fe pseudopotential. It is 13.6 GPa"
+" with PAW and 26.0 GPa with Quloud's default ultrasoft pseudopotential."
+
+#: ../../fe_magnetism/index.rst:10
+msgid ":doc:`圧縮した鉄の磁気モーメントと構造転移 <compression>`"
+msgstr ""
+":doc:`Magnetic Moment and Structural Transition of Compressed Fe "
+"<compression>`"
+
+#: ../../fe_magnetism/index.rst:11
+msgid ":doc:`計算条件と再現手順 <reproduction>`"
+msgstr ":doc:`Calculation Conditions and Reproduction Procedure <reproduction>`"
+

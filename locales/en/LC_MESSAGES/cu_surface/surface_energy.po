@@ -1,0 +1,996 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_surface/surface_energy.rst:3
+msgid "銅の結晶は、どの面が表面になりやすいか"
+msgstr "Which Faces of a Cu Crystal Most Readily Become Surfaces?"
+
+#: ../../cu_surface/surface_energy.rst:5
+#, python-brace-format
+msgid ""
+"銅の結晶を同じ面積だけ切り開くとき、どの向きなら最も少ないエネルギーで表面ができますか。 面心立方（fcc）構造の銅を "
+"(111)、(100)、(110) の3方向で切ります。 埋め込み原子法（EAM）、第一原理計算（Quantum "
+"ESPRESSOによるPBE計算）、3種の機械学習ポテンシャルで、3面の表面エネルギーの順位を比べます。 "
+"最後に、それぞれの手法で求めたエネルギーから結晶の平衡形状を描き、稜に細い {110} 面が残るかを調べます。"
+msgstr ""
+"When we cut a copper crystal to expose a given surface area, which "
+"orientation costs the least energy? We cut face-centered cubic (fcc) "
+"copper along three planes, (111), (100), and (110). We compare how the "
+"embedded-atom method (EAM), first-principles calculations (PBE with "
+"Quantum ESPRESSO), and three machine-learning potentials rank the surface"
+" energies of the three faces. Finally, we construct the equilibrium "
+"crystal shape from each set of energies and check whether narrow {110} "
+"facets remain along the edges."
+
+#: ../../cu_surface/surface_energy.rst:11
+msgid "原子の配列と表面エネルギー"
+msgstr "Atomic Arrangement and Surface Energy"
+
+#: ../../cu_surface/surface_energy.rst:13
+msgid ""
+":numref:`fig-cus-layer` は、切り出した直後の結晶をそれぞれの面に垂直な方向から見たものです。 (111) "
+"では原子が三角形の網目に、(100) では正方形に並びます。(110) には、原子の列と列の間に広い隙間が見えます。 最も密な (111) "
+"を露出させると表面の原子が隣の原子を多く保てるので、エネルギーの増加は小さそうです。"
+msgstr ""
+":numref:`fig-cus-layer` shows the freshly cut crystal viewed "
+"perpendicular to each surface. The atoms form a triangular mesh on (111) "
+"and a square mesh on (100). On (110) there are wide gaps between rows. "
+"Exposing the most densely packed plane, (111), lets surface atoms keep "
+"many of their neighbors, so we might expect a small energy cost."
+
+#: ../../cu_surface/surface_energy.rst:17
+msgid "3面の最外層にある銅原子を同じ尺度で見た図。(111) が最も密で、(110) では原子の列が離れている。"
+msgstr ""
+"Outermost copper atoms on the three faces at the same scale. The (111) "
+"plane is the most densely packed, and the rows on (110) are widely "
+"spaced."
+
+#: ../../cu_surface/surface_energy.rst:23
+msgid "各面の最外層の原子位置。1点がCu原子1個、各枠は一辺9 Å。下の数値は表面の単位胞に含まれる最外層の原子数をその面積で割った面密度。"
+msgstr ""
+"Outermost atomic positions on each face. Each point represents one Cu "
+"atom, and each frame is 9 Å on a side. The number below each panel is the"
+" areal density, the number of outermost atoms in a surface unit cell "
+"divided by its area."
+
+#: ../../cu_surface/surface_energy.rst:25
+msgid ""
+"各手法で銅のバルク（結晶内部）の平衡格子を求め、そこから薄い板（スラブ）を切り出します。 "
+"板の両側は等価な清浄表面で、周期的に並ぶ板の間に真空を置きます。今回の計算では面内の格子とセルの高さを固定して全原子を緩和し、熱振動や吸着は含めません。"
+" 計算条件を :numref:`tab-cus-conditions` "
+"に示します。CHGNet、SevenNet、UMAは、原子配置からエネルギーを予測する\\ `機械学習原子間ポテンシャル（MLIP） <https"
+"://technical-notes.quemix.com/md/mlip.html>`__\\ です。"
+msgstr ""
+"With each method, we determine the equilibrium lattice of bulk copper and"
+" cut thin slabs from it. Each slab has two equivalent clean surfaces, "
+"with vacuum separating its periodic images. We relaxed all atoms at fixed"
+" in-plane lattice vectors and cell height, excluding thermal vibrations "
+"and adsorption. :numref:`tab-cus-conditions` lists the calculation "
+"conditions. CHGNet, SevenNet, and UMA are \\ `machine-learning "
+"interatomic potentials (MLIPs) <https://technical-"
+"notes.quemix.com/md/mlip.html>`__\\  that predict energy from atomic "
+"arrangements."
+
+#: ../../cu_surface/surface_energy.rst:29
+msgid "バルク参照とスラブの条件。QEはQuantum ESPRESSO、PBEは密度汎関数理論（DFT）の交換相関汎関数。"
+msgstr ""
+"Bulk reference and slab settings. QE denotes Quantum ESPRESSO. PBE is an "
+"exchange-correlation functional in density functional theory (DFT)."
+
+#: ../../cu_surface/surface_energy.rst:36
+#: ../../cu_surface/surface_energy.rst:186
+msgid "手法"
+msgstr "Method"
+
+#: ../../cu_surface/surface_energy.rst:37
+msgid "バルク・相互作用"
+msgstr "Bulk and interactions"
+
+#: ../../cu_surface/surface_energy.rst:38
+msgid "スラブ・表面エネルギーの求め方"
+msgstr "Slab and surface energy calculation"
+
+#: ../../cu_surface/surface_energy.rst:39
+#: ../../cu_surface/surface_energy.rst:192
+msgid "EAM"
+msgstr "EAM"
+
+#: ../../cu_surface/surface_energy.rst:40
+msgid "Mishinらの埋め込み原子法 [1]_ [2]_ 。原子の周囲の密度を考慮する多体模型。LAMMPSでmp-30の4原子慣用胞を外圧0で緩和。"
+msgstr ""
+"Embedded-atom method of Mishin et al. [1]_ [2]_, a many-body model that "
+"accounts for the density surrounding each atom. Four-atom conventional "
+"cell of mp-30 relaxed at zero external pressure in LAMMPS."
+
+#: ../../cu_surface/surface_energy.rst:41
+msgid "各面24原子。全層緩和。力の閾値は系全体の2ノルムで10⁻⁷ eV/Å。片面の面積とバルク1原子分のエネルギーを使用。"
+msgstr ""
+"24 atoms per orientation. All layers relaxed to a force threshold of 10⁻⁷"
+" eV/Å for the 2-norm over the entire system. Uses the area of one face "
+"and the bulk energy per atom."
+
+#: ../../cu_surface/surface_energy.rst:42
+msgid "QE（PBE）"
+msgstr "QE (PBE)"
+
+#: ../../cu_surface/surface_energy.rst:43
+msgid ""
+"1原子のfcc原始胞。PAW（PSlibrary）、波動関数60 Ry、電荷密度600 "
+"Ry、k点24³。バルク・スラブともMarzari–Vanderbiltスメアリング（幅0.02 Ry）。"
+msgstr ""
+"One-atom fcc primitive cell. PAW (PSlibrary), wavefunction cutoff 60 Ry, "
+"charge density cutoff 600 Ry, 24³ k-points. Marzari–Vanderbilt smearing "
+"(width 0.02 Ry) for both bulk and slabs."
+
+#: ../../cu_surface/surface_energy.rst:44
+msgid "1層1原子、代表値は8層・真空15 Å。面内k点18×18、(110) は18×13。全層緩和、力の各成分の閾値0.01 eV/Å。バルク参照。"
+msgstr ""
+"One atom per layer. Reported values use eight layers and 15 Å of vacuum. "
+"In-plane k-point grid of 18×18, or 18×13 for (110). All layers relaxed "
+"with a threshold of 0.01 eV/Å for each force component. Bulk energy "
+"reference."
+
+#: ../../cu_surface/surface_energy.rst:45
+#: ../../cu_surface/surface_energy.rst:204
+msgid "CHGNet"
+msgstr "CHGNet"
+
+#: ../../cu_surface/surface_energy.rst:46
+msgid "LAMMPSで4原子慣用胞を緩和。"
+msgstr "Four-atom conventional cell relaxed in LAMMPS."
+
+#: ../../cu_surface/surface_energy.rst:47
+msgid "平衡格子からQEと同じ形に切り、4・6・8層、真空15 Å。全層緩和、力の閾値は系全体の2ノルムで0.001 eV/Å。CHGNetのバルクを参照。"
+msgstr ""
+"Slabs cut from the equilibrium lattice with the same shape as for QE, "
+"with 4, 6, or 8 layers and 15 Å of vacuum. All layers relaxed with a "
+"force threshold of 0.001 eV/Å for the 2-norm over the entire system. "
+"CHGNet bulk energy reference."
+
+#: ../../cu_surface/surface_energy.rst:48
+msgid "SevenNet / UMA"
+msgstr "SevenNet / UMA"
+
+#: ../../cu_surface/surface_energy.rst:49
+msgid "ASEで各モデルの4原子慣用胞を緩和。"
+msgstr "Four-atom conventional cell relaxed separately for each model in ASE."
+
+#: ../../cu_surface/surface_energy.rst:50
+msgid "スラブの形・層数・真空幅はCHGNetと同じ。全層緩和、力の閾値は原子ごとの力の大きさの最大値で0.01 eV/Å。各モデルのバルクを参照。"
+msgstr ""
+"Same slab shape, layer counts, and vacuum width as for CHGNet. All layers"
+" relaxed with a threshold of 0.01 eV/Å for the largest force magnitude on"
+" any atom. Each model uses its own bulk energy reference."
+
+#: ../../cu_surface/surface_energy.rst:51
+msgid "文献のPBE [3]_"
+msgstr "Published PBE [3]_"
+
+#: ../../cu_surface/surface_energy.rst:52
+msgid "VASP、PAW、平面波700 eV、k点16³。PBEの平衡格子。スメアリングの方式と幅は論文本文に記載なし。"
+msgstr ""
+"VASP, PAW, 700 eV plane-wave cutoff, 16³ k-points. Equilibrium PBE "
+"lattice. The paper does not specify the smearing method or width in the "
+"main text."
+
+#: ../../cu_surface/surface_energy.rst:53
+msgid "真空20 Å、面内k点16×16。上部最大4層を残留力0.01 eV/Å未満まで緩和。4〜12層の全エネルギーを層数に対して直線で近似。"
+msgstr ""
+"20 Å of vacuum, 16×16 in-plane k-points. Up to four top layers relaxed to"
+" residual forces below 0.01 eV/Å. Linear fit of total energies for 4–12 "
+"layers versus layer count."
+
+#: ../../cu_surface/surface_energy.rst:55
+#, python-brace-format
+msgid ""
+"表面エネルギーは、表面を単位面積だけ作るために余分に必要なエネルギーです。 "
+"スラブの全エネルギーから、同じ数の原子が結晶内部にいたときのエネルギーを引きます。 片面の面積を :math:`A`、原子数を "
+":math:`N`、バルク1原子あたりのエネルギーを :math:`e_{\\rm b}` とすると、有限の厚さでの見積もりは式 :eq"
+":`cus-gamma` です。 1枚の板には表と裏ができるため、分母は :math:`2A` になります。 "
+"厚さによる誤差の考え方は技術ノートの\\ `等価な二面の表面エネルギー <https://technical-"
+"notes.quemix.com/electronic/surface_energy.html#surface-energy-"
+"definition>`__\\ で説明しています。"
+msgstr ""
+"Surface energy is the excess energy needed to create a unit area of "
+"surface. We subtract the energy of the same number of atoms in the bulk "
+"crystal from the total energy of the slab. For a slab with area :math:`A`"
+" on one side, :math:`N` atoms, and bulk energy per atom :math:`e_{\\rm "
+"b}`, Equation :eq:`cus-gamma` gives the finite-thickness estimate. The "
+"denominator is :math:`2A` because cutting a slab creates a front and a "
+"back surface. The Technical Notes explain the thickness error in the "
+"section on the \\ `surface energy of two equivalent surfaces <https"
+"://technical-notes.quemix.com/electronic/surface_energy.html#surface-"
+"energy-definition>`__\\ ."
+
+#: ../../cu_surface/surface_energy.rst:61
+msgid "\\gamma_N = \\frac{E_{\\rm slab}-N e_{\\rm b}}{2A} ."
+msgstr "\\gamma_N = \\frac{E_{\\rm slab}-N e_{\\rm b}}{2A} ."
+
+#: ../../cu_surface/surface_energy.rst:67
+msgid "EAMによる3面の表面エネルギー"
+msgstr "EAM Surface Energies of the Three Faces"
+
+#: ../../cu_surface/surface_energy.rst:69
+msgid ""
+"EAMでバルクを最適化して得た格子定数は3.61500 Å、全エネルギーは4原子で−14.15999987 eVでした。 "
+"この格子から24原子ずつ切り出し、式 :eq:`cus-gamma` を使った結果が :numref:`tab-cus-energy` です。 "
+"(100) は全エネルギーが最も低いのに、面積あたりで比べると (111) が最も低くなります。"
+msgstr ""
+"EAM bulk optimization gave a lattice constant of 3.61500 Å and a total "
+"energy of −14.15999987 eV for four atoms. We cut 24-atom slabs from this "
+"lattice and applied Equation :eq:`cus-gamma` to obtain the values in "
+":numref:`tab-cus-energy`. Although (100) has the lowest total energy, "
+"(111) has the lowest surface energy per unit area."
+
+#: ../../cu_surface/surface_energy.rst:73
+msgid "24原子のスラブで求めた片面の表面エネルギー。面積はスラブの面内格子ベクトルの外積の大きさ。"
+msgstr ""
+"Surface energy of one face calculated with 24-atom slabs. The area is the"
+" magnitude of the cross product of the in-plane lattice vectors."
+
+#: ../../cu_surface/surface_energy.rst:79
+msgid "面"
+msgstr "Face"
+
+#: ../../cu_surface/surface_energy.rst:80
+msgid "層数"
+msgstr "Layers"
+
+#: ../../cu_surface/surface_energy.rst:81
+msgid ":math:`A` (Å²)"
+msgstr ":math:`A` (Å²)"
+
+#: ../../cu_surface/surface_energy.rst:82
+#, python-brace-format
+msgid ":math:`E_{\\rm slab}` (eV)"
+msgstr ":math:`E_{\\rm slab}` (eV)"
+
+#: ../../cu_surface/surface_energy.rst:83
+msgid ":math:`\\gamma_N` (J/m²)"
+msgstr ":math:`\\gamma_N` (J/m²)"
+
+#: ../../cu_surface/surface_energy.rst:84
+#: ../../cu_surface/surface_energy.rst:143
+#: ../../cu_surface/surface_energy.rst:187
+msgid "\\(111)"
+msgstr "\\(111)"
+
+#: ../../cu_surface/surface_energy.rst:85
+msgid "6"
+msgstr "6"
+
+#: ../../cu_surface/surface_energy.rst:86
+msgid "22.635"
+msgstr "22.635"
+
+#: ../../cu_surface/surface_energy.rst:87
+msgid "−81.457884"
+msgstr "−81.457884"
+
+#: ../../cu_surface/surface_energy.rst:88
+#: ../../cu_surface/surface_energy.rst:193
+msgid "1.2395"
+msgstr "1.2395"
+
+#: ../../cu_surface/surface_energy.rst:89
+#: ../../cu_surface/surface_energy.rst:144
+#: ../../cu_surface/surface_energy.rst:188
+msgid "\\(100)"
+msgstr "\\(100)"
+
+#: ../../cu_surface/surface_energy.rst:90
+#: ../../cu_surface/surface_energy.rst:95
+msgid "12"
+msgstr "12"
+
+#: ../../cu_surface/surface_energy.rst:91
+msgid "13.068"
+msgstr "13.068"
+
+#: ../../cu_surface/surface_energy.rst:92
+msgid "−82.765482"
+msgstr "−82.765482"
+
+#: ../../cu_surface/surface_energy.rst:93
+#: ../../cu_surface/surface_energy.rst:194
+msgid "1.3452"
+msgstr "1.3452"
+
+#: ../../cu_surface/surface_energy.rst:94
+#: ../../cu_surface/surface_energy.rst:145
+#: ../../cu_surface/surface_energy.rst:189
+msgid "\\(110)"
+msgstr "\\(110)"
+
+#: ../../cu_surface/surface_energy.rst:96
+msgid "18.481"
+msgstr "18.481"
+
+#: ../../cu_surface/surface_energy.rst:97
+msgid "−81.556246"
+msgstr "−81.556246"
+
+#: ../../cu_surface/surface_energy.rst:98
+#: ../../cu_surface/surface_energy.rst:195
+msgid "1.4754"
+msgstr "1.4754"
+
+#: ../../cu_surface/surface_energy.rst:100
+msgid ""
+"例えば (111) の24原子を結晶内部に置くと、エネルギーは "
+":math:`24\\times(-3.539999968)\\simeq-84.96` eVです。 両面を作るために必要な約3.50 eVを "
+":math:`2\\times22.63483` Å²で割ると0.07736 eV/Å²、すなわち1.2395 J/m²です。 (100) "
+"の同じ面積を作るには (111) より約9 %、(110) には約19 %多くのエネルギーが必要です。 NISTが同じEAMで独立に緩和した値 "
+"[2]_ は、(111)、(100)、(110) の順に1.23946、1.34525、1.47539 "
+"J/m²です。今回の値と各面とも0.00001 J/m²以内で一致します。"
+msgstr ""
+"For example, the 24 atoms of the (111) slab would have energy "
+":math:`24\\times(-3.539999968)\\simeq-84.96` eV in the bulk. Dividing the"
+" roughly 3.50 eV needed to create both surfaces by "
+":math:`2\\times22.63483` Å² gives 0.07736 eV/Å², or 1.2395 J/m². Creating"
+" the same area costs about 9% more energy for (100) than for (111), and "
+"about 19% more for (110). Independent relaxations by NIST with the same "
+"EAM [2]_ gave 1.23946, 1.34525, and 1.47539 J/m² for (111), (100), and "
+"(110), respectively. Our results agree within 0.00001 J/m² for each face."
+
+#: ../../cu_surface/surface_energy.rst:106
+msgid "EAMのスラブの厚さと真空"
+msgstr "Slab Thickness and Vacuum in EAM"
+
+#: ../../cu_surface/surface_energy.rst:108
+msgid ""
+":numref:`fig-cus-convergence` の実線は、格子定数と真空サイズを固定し、スラブの原子層を増やした結果です。 (110)"
+" の2層では1.6281 J/m²と高く、4層では逆に1.4724 J/m²まで下がります。 最も厚い24層との差は4層でも0.0030 "
+"J/m²、8層になると0.00004 J/m²です。 :numref:`tab-cus-energy` "
+"の厚さから原子層を2倍にしたときの変化は、3面とも0.000002 J/m²未満でした。"
+msgstr ""
+"The solid lines in :numref:`fig-cus-convergence` show the effect of "
+"adding atomic layers at fixed lattice constant and vacuum size. For "
+"(110), the two-layer value is high at 1.6281 J/m², but the four-layer "
+"value drops to 1.4724 J/m². The difference from the thickest slab (24 "
+"layers) is 0.0030 J/m² even at four layers and just 0.00004 J/m² at eight"
+" layers. Doubling the number of atomic layers from the thicknesses in "
+":numref:`tab-cus-energy` changed the surface energy by less than 0.000002"
+" J/m² for all three faces."
+
+#: ../../cu_surface/surface_energy.rst:113
+msgid "平衡格子から作った3面の表面エネルギーは層数を増やすと一定値に近づく。小さい格子で切ったスラブでは層数とともに上昇する。"
+msgstr ""
+"The surface energies of all three faces cut from the equilibrium lattice "
+"approach constant values as the layer count increases. For slabs cut from"
+" the smaller lattice, the energies rise with layer count."
+
+#: ../../cu_surface/surface_energy.rst:119
+msgid "EAMで求めた原子層数と表面エネルギーの関係（真空サイズ4）。丸と実線は平衡格子、白抜き四角と点線はmp-30の格子から切ったスラブ。どちらも平衡バルクを参照に使用。"
+msgstr ""
+"EAM surface energy versus number of atomic layers (vacuum size 4). "
+"Circles and solid lines denote slabs cut from the equilibrium lattice. "
+"Open squares and dotted lines denote slabs cut from the mp-30 lattice. "
+"Both use the equilibrium bulk reference."
+
+#: ../../cu_surface/surface_energy.rst:121
+msgid ""
+"点線では、出発構造のmp-30の格子を保ったまま板を切り出しました。面内に約1 %の圧縮ひずみが残ります。 例えば (111) "
+"で4層から12層にすると、1.2545 J/m²から1.2797 J/m²へと、平衡格子の値から次第に離れます。 "
+"層を足すたびに、ひずんだ内部のエネルギーと、式 :eq:`cus-gamma` で引いた平衡バルクのエネルギーの差も加わるためです。"
+msgstr ""
+"For the dotted lines we cut slabs directly from the starting mp-30 "
+"lattice, leaving about 1% in-plane compressive strain. For example, as "
+"the (111) slab grows from 4 to 12 layers, its surface energy rises from "
+"1.2545 to 1.2797 J/m², moving farther from the equilibrium-lattice value."
+" This is because each added layer also contributes the difference between"
+" the energy of the strained interior and the equilibrium bulk energy "
+"subtracted in Equation :eq:`cus-gamma`."
+
+#: ../../cu_surface/surface_energy.rst:125
+msgid ""
+"次にスラブサイズを8に固定し、真空サイズだけを2、4、6、8と変えました。 原子を動かす前の最も狭い真空でも、向かい合う原子面は6.26 "
+"Å離れています。 今回のEAMが相互作用を打ち切る距離（5.51 Å）を超えており、各面の表面エネルギーは小数第6位まで同じでした。 "
+"電子密度が真空にしみ出す第一原理計算では、真空の厚さを別に検証する必要があります。"
+msgstr ""
+"Next we fixed the slab size at 8 and varied only the vacuum size over 2, "
+"4, 6, and 8. Even for the smallest gap, the opposing atomic planes were "
+"6.26 Å apart before relaxation. This exceeds the interaction cutoff of "
+"this EAM (5.51 Å), and the surface energy of each face was the same to "
+"six decimal places for all vacuum sizes. First-principles calculations "
+"require a separate check of vacuum thickness because the electron density"
+" extends into the vacuum."
+
+#: ../../cu_surface/surface_energy.rst:131
+msgid "QEによる表面エネルギーの収束"
+msgstr "Convergence of the QE Surface Energy"
+
+#: ../../cu_surface/surface_energy.rst:133
+msgid ""
+"QEでは、 :doc:`銅の格子定数の事例 <../cu_lattice/lattice_constant>` "
+"と同じ条件でバルクを緩和しました。この格子（3.629867 Å）から切ったスラブの厚さ、真空、k点を一つずつ変えました。 :numref"
+":`tab-cus-qe-conv` は、条件を変えたときの表面エネルギーの差です。6層・真空15 Å・標準k点の計算を3系列で共用します。"
+msgstr ""
+"With QE we relaxed the bulk using the same settings as in the "
+":doc:`copper lattice constant example <../cu_lattice/lattice_constant>`. "
+"We cut slabs from this lattice (3.629867 Å) and varied the thickness, "
+"vacuum width, and k-point grid one at a time. :numref:`tab-cus-qe-conv` "
+"gives the change in surface energy for each change of settings. All three"
+" series share the six-layer calculation with 15 Å of vacuum and the "
+"standard k-point grid."
+
+#: ../../cu_surface/surface_energy.rst:136
+msgid "QEの収束。差は変更後の値から変更前の値を引いた値、真空の全幅は10・15・20 Åでの最大値と最小値の差（J/m²）。真空とk点の比較は6層。"
+msgstr ""
+"QE convergence. Each difference is the new surface energy minus the "
+"previous value. The range for vacuum width is the highest minus the "
+"lowest surface energy at 10, 15, and 20 Å. All differences are in J/m². "
+"The vacuum and k-point comparisons use six layers."
+
+#: ../../cu_surface/surface_energy.rst:142
+msgid "変更"
+msgstr "Change"
+
+#: ../../cu_surface/surface_energy.rst:146
+msgid "4 → 6層"
+msgstr "4 → 6 layers"
+
+#: ../../cu_surface/surface_energy.rst:147
+msgid "+0.00151"
+msgstr "+0.00151"
+
+#: ../../cu_surface/surface_energy.rst:148
+msgid "−0.01348"
+msgstr "−0.01348"
+
+#: ../../cu_surface/surface_energy.rst:149
+msgid "+0.01355"
+msgstr "+0.01355"
+
+#: ../../cu_surface/surface_energy.rst:150
+msgid "6 → 8層"
+msgstr "6 → 8 layers"
+
+#: ../../cu_surface/surface_energy.rst:151
+msgid "−0.00034"
+msgstr "−0.00034"
+
+#: ../../cu_surface/surface_energy.rst:152
+msgid "−0.00109"
+msgstr "−0.00109"
+
+#: ../../cu_surface/surface_energy.rst:153
+msgid "−0.00289"
+msgstr "−0.00289"
+
+#: ../../cu_surface/surface_energy.rst:154
+msgid "真空10〜20 Åの全幅"
+msgstr "Range over 10–20 Å of vacuum"
+
+#: ../../cu_surface/surface_energy.rst:155
+msgid "0.00005"
+msgstr "0.00005"
+
+#: ../../cu_surface/surface_energy.rst:156
+msgid "0.00015"
+msgstr "0.00015"
+
+#: ../../cu_surface/surface_energy.rst:157
+msgid "0.00017"
+msgstr "0.00017"
+
+#: ../../cu_surface/surface_energy.rst:158
+msgid "粗いk点 → 標準"
+msgstr "Coarse → standard k-point grid"
+
+#: ../../cu_surface/surface_energy.rst:159
+msgid "−0.01954"
+msgstr "−0.01954"
+
+#: ../../cu_surface/surface_energy.rst:160
+msgid "−0.00522"
+msgstr "−0.00522"
+
+#: ../../cu_surface/surface_energy.rst:161
+msgid "−0.00534"
+msgstr "−0.00534"
+
+#: ../../cu_surface/surface_energy.rst:162
+msgid "標準k点 → 細かいk点"
+msgstr "Standard → fine k-point grid"
+
+#: ../../cu_surface/surface_energy.rst:163
+msgid "+0.00169"
+msgstr "+0.00169"
+
+#: ../../cu_surface/surface_energy.rst:164
+msgid "−0.00198"
+msgstr "−0.00198"
+
+#: ../../cu_surface/surface_energy.rst:165
+msgid "−0.00180"
+msgstr "−0.00180"
+
+#: ../../cu_surface/surface_energy.rst:167
+msgid ""
+"4層から6層に増やすと、(100) と (110) は約0.014 J/m²動きます。6層から8層への変化は全ての面で0.003 "
+"J/m²以内です。 真空10・15・20 Åの間での変化は最大でも0.0002 J/m²でした。 "
+"面内k点を12×12、18×18、24×24と細かくすると、(111) "
+"では粗い格子から標準への変化が目立ちますが、標準から細かい格子への変化は3面とも約0.002 J/m²以内です。 (110) "
+"では面内の辺の長さに合わせて12×8、18×13、24×17としました。k点の選び方は "
+":doc:`../kpoints/kpoint_convergence` でも扱っています。 以降は8層・真空15 Å・標準k点で式 :eq"
+":`cus-gamma` を使います。層数とk点を変えたときの残差からみた数値精度の目安は約0.003 J/m²です。"
+msgstr ""
+"Increasing the thickness from four to six layers shifts the (100) and "
+"(110) surface energies by about 0.014 J/m². From six to eight layers the "
+"change is within 0.003 J/m² for every face. The variation over vacuum "
+"widths of 10, 15, and 20 Å was at most 0.0002 J/m². Refining the in-plane"
+" k-point grid from 12×12 to 18×18 to 24×24 changes the (111) value "
+"noticeably from the coarse to the standard grid, but the change from "
+"standard to fine is within about 0.002 J/m² for all three faces. For "
+"(110) we used 12×8, 18×13, and 24×17 to account for the in-plane edge "
+"lengths. :doc:`../kpoints/kpoint_convergence` also discusses the choice "
+"of k-points. From here on we use Equation :eq:`cus-gamma` with eight "
+"layers, 15 Å of vacuum, and the standard grid. The residual changes with "
+"layer count and k-points suggest a numerical precision of about 0.003 "
+"J/m²."
+
+#: ../../cu_surface/surface_energy.rst:174
+msgid "手法ごとの表面エネルギーと面間の比"
+msgstr "Surface Energies and Ratios Across Methods"
+
+#: ../../cu_surface/surface_energy.rst:176
+msgid ""
+":numref:`tab-cus-literature` で、今回計算した5手法とPatraらのPBE計算 [3]_ を比べます。 "
+"MLIPにはCederグループのCHGNet（Quloud同梱版、SHA-256の先頭8桁は3b58e700）、SevenNetの7net-mf-"
+"ompa（modalはmpa）、FAIR ChemistryのUMA（uma-s-1p1、タスクはomat）を使いました。 "
+"いずれも事前学習済みの汎用モデルで、銅表面で追加学習していません。mpaとomatは、それぞれのモデルで使う参照計算の条件を選ぶ指定です。"
+msgstr ""
+":numref:`tab-cus-literature` compares our results for the five methods "
+"with the PBE calculations of Patra et al. [3]_. For the MLIPs we used the"
+" Ceder group's CHGNet (version bundled with Quloud, SHA-256 prefix "
+"3b58e700), SevenNet's 7net-mf-ompa (modal set to mpa), and FAIR "
+"Chemistry's UMA (uma-s-1p1, task omat). All three are pretrained general-"
+"purpose models. We did not fine-tune them on copper surfaces. The mpa and"
+" omat settings select the reference calculation conditions for their "
+"respective models."
+
+#: ../../cu_surface/surface_energy.rst:180
+msgid ""
+"各面の表面エネルギー（J/m²）と、(111) を1とした比（無次元）。EAMは24原子、QEと3種のMLIPは8層。文献行はTable "
+"2の表示値。"
+msgstr ""
+"Surface energies (J/m²) and dimensionless ratios relative to (111). EAM "
+"uses 24 atoms, and QE and the three MLIPs use eight layers. The "
+"literature row gives the values displayed in Table 2 of the paper."
+
+#: ../../cu_surface/surface_energy.rst:190
+msgid "比(100)"
+msgstr "Ratio (100)"
+
+#: ../../cu_surface/surface_energy.rst:191
+msgid "比(110)"
+msgstr "Ratio (110)"
+
+#: ../../cu_surface/surface_energy.rst:196
+msgid "1.085"
+msgstr "1.085"
+
+#: ../../cu_surface/surface_energy.rst:197
+msgid "1.190"
+msgstr "1.190"
+
+#: ../../cu_surface/surface_energy.rst:198
+msgid "QE"
+msgstr "QE"
+
+#: ../../cu_surface/surface_energy.rst:199
+msgid "1.3327"
+msgstr "1.3327"
+
+#: ../../cu_surface/surface_energy.rst:200
+msgid "1.4872"
+msgstr "1.4872"
+
+#: ../../cu_surface/surface_energy.rst:201
+msgid "1.5874"
+msgstr "1.5874"
+
+#: ../../cu_surface/surface_energy.rst:202
+msgid "1.116"
+msgstr "1.116"
+
+#: ../../cu_surface/surface_energy.rst:203
+msgid "1.191"
+msgstr "1.191"
+
+#: ../../cu_surface/surface_energy.rst:205
+msgid "0.8359"
+msgstr "0.8359"
+
+#: ../../cu_surface/surface_energy.rst:206
+msgid "1.0179"
+msgstr "1.0179"
+
+#: ../../cu_surface/surface_energy.rst:207
+msgid "1.1245"
+msgstr "1.1245"
+
+#: ../../cu_surface/surface_energy.rst:208
+msgid "1.218"
+msgstr "1.218"
+
+#: ../../cu_surface/surface_energy.rst:209
+msgid "1.345"
+msgstr "1.345"
+
+#: ../../cu_surface/surface_energy.rst:210
+msgid "SevenNet"
+msgstr "SevenNet"
+
+#: ../../cu_surface/surface_energy.rst:211
+msgid "1.2936"
+msgstr "1.2936"
+
+#: ../../cu_surface/surface_energy.rst:212
+msgid "1.4657"
+msgstr "1.4657"
+
+#: ../../cu_surface/surface_energy.rst:213
+msgid "1.5552"
+msgstr "1.5552"
+
+#: ../../cu_surface/surface_energy.rst:214
+msgid "1.133"
+msgstr "1.133"
+
+#: ../../cu_surface/surface_energy.rst:215
+msgid "1.202"
+msgstr "1.202"
+
+#: ../../cu_surface/surface_energy.rst:216
+msgid "UMA"
+msgstr "UMA"
+
+#: ../../cu_surface/surface_energy.rst:217
+msgid "1.4008"
+msgstr "1.4008"
+
+#: ../../cu_surface/surface_energy.rst:218
+msgid "1.5624"
+msgstr "1.5624"
+
+#: ../../cu_surface/surface_energy.rst:219
+msgid "1.6614"
+msgstr "1.6614"
+
+#: ../../cu_surface/surface_energy.rst:220
+msgid "1.115"
+msgstr "1.115"
+
+#: ../../cu_surface/surface_energy.rst:221
+msgid "1.186"
+msgstr "1.186"
+
+#: ../../cu_surface/surface_energy.rst:222
+msgid "文献 [3]_"
+msgstr "Literature [3]_"
+
+#: ../../cu_surface/surface_energy.rst:223
+msgid "1.33"
+msgstr "1.33"
+
+#: ../../cu_surface/surface_energy.rst:224
+msgid "1.48"
+msgstr "1.48"
+
+#: ../../cu_surface/surface_energy.rst:225
+msgid "1.63"
+msgstr "1.63"
+
+#: ../../cu_surface/surface_energy.rst:226
+msgid "1.11"
+msgstr "1.11"
+
+#: ../../cu_surface/surface_energy.rst:227
+msgid "1.23"
+msgstr "1.23"
+
+#: ../../cu_surface/surface_energy.rst:229
+msgid ""
+"5手法とも、表面を作るエネルギーは (111) < (100) < (110) の順です。一方、絶対値は手法で変わります。 "
+"同じ面のQEと比べると、CHGNetは0.463〜0.497 J/m²低く、SevenNetは0.021〜0.039 "
+"J/m²低く、UMAは0.068〜0.075 J/m²高くなりました。 これらは今回のモデルと銅の3面での差です。"
+msgstr ""
+"All five methods rank the energies of forming a surface in the order "
+"(111) < (100) < (110). The absolute values, however, depend on the "
+"method. Compared with QE for the same face, CHGNet gave values "
+"0.463–0.497 J/m² lower, SevenNet 0.021–0.039 J/m² lower, and UMA "
+"0.068–0.075 J/m² higher. These differences apply to the models and three "
+"copper faces studied here."
+
+#: ../../cu_surface/surface_energy.rst:233
+msgid ""
+"QEと文献のPBEとの差は、(111) と (100) で0.01 J/m²以内、(110) ではQEが0.043 J/m²低い値でした。 "
+":numref:`tab-cus-conditions` "
+"のとおり、コードとPAWデータ、真空幅、緩和層、厚さの扱いが異なり、この比較から差の原因は切り分けられません。"
+msgstr ""
+"Our QE results and the published PBE values agreed within 0.01 J/m² for "
+"(111) and (100), but QE gave a value 0.043 J/m² lower for (110). As "
+":numref:`tab-cus-conditions` shows, the calculations differ in code, PAW "
+"data, vacuum width, layers relaxed, and treatment of thickness. This "
+"comparison cannot isolate the cause of the difference."
+
+#: ../../cu_surface/surface_energy.rst:236
+#, python-brace-format
+msgid ""
+"5手法のうち、3面とも表面エネルギーが最も低いのはCHGNetです。(111) を基準にした (110) の比をとると、CHGNetが最大です。 "
+"この比がどこまで大きくなると、平衡形状から {110} 面が消えるのでしょうか。"
+msgstr ""
+"Of the five methods, CHGNet gives the lowest surface energy for all three"
+" faces. It also gives the largest ratio of (110) to (111) surface energy."
+" How high must this ratio be for the {110} facets to disappear from the "
+"equilibrium shape?"
+
+#: ../../cu_surface/surface_energy.rst:240
+msgid "平衡形状と面の広さ"
+msgstr "Equilibrium Shape and Facet Areas"
+
+#: ../../cu_surface/surface_energy.rst:242
+#, python-brace-format
+msgid ""
+"一定体積で表面エネルギーの総和が最も小さくなる形を、ウルフ（Wulff）作図で求めます。 "
+"各面の法線方向に、中心から表面エネルギーに比例した距離に平面を置き、その内側の共通部分を取ります。 "
+"すべての距離を同じ倍率で変えると形は相似のままです。したがって形を決めるのは面間のエネルギー比です。 ここでは {111}、{100}、{110}"
+" の3面族を候補とします。例えば {111} は (111) と等価な8方向の面をまとめた記号です。"
+msgstr ""
+"We use the Wulff construction to find the shape that minimizes total "
+"surface energy at fixed volume. For each orientation, we place a plane "
+"normal to that direction at a distance from the center proportional to "
+"its surface energy. The crystal occupies the intersection of the inner "
+"half-spaces. Scaling all distances by the same factor preserves the "
+"shape, so only the surface energy ratios determine it. We consider three "
+"families of planes, {111}, {100}, and {110}. For example, {111} denotes "
+"the eight orientations equivalent to (111)."
+
+#: ../../cu_surface/surface_energy.rst:247
+#, python-brace-format
+msgid ""
+":numref:`fig-cus-wulff` と :numref:`fig-cus-wulff-qe` を同じ体積と視点で比べると、どちらも "
+"{111} が最も広く、{100} が角を、{110} が稜を切っています。 "
+"最もエネルギーの低い面だけで囲むよりも、他の面で角や稜を切ると、同じ体積を小さい表面積で囲めるためです。 細い {110} もEAMで4.8 "
+"%、QEで5.1 %の面積を占めます。"
+msgstr ""
+"In :numref:`fig-cus-wulff` and :numref:`fig-cus-wulff-qe`, shown at the "
+"same volume and from the same viewpoint, {111} covers the largest area, "
+"{100} truncates the corners, and {110} truncates the edges. This is "
+"because truncating corners and edges with other planes encloses the same "
+"volume with less surface area than using only the lowest-energy planes. "
+"Even the narrow {110} facets account for 4.8% of the area with EAM and "
+"5.1% with QE."
+
+#: ../../cu_surface/surface_energy.rst:253
+#, python-brace-format
+msgid "EAMの平衡形状。広い{111}面の間に{100}面があり、稜を細い{110}面が切る。"
+msgstr ""
+"EAM equilibrium shape. The {100} facets lie between broad {111} facets, "
+"and narrow {110} facets truncate the edges."
+
+#: ../../cu_surface/surface_energy.rst:258
+msgid "EAMの平衡形状。割合は各面族の実面積が全表面積に占める比率。"
+msgstr ""
+"EAM equilibrium shape. Each percentage gives the actual area of one "
+"family of facets as a fraction of the total surface area."
+
+#: ../../cu_surface/surface_energy.rst:260
+#, python-brace-format
+msgid "QEの平衡形状。{111}は68.8 %、{100}は26.1 %、稜の{110}は5.1 %。"
+msgstr ""
+"QE equilibrium shape. The {111} facets cover 68.8%, {100} covers 26.1%, "
+"and {110} along the edges covers 5.1%."
+
+#: ../../cu_surface/surface_energy.rst:265
+msgid "QE（PBE）の平衡形状。8層・真空15 Å・標準k点。"
+msgstr ""
+"QE (PBE) equilibrium shape for eight layers, 15 Å of vacuum, and the "
+"standard k-point grid."
+
+#: ../../cu_surface/surface_energy.rst:267
+#, python-brace-format
+msgid ""
+"{110} が現れる境目は、{100} と {111} だけで囲んだ結晶の [110] 方向の外縁から求まります。 中心から各平面までの距離を "
+":math:`\\gamma_{hkl}` に等しくとります。[110] に沿って距離 :math:`r` 進むと、(100) "
+"の法線方向への投影は :math:`r/\\sqrt{2}`、(111) への投影は :math:`r\\sqrt{2/3}` です。 "
+"先に達する平面が外縁を決めるので、{110} が有限の面積をもつ条件は式 :eq:`cus-threshold` です。"
+msgstr ""
+"The threshold for {110} comes from the outer boundary in the [110] "
+"direction of a crystal enclosed by {100} and {111} alone. We set the "
+"distance from the center to each plane equal to :math:`\\gamma_{hkl}`. A "
+"displacement of length :math:`r` along [110] projects to "
+":math:`r/\\sqrt{2}` along the (100) normal and :math:`r\\sqrt{2/3}` along"
+" the (111) normal. The first plane reached sets the boundary, so Equation"
+" :eq:`cus-threshold` gives the condition for {110} to have finite area."
+
+#: ../../cu_surface/surface_energy.rst:271
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\gamma_{110} &< \\gamma_{\\rm lim},\\\\\n"
+"\\gamma_{\\rm lim} &= \\min\\!\\left(\\sqrt{2}\\,\\gamma_{100},\n"
+"                            \\sqrt{3/2}\\,\\gamma_{111}\\right).\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\gamma_{110} &< \\gamma_{\\rm lim},\\\\\n"
+"\\gamma_{\\rm lim} &= \\min\\!\\left(\\sqrt{2}\\,\\gamma_{100},\n"
+"                            \\sqrt{3/2}\\,\\gamma_{111}\\right).\n"
+"\\end{aligned}"
+
+#: ../../cu_surface/surface_energy.rst:280
+#, python-brace-format
+msgid ""
+":numref:`tab-cus-literature` と同じく (111) を基準にするため、式の両辺を "
+":math:`\\gamma_{111}` で割ります。 (100) 側の項 "
+":math:`\\sqrt{2}\\,\\gamma_{100}/\\gamma_{111}` の最小値はEAMの約1.535です。5手法とも "
+"(111) 側の項 :math:`\\sqrt{3/2}\\simeq1.225` の方が小さいので、{110} が残る条件は "
+":math:`\\gamma_{110}/\\gamma_{111}<\\sqrt{3/2}` です。 "
+"表の「比(110)」が境目を超えるCHGNet（1.345）では {110} "
+"が消え、境目を下回るEAM、QE、SevenNet、UMAでは残ります。"
+msgstr ""
+"To use (111) as the reference, as in :numref:`tab-cus-literature`, we "
+"divide both sides of the inequality by :math:`\\gamma_{111}`. The (100) "
+"term :math:`\\sqrt{2}\\,\\gamma_{100}/\\gamma_{111}` is smallest for EAM,"
+" at about 1.535. For all five methods the (111) term "
+":math:`\\sqrt{3/2}\\simeq1.225` is smaller than the (100) term, so the "
+"condition for {110} to remain reduces to "
+":math:`\\gamma_{110}/\\gamma_{111}<\\sqrt{3/2}`. In the “Ratio (110)” "
+"column, CHGNet (1.345) exceeds the threshold and {110} disappears. EAM, "
+"QE, SevenNet, and UMA fall below the threshold and retain {110}."
+
+#: ../../cu_surface/surface_energy.rst:284
+msgid ""
+":numref:`fig-cus-margin` は、境目までの余裕をエネルギーの単位で示します。EAMでは境目の1.5180 J/m²から "
+"(110) の値を引くと +0.0426 J/m²、CHGNetでは余裕が −0.1008 J/m²になります。 QEの余裕は +0.0448 "
+"J/m²で、層数・k点の残差の目安（約0.003 J/m²）より一桁大きい値です。"
+msgstr ""
+":numref:`fig-cus-margin` shows the margin to the threshold in energy per "
+"unit area. For EAM, subtracting the (110) value from the threshold of "
+"1.5180 J/m² gives +0.0426 J/m². For CHGNet the margin is −0.1008 J/m². "
+"The QE margin is +0.0448 J/m², an order of magnitude larger than the "
+"estimated residual from layer count and k-points (about 0.003 J/m²)."
+
+#: ../../cu_surface/surface_energy.rst:287
+#, python-brace-format
+msgid "ゼロの右側にEAM、QE、SevenNet、UMA、左側にCHGNet。正なら{110}面が残る。"
+msgstr ""
+"EAM, QE, SevenNet, and UMA lie to the right of zero, and CHGNet lies to "
+"the left. A positive margin means {110} facets remain."
+
+#: ../../cu_surface/surface_energy.rst:293
+#, python-brace-format
+msgid "各手法の境目からの余裕。ゼロより右では {110} が稜を切り、左では {110} は結晶の外側に位置する。"
+msgstr ""
+"Margin to the threshold for each method. To the right of zero, {110} "
+"truncates the edges. To the left, the {110} planes lie outside the "
+"crystal."
+
+#: ../../cu_surface/surface_energy.rst:295
+#, python-brace-format
+msgid ""
+"Patraらの文献の表示値では、境目も (110) も小数第2位で1.63 J/m²です。この丸め精度では {110} の有無を判定できません "
+"[3]_ 。"
+msgstr ""
+"With the rounded values reported by Patra et al., both the threshold "
+"derived from them and the (110) energy are 1.63 J/m² to two decimal "
+"places. At this precision it is impossible to decide whether {110} "
+"appears [3]_."
+
+#: ../../cu_surface/surface_energy.rst:297
+#, python-brace-format
+msgid ""
+"サファイア上の銅微結晶を電子顕微鏡で観察したChatainらも、平衡形状に {111}、{100}、{110} の面を見いだしています [4]_ "
+"。 実験では平らな面の間に曲面があり、平衡に達した半径3〜4.5 µmの結晶で表面自由エネルギーの最大と最小の比は約1.02でした。 "
+"実験で形から求めた量は面ごとの絶対値ではなく異方性です。今回のEAMとQEでは3面の最大値と最小値の比は約1.19です。 "
+"支持基板と有限温度のある実験に、静止格子の3面族に限った面積率をそのまま当てはめることはできません。"
+msgstr ""
+"Using electron microscopy, Chatain et al. also found {111}, {100}, and "
+"{110} facets in the equilibrium shapes of copper microcrystals on "
+"sapphire [4]_. They observed curved regions between flat facets. For "
+"equilibrated crystals with radii of 3–4.5 µm, the ratio of maximum to "
+"minimum surface free energy was about 1.02. The measured shape gives the "
+"anisotropy of the surface free energy, not the absolute value for each "
+"face. Our EAM and QE ratios of maximum to minimum for the three faces are"
+" about 1.19. The area fractions we computed for a static lattice with "
+"only three families of planes cannot be applied directly to the "
+"experiment, which involves a supporting substrate and finite temperature."
+
+#: ../../cu_surface/surface_energy.rst:303
+msgid "まとめ"
+msgstr "Summary"
+
+#: ../../cu_surface/surface_energy.rst:305
+#, python-brace-format
+msgid ""
+"清浄なfcc銅では、EAM、QE（PBE）、3種のMLIPのすべてで、原子が最も密に並ぶ (111) "
+"の表面エネルギーが最も低く、(100)、(110) の順に高くなりました。 "
+"この順位が一致しても、平衡形状に現れる面は面間のエネルギー比によって変わります。 3面族で作図すると、QEでは数値精度の範囲を超えて {110} "
+"が残ります。EAM、SevenNet、UMAでも残り、CHGNetでは消えます。"
+msgstr ""
+"For clean fcc copper, EAM, QE (PBE), and all three MLIPs gave the lowest "
+"surface energy for the most densely packed plane, (111), followed by "
+"(100) and then (110). Even with this common ranking, the faces present in"
+" the equilibrium shape depend on the energy ratios. In the construction "
+"with three families of planes, QE retains {110} by a margin greater than "
+"the numerical precision. EAM, SevenNet, and UMA also retain it, whereas "
+"CHGNet loses it."
+
+#: ../../cu_surface/surface_energy.rst:310
+msgid "参考文献"
+msgstr "References"
+
+#: ../../cu_surface/surface_energy.rst:312
+msgid ""
+"Y\\. Mishin, M. J. Mehl, D. A. Papaconstantopoulos, A. F. Voter and J. D."
+" Kress, “Structural stability and lattice defects in copper: Ab initio, "
+"tight-binding, and embedded-atom calculations”, Phys. Rev. B **63**, "
+"224106 (2001). `原論文 <https://doi.org/10.1103/PhysRevB.63.224106>`__ 。"
+msgstr ""
+"Y\\. Mishin, M. J. Mehl, D. A. Papaconstantopoulos, A. F. Voter and J. D."
+" Kress, “Structural stability and lattice defects in copper: Ab initio, "
+"tight-binding, and embedded-atom calculations”, Phys. Rev. B **63**, "
+"224106 (2001). `Original article "
+"<https://doi.org/10.1103/PhysRevB.63.224106>`__."
+
+#: ../../cu_surface/surface_energy.rst:313
+msgid ""
+"NIST Interatomic Potentials Repository, “2001--Mishin-Y--Cu-1--LAMMPS--"
+"ipr1”. C. A. Beckerが変換したsetflファイルと、fcc CuのFree Surface "
+"Energy、surface_energy_staticの計算値。 `データと計算条件 "
+"<https://www.ctcms.nist.gov/potentials/entry/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--Cu-1/2001--Mishin-Y--"
+"Cu-1--LAMMPS--ipr1.html>`__ 。"
+msgstr ""
+"NIST Interatomic Potentials Repository, “2001--Mishin-Y--Cu-1--LAMMPS--"
+"ipr1”. The setfl file converted by C. A. Becker and the Free Surface "
+"Energy values for fcc Cu from surface_energy_static. `Data and "
+"calculation settings <https://www.ctcms.nist.gov/potentials/entry/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--Cu-1/2001--Mishin-Y--"
+"Cu-1--LAMMPS--ipr1.html>`__."
+
+#: ../../cu_surface/surface_energy.rst:314
+msgid ""
+"A\\. Patra, J. E. Bates, J. Sun and J. P. Perdew, “Properties of real "
+"metallic surfaces: Effects of density functional semilocality and van der"
+" Waals nonlocality”, Proc. Natl. Acad. Sci. USA **114**, E9188–E9196 "
+"(2017), Table 2. `原論文 <https://doi.org/10.1073/pnas.1713320114>`__ 。"
+msgstr ""
+"A\\. Patra, J. E. Bates, J. Sun and J. P. Perdew, “Properties of real "
+"metallic surfaces: Effects of density functional semilocality and van der"
+" Waals nonlocality”, Proc. Natl. Acad. Sci. USA **114**, E9188–E9196 "
+"(2017), Table 2. `Original article "
+"<https://doi.org/10.1073/pnas.1713320114>`__."
+
+#: ../../cu_surface/surface_energy.rst:315
+msgid ""
+"D\\. Chatain, V. Ghetta and P. Wynblatt, “Equilibrium Shape of Copper "
+"Crystals Grown on Sapphire”, Interface Science **12**, 7–18 (2004). `原論文 "
+"<https://doi.org/10.1023/B:INTS.0000012290.07441.a8>`__ 。"
+msgstr ""
+"D\\. Chatain, V. Ghetta and P. Wynblatt, “Equilibrium Shape of Copper "
+"Crystals Grown on Sapphire”, Interface Science **12**, 7–18 (2004). "
+"`Original article "
+"<https://doi.org/10.1023/B:INTS.0000012290.07441.a8>`__."
+

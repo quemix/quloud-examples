@@ -41,3 +41,12 @@ BaTiO3/geometry-optimization
 BaTiO3/total-energy-DFT-MLIP
 BaTiO3/total-energy
 BaTiO3/phase_transition
+fe_magnetism/index
+fe_magnetism/compression
+fe_magnetism/reproduction
+cu_surface/index
+cu_surface/surface_energy
+cu_surface/reproduction
+cu_quench/index
+cu_quench/quench
+cu_quench/reproduction

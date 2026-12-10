@@ -1,0 +1,851 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 21:38+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_surface/reproduction.rst:3
+msgid "計算条件と再現手順"
+msgstr "Calculation Conditions and Reproduction Procedure"
+
+#: ../../cu_surface/reproduction.rst:5
+#, python-brace-format
+msgid ""
+":doc:`surface_energy` の5手法を再現できます。配布出力から始める場合は、次の3個のZIPと解析スクリプトをダウンロードし、 "
+":numref:`{number}節 <cus-analysis>` へ進んでください。 "
+"Quloudで計算する場合は、手法ごとに平衡バルク1件と標準のスラブ3件を用意すると、3面の順位と平衡形状を比較できます。 "
+"記事の数値はすべて手元のDocker（QEのスラブの一部はAWS "
+"EC2のDocker）で計算しました。Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。"
+msgstr ""
+"You can reproduce all five methods in :doc:`surface_energy`. To start "
+"with the supplied output, download the three ZIP files and the analysis "
+"script below and go to :numref:`Section {number} <cus-analysis>`. If you "
+"run the calculations in Quloud, one equilibrium bulk calculation and "
+"three standard slabs per method are enough to compare the ranking of the "
+"faces and the equilibrium shapes. We calculated all reported values in "
+"local Docker containers, except for some QE slabs run in Docker on AWS "
+"EC2. We have not rerun the calculations in the Quloud interface or "
+"compared the output with that of the production environment."
+
+#: ../../cu_surface/reproduction.rst:10
+msgid "配布出力と解析スクリプト"
+msgstr "Downloadable Output and Analysis Script"
+
+#: ../../cu_surface/reproduction.rst:12
+msgid ""
+":download:`EAMの出力 <data/cu_eam_outputs.zip>` "
+"はバルク1件とスラブ51件です。計算ログ、開始時と最適化後の構造を収めています。"
+msgstr ""
+"The :download:`EAM output <data/cu_eam_outputs.zip>` contains one bulk "
+"run and 51 slab runs, including the calculation logs and the structures "
+"before and after optimization."
+
+#: ../../cu_surface/reproduction.rst:13
+msgid ""
+":download:`QEの出力 <data/cu_qe_outputs.zip>` "
+"はバルク1件とスラブ21件です。各フォルダに入力のコピー、pw.xの出力、終了状態を収めています。"
+msgstr ""
+"The :download:`QE output <data/cu_qe_outputs.zip>` contains one bulk run "
+"and 21 slab runs. Each folder contains an input copy, pw.x output, and "
+"the exit status."
+
+#: ../../cu_surface/reproduction.rst:14
+msgid ""
+":download:`MLIPの出力 <data/cu_mlip_outputs.zip>` "
+"はモデルごとにバルク1件とスラブ9件です。各ジョブの出力ディレクトリ直下のファイルを収めています。"
+msgstr ""
+"The :download:`MLIP output <data/cu_mlip_outputs.zip>` contains one bulk "
+"run and nine slab runs per model. It includes the files directly inside "
+"each Job's output directory."
+
+#: ../../cu_surface/reproduction.rst:15
+msgid ""
+":download:`analyze_cu_surface.py <scripts/analyze_cu_surface.py>` "
+"は、各ジョブの格子とエネルギーから表と図を再生成します。"
+msgstr ""
+":download:`analyze_cu_surface.py <scripts/analyze_cu_surface.py>` "
+"regenerates the tables and figures from the lattice and energy of each "
+"Job."
+
+#: ../../cu_surface/reproduction.rst:18
+msgid "EAMのバルクと原子間ポテンシャル"
+msgstr "EAM Bulk Calculation and Interatomic Potential"
+
+#: ../../cu_surface/reproduction.rst:20
+msgid ""
+"EAMは2026年11月に手元のDockerで、Quloud v7.0.2のモデラーと入力生成器、LAMMPS（22 Jul 2025 "
+"Update 4）を使って計算しました。 1 "
+"MPIプロセス・1スレッドで、1ジョブの所要時間はコンテナ起動を含めて2.23〜2.62秒でした。以下の画面の項目名はv7.0.3のものです。"
+msgstr ""
+"We ran the EAM calculations locally in Docker in November 2026 using the "
+"Quloud v7.0.2 modeler and input generator and LAMMPS (22 Jul 2025 Update "
+"4). With one MPI process and one thread, each Job took 2.23–2.62 s "
+"including container startup. The interface labels below are from v7.0.3."
+
+#: ../../cu_surface/reproduction.rst:23
+msgid ""
+"出発構造の :download:`mp-30_conventional.cif <structures/mp-"
+"30_conventional.cif>` は、\\ `Materials Projectのmp-30 "
+"<https://materialsproject.org/materials/mp-30>`__\\ "
+"の取得構造を4原子の慣用胞に変換したものです。格子定数は3.57743067 Åです。"
+msgstr ""
+"For the starting structure :download:`mp-30_conventional.cif <structures"
+"/mp-30_conventional.cif>`, we converted the structure retrieved from \\ "
+"`Materials Project entry mp-30 "
+"<https://materialsproject.org/materials/mp-30>`__\\  to a four-atom "
+"conventional cell. The lattice constant is 3.57743067 Å."
+
+#: ../../cu_surface/reproduction.rst:25
+msgid ""
+"原子間ポテンシャルには、NIST Interatomic Potentials Repositoryの\\ `Cu01.eam.alloy "
+"<https://www.ctcms.nist.gov/potentials/Download/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--"
+"Cu-1/2/Cu01.eam.alloy>`__\\ をダウンロードして使います。Mishinらの2001年のCu用EAMをC. A. "
+"Beckerが2009年にLAMMPS形式に変換した版です。ファイル名はそのまま使ってください。記事で使用したファイルのSHA-256は次の値です。"
+msgstr ""
+"Download \\ `Cu01.eam.alloy "
+"<https://www.ctcms.nist.gov/potentials/Download/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--"
+"Cu-1/2/Cu01.eam.alloy>`__\\  from the NIST Interatomic Potentials "
+"Repository for the interatomic potential. This is the 2001 Cu EAM of "
+"Mishin et al., converted to LAMMPS format by C. A. Becker in 2009. Keep "
+"the filename unchanged. The SHA-256 hash of the file used here is given "
+"below."
+
+#: ../../cu_surface/reproduction.rst:27
+msgid "5e374260448eea5c26de59432d75e702c1778cc6999d2527a789e5387ce9dc9e"
+msgstr "5e374260448eea5c26de59432d75e702c1778cc6999d2527a789e5387ce9dc9e"
+
+#: ../../cu_surface/reproduction.rst:31
+msgid ""
+"「ファイルアップロード」で慣用胞のCIFをMaterialとして登録し、「ジョブ作成」で計算ソフトをLAMMPS、計算機能を「構造最適化」にします。"
+" :numref:`tab-cus-job` のバルクの値で登録し、「Run "
+"Job」→「詳細設定を開く」でMPIプロセス数を1にしてから「実行」を選びます。 登録と実行の操作はマニュアルの\\ `原子構造の登録 "
+"<https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\ 、\\ `計算 Job "
+"の登録 <https://manual.quloud-"
+"platform.quemix.com/source/calculation.html>`__\\ 、\\ `Job の実行 "
+"<https://manual.quloud-platform.quemix.com/source/runjob.html>`__\\ "
+"を参照してください。"
+msgstr ""
+"Register the conventional-cell CIF as a Material using \"File Upload\". "
+"Under \"Create Job\", choose \"LAMMPS\" and the \"Geometry Optimization\""
+" capability. Register the bulk values in :numref:`tab-cus-job`. Select "
+"\"Run Job\" and then \"Open Advanced Settings\". Set \"MPI processes\" to"
+" 1 and select \"Run\". For registration and execution, see \\ "
+"`registering atomic structures <https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\ , \\ "
+"`registering a calculation Job <https://manual.quloud-"
+"platform.quemix.com/source/calculation.html>`__\\ , and \\ `running a Job"
+" <https://manual.quloud-platform.quemix.com/source/runjob.html>`__\\  in "
+"the Quloud online manual (in Japanese)."
+
+#: ../../cu_surface/reproduction.rst:35
+msgid "LAMMPS「構造最適化」の入力。記載のない項目は既定値。"
+msgstr ""
+"Inputs for LAMMPS \"Geometry Optimization\". Unlisted fields use their "
+"defaults."
+
+#: ../../cu_surface/reproduction.rst:42 ../../cu_surface/reproduction.rst:139
+#: ../../cu_surface/reproduction.rst:195 ../../cu_surface/reproduction.rst:227
+msgid "設定する欄"
+msgstr "Input field"
+
+#: ../../cu_surface/reproduction.rst:43 ../../cu_surface/reproduction.rst:140
+#: ../../cu_surface/reproduction.rst:196 ../../cu_surface/reproduction.rst:228
+msgid "バルク"
+msgstr "Bulk"
+
+#: ../../cu_surface/reproduction.rst:44 ../../cu_surface/reproduction.rst:141
+#: ../../cu_surface/reproduction.rst:197 ../../cu_surface/reproduction.rst:229
+msgid "スラブ"
+msgstr "Slab"
+
+#: ../../cu_surface/reproduction.rst:45 ../../cu_surface/reproduction.rst:198
+msgid "原子間ポテンシャル"
+msgstr "Interatomic Potential"
+
+#: ../../cu_surface/reproduction.rst:46
+msgid "ファイルアップロード"
+msgstr "File Upload"
+
+#: ../../cu_surface/reproduction.rst:47 ../../cu_surface/reproduction.rst:50
+#: ../../cu_surface/reproduction.rst:53 ../../cu_surface/reproduction.rst:56
+#: ../../cu_surface/reproduction.rst:59 ../../cu_surface/reproduction.rst:62
+#: ../../cu_surface/reproduction.rst:147 ../../cu_surface/reproduction.rst:150
+#: ../../cu_surface/reproduction.rst:153 ../../cu_surface/reproduction.rst:159
+#: ../../cu_surface/reproduction.rst:162 ../../cu_surface/reproduction.rst:200
+#: ../../cu_surface/reproduction.rst:203 ../../cu_surface/reproduction.rst:206
+#: ../../cu_surface/reproduction.rst:235 ../../cu_surface/reproduction.rst:238
+msgid "同左"
+msgstr "Same as bulk"
+
+#: ../../cu_surface/reproduction.rst:48
+msgid "原子間ポテンシャルファイル"
+msgstr "Interatomic Potential File"
+
+#: ../../cu_surface/reproduction.rst:49
+msgid "Cu01.eam.alloy"
+msgstr "Cu01.eam.alloy"
+
+#: ../../cu_surface/reproduction.rst:51
+msgid "境界条件 (a軸・b軸・c軸)"
+msgstr ""
+"Boundary Condition (a-axis), Boundary Condition (b-axis), Boundary "
+"Condition (c-axis)"
+
+#: ../../cu_surface/reproduction.rst:52
+msgid "すべてPeriodic（周期）"
+msgstr "Periodic on all axes"
+
+#: ../../cu_surface/reproduction.rst:54
+msgid "スーパーセル複製 (a軸・b軸・c軸)"
+msgstr ""
+"Supercell Replicate (a-axis), Supercell Replicate (b-axis), Supercell "
+"Replicate (c-axis)"
+
+#: ../../cu_surface/reproduction.rst:55
+msgid "1、1、1"
+msgstr "1, 1, 1"
+
+#: ../../cu_surface/reproduction.rst:57
+msgid "エネルギー収束閾値 (etol) ／力収束閾値 (ftol)"
+msgstr "Energy Convergence Tolerance (etol) / Force Convergence Tolerance (ftol)"
+
+#: ../../cu_surface/reproduction.rst:58
+msgid "0 ／ 1.0e-7 eV/Å"
+msgstr "0 / 1.0e-7 eV/Å"
+
+#: ../../cu_surface/reproduction.rst:60
+msgid "最大反復回数 (maxiter) ／最大エネルギー評価回数 (maxeval)"
+msgstr "Max Iterations (maxiter) / Max Energy Evaluations (maxeval)"
+
+#: ../../cu_surface/reproduction.rst:61
+msgid "1000 ／ 10000"
+msgstr "1000 / 10000"
+
+#: ../../cu_surface/reproduction.rst:63
+msgid "セル形状最適化 (box/relax)"
+msgstr "Box Optimization (box/relax)"
+
+#: ../../cu_surface/reproduction.rst:64
+msgid "有効"
+msgstr "On"
+
+#: ../../cu_surface/reproduction.rst:65
+msgid "**無効**"
+msgstr "**Off**"
+
+#: ../../cu_surface/reproduction.rst:66
+msgid "圧力異方性"
+msgstr "Pressure Anisotropy"
+
+#: ../../cu_surface/reproduction.rst:67
+msgid "異方性 (aniso)"
+msgstr "Anisotropic (aniso)"
+
+#: ../../cu_surface/reproduction.rst:68
+msgid "表示なし"
+msgstr "Not displayed"
+
+#: ../../cu_surface/reproduction.rst:69
+msgid "実行の詳細設定「MPIプロセス数」"
+msgstr "MPI processes in advanced run settings"
+
+#: ../../cu_surface/reproduction.rst:70 ../../cu_surface/reproduction.rst:71
+msgid "1"
+msgstr "1"
+
+#: ../../cu_surface/reproduction.rst:73
+msgid ""
+"終了後、Jobの「ファイル」で「出力ファイル」に切り替えます。 ``log.lammps`` の ``Stopping criterion = "
+"force tolerance`` を確認してください。 ``Energy initial, next-to-last, final =`` "
+"の直下に並ぶ3つの値のうち、最後がセル全体のエネルギーです。 バルクでは−14.15999987 eVとなり、4で割ると−3.539999968 "
+"eV/原子です。最終構造の格子定数は約3.615 Åになります。"
+msgstr ""
+"When the Job finishes, switch to \"Output Files\" under \"Files\". Check "
+"``log.lammps`` for ``Stopping criterion = force tolerance``. Of the three"
+" values immediately below ``Energy initial, next-to-last, final =``, the "
+"last is the total energy of the cell. For the bulk this is −14.15999987 "
+"eV. Dividing by four gives −3.539999968 eV/atom. The final lattice "
+"constant is about 3.615 Å."
+
+#: ../../cu_surface/reproduction.rst:78
+msgid "EAMのスラブと構造最適化"
+msgstr "EAM Slabs and Geometry Optimization"
+
+#: ../../cu_surface/reproduction.rst:80
+msgid ""
+"標準の :download:`(111)のCIF <structures/Cu_111.cif>` 、 :download:`(100)のCIF "
+"<structures/Cu_100.cif>` 、 :download:`(110)のCIF <structures/Cu_110.cif>` "
+"をMaterialとして登録すると、緩和前の24原子から各面のジョブを作れます。 "
+"バルクから同じ構造を自分で作る場合は、次の手順を3方向で繰り返します。"
+msgstr ""
+"If you register the standard :download:`(111) CIF "
+"<structures/Cu_111.cif>`, :download:`(100) CIF <structures/Cu_100.cif>`, "
+"and :download:`(110) CIF <structures/Cu_110.cif>` as Materials, you can "
+"create a Job for each face starting from 24 unrelaxed atoms. To construct"
+" the same structures yourself from the bulk, repeat the following "
+"procedure for the three orientations."
+
+#: ../../cu_surface/reproduction.rst:83
+msgid ""
+"バルクの最終構造の結果カードで「Materialとして保存」を選び、保存した4原子のMaterialをモデラーで開きます。「表面」を開き、Miller"
+" index の3欄を順に「1、1、1」「1、0、0」「1、1、0」のいずれかにします。"
+msgstr ""
+"On the result card for the final bulk structure, choose \"Save as "
+"Material\". Open the saved four-atom Material in the modeler. Open "
+"\"Surface\" and fill the three \"Miller index\" fields with the "
+"components of (1, 1, 1), (1, 0, 0), or (1, 1, 0)."
+
+#: ../../cu_surface/reproduction.rst:84
+msgid ""
+"スラブサイズを6、真空サイズを4にし、「スラブを中央に」をオンにします。Orthogonal c slab、Pseudo "
+"H（上部・下部）、上下反転、プリミティブ、LLL reduce "
+"はオフです。「スラブを生成」で最初の候補を選び、「選択を確定」して面ごとに保存します。"
+msgstr ""
+"Set \"Slab size\" to 6 and \"Vacuum size\" to 4 and turn on \"Center "
+"slab\". Leave \"Orthogonal c slab\", \"Pseudo H (top)\", \"Pseudo H "
+"(bottom)\", \"Flip upside down\", \"Primitive\", and \"LLL reduce\" off. "
+"Choose \"Generate Slab\", select the first candidate, then choose "
+"\"Confirm Selection\" and save each face separately."
+
+#: ../../cu_surface/reproduction.rst:85
+msgid ""
+"各スラブのMaterialからLAMMPS「構造最適化」を登録します。 :numref:`tab-cus-job` "
+"のスラブの列に従い、「セル形状最適化 "
+"(box/relax)」を無効にして、面積と真空を保ったまま原子を緩和します。詳細設定のMPIプロセス数を1にして実行します。"
+msgstr ""
+"Register a LAMMPS \"Geometry Optimization\" Job from each slab Material. "
+"Follow the slab column of :numref:`tab-cus-job` and turn off \"Box "
+"Optimization (box/relax)\" to keep the area and vacuum fixed while "
+"relaxing the atoms. Set \"MPI processes\" to 1 in the advanced settings "
+"and run the Job."
+
+#: ../../cu_surface/reproduction.rst:87
+msgid ""
+"スラブサイズと真空サイズは結晶面の間隔を単位とする設定値です。実際の原子層数と長さを :numref:`tab-cus-slab` に示します。 "
+"(110) と (111) ではセルの第3軸が表面に対して傾くため、真空の幅は面に垂直な方向に測ります。 画面の位置はマニュアルの\\ "
+"`モデリング <https://manual.quloud-"
+"platform.quemix.com/source/modeling.html>`__\\ と\\ `プロパティ <https://manual"
+".quloud-platform.quemix.com/source/property.html>`__\\ を参照してください。"
+msgstr ""
+"\"Slab size\" and \"Vacuum size\" are specified in units of the spacing "
+"between crystal planes. :numref:`tab-cus-slab` gives the actual atomic "
+"layer counts and lengths. For (110) and (111), the third cell axis is "
+"oblique to the surface, so the vacuum widths are measured perpendicular "
+"to the surface. For the location of these controls, see \\ `modeling "
+"<https://manual.quloud-platform.quemix.com/source/modeling.html>`__\\  "
+"and \\ `properties <https://manual.quloud-"
+"platform.quemix.com/source/property.html>`__\\  in the manual."
+
+#: ../../cu_surface/reproduction.rst:91
+msgid "スラブサイズ6・真空サイズ4の初期構造。真空は最外層から隣の周期像の最外層までの距離。"
+msgstr ""
+"Initial structures with slab size 6 and vacuum size 4. The vacuum width "
+"is the distance between the outermost layer and the facing outermost "
+"layer of the next periodic image."
+
+#: ../../cu_surface/reproduction.rst:97
+msgid "面"
+msgstr "Face"
+
+#: ../../cu_surface/reproduction.rst:98
+msgid "原子数"
+msgstr "Atoms"
+
+#: ../../cu_surface/reproduction.rst:99
+msgid "原子層数"
+msgstr "Atomic layers"
+
+#: ../../cu_surface/reproduction.rst:100
+msgid "真空 (Å)"
+msgstr "Vacuum (Å)"
+
+#: ../../cu_surface/reproduction.rst:101
+msgid "\\(111)"
+msgstr "\\(111)"
+
+#: ../../cu_surface/reproduction.rst:102 ../../cu_surface/reproduction.rst:106
+#: ../../cu_surface/reproduction.rst:110
+msgid "24"
+msgstr "24"
+
+#: ../../cu_surface/reproduction.rst:103
+msgid "6"
+msgstr "6"
+
+#: ../../cu_surface/reproduction.rst:104
+msgid "10.44"
+msgstr "10.44"
+
+#: ../../cu_surface/reproduction.rst:105
+msgid "\\(100)"
+msgstr "\\(100)"
+
+#: ../../cu_surface/reproduction.rst:107 ../../cu_surface/reproduction.rst:111
+msgid "12"
+msgstr "12"
+
+#: ../../cu_surface/reproduction.rst:108
+msgid "16.27"
+msgstr "16.27"
+
+#: ../../cu_surface/reproduction.rst:109
+msgid "\\(110)"
+msgstr "\\(110)"
+
+#: ../../cu_surface/reproduction.rst:112
+msgid "11.50"
+msgstr "11.50"
+
+#: ../../cu_surface/reproduction.rst:117
+msgid "EAMの層数・真空・格子の比較"
+msgstr "Effects of Layer Count, Vacuum, and Lattice in EAM"
+
+#: ../../cu_surface/reproduction.rst:119
+msgid ""
+":numref:`fig-cus-convergence` "
+"の丸印には、各面について平衡バルクから切ったスラブを使います。真空サイズを4に固定し、スラブサイズを1、2、3、4、5、6、8、10、12と変えます。"
+" 真空の比較にはスラブサイズを8に固定し、真空サイズ2、6、8の3件を各面に追加します。真空サイズ4の計算を両方で使います。"
+msgstr ""
+"For the circles in :numref:`fig-cus-convergence`, use slabs cut from the "
+"equilibrium bulk for each face. Keep \"Vacuum size\" at 4 and vary \"Slab"
+" size\" over 1, 2, 3, 4, 5, 6, 8, 10, and 12. For the vacuum comparison, "
+"keep \"Slab size\" at 8 and add three calculations per face with \"Vacuum"
+" size\" set to 2, 6, and 8. Both series use the calculation with \"Vacuum"
+" size\" set to 4."
+
+#: ../../cu_surface/reproduction.rst:122
+msgid ""
+"白抜き四角には、最適化する前の慣用胞（3.57743067 "
+"Å）をモデラーで開き、真空サイズ4、スラブサイズ2、4、6、8、12のスラブを各面で作ります。 "
+"スラブの最適化条件とバルク参照のエネルギーは丸印と同じです。これでバルク1件と各面17件、計52件になります。"
+msgstr ""
+"For the open squares, open the conventional cell before optimization "
+"(3.57743067 Å) in the modeler. For each face, set \"Vacuum size\" to 4 "
+"and generate slabs with \"Slab size\" set to 2, 4, 6, 8, and 12. Use the "
+"same slab optimization settings and bulk reference energy as for the "
+"circles. This gives one bulk run and 17 runs per face, for 52 runs in "
+"total."
+
+#: ../../cu_surface/reproduction.rst:126
+msgid "QEのバルクとスラブ"
+msgstr "QE Bulk and Slab Calculations"
+
+#: ../../cu_surface/reproduction.rst:128
+msgid ""
+":download:`QEのバルクCIF <structures/QE_bulk.cif>` "
+"を「ファイルアップロード」で登録します。1原子のfcc原始胞です。 計算ソフトQuantum ESPRESSOの「格子定数最適化」で、 "
+":numref:`tab-cus-qe-job` のバルク欄を設定します。Cuの擬ポテンシャルは一覧から ``Cu.pbe-dn-"
+"kjpaw_psl.1.0.0.UPF`` を選んでください。 最適化後の慣用格子定数は3.629867 "
+"Åです。参照エネルギーには、セルが決まった後の最後のSCFで得た −213.09682456 Ry/原子を使います。"
+msgstr ""
+"Register the :download:`QE bulk CIF <structures/QE_bulk.cif>` using "
+"\"File Upload\". It is a one-atom fcc primitive cell. Choose \"Lattice "
+"Optimization\" in \"Quantum ESPRESSO\" and use the bulk settings in "
+":numref:`tab-cus-qe-job`. Select ``Cu.pbe-dn-kjpaw_psl.1.0.0.UPF`` from "
+"the list of Cu pseudopotentials. The optimized conventional lattice "
+"constant is 3.629867 Å. Use −213.09682456 Ry/atom from the last SCF "
+"calculation on the final cell as the reference energy."
+
+#: ../../cu_surface/reproduction.rst:132
+msgid "Quantum ESPRESSOの画面入力。スラブは8層・真空15 Åの標準条件。"
+msgstr ""
+"Quantum ESPRESSO interface settings. The standard slab has eight layers "
+"and 15 Å of vacuum."
+
+#: ../../cu_surface/reproduction.rst:142 ../../cu_surface/reproduction.rst:230
+msgid "計算機能"
+msgstr "Capability"
+
+#: ../../cu_surface/reproduction.rst:143 ../../cu_surface/reproduction.rst:231
+msgid "格子定数最適化"
+msgstr "Lattice Optimization"
+
+#: ../../cu_surface/reproduction.rst:144 ../../cu_surface/reproduction.rst:232
+msgid "構造最適化"
+msgstr "Geometry Optimization"
+
+#: ../../cu_surface/reproduction.rst:145
+msgid "スピン／荷電状態／交換相関汎関数"
+msgstr "Spin / Charge State / Exchange-Correlation Functional"
+
+#: ../../cu_surface/reproduction.rst:146
+msgid "非磁性／0／GGA-PBE"
+msgstr "Non-magnetic / 0 / GGA-PBE"
+
+#: ../../cu_surface/reproduction.rst:148
+msgid "平面波／密度・ポテンシャルカットオフエネルギー (Ry)"
+msgstr "Plane-wave cutoff energy / Density-potential cutoff energy (Ry)"
+
+#: ../../cu_surface/reproduction.rst:149
+msgid "60／600"
+msgstr "60 / 600"
+
+#: ../../cu_surface/reproduction.rst:151
+msgid "電子占有数スメアリング／スメアリング幅"
+msgstr "Electronic occupation number smearing / Smearing Width"
+
+#: ../../cu_surface/reproduction.rst:152
+msgid "Marzari-Vanderbilt（MV）／0.02 Ry"
+msgstr "Marzari-Vanderbilt (MV) / 0.02 Ry"
+
+#: ../../cu_surface/reproduction.rst:154
+msgid "k グリッド（a、b、c 軸）"
+msgstr "k-grid (a-axis), k-grid (b-axis), k-grid (c-axis)"
+
+#: ../../cu_surface/reproduction.rst:155
+msgid "24、24、24"
+msgstr "24, 24, 24"
+
+#: ../../cu_surface/reproduction.rst:156
+msgid "18、18、1。(110) は18、13、1"
+msgstr "18, 18, 1 (18, 13, 1 for (110))"
+
+#: ../../cu_surface/reproduction.rst:157
+msgid "k グリッドオフセット／対称性利用"
+msgstr ""
+"k-grid offset (a-axis), k-grid offset (b-axis), k-grid offset (c-axis) / "
+"Using Symmetry"
+
+#: ../../cu_surface/reproduction.rst:158
+msgid "全軸オフ／オン"
+msgstr "Off on all axes / On"
+
+#: ../../cu_surface/reproduction.rst:160
+msgid "SCF 最大反復回数／SCF 収束閾値（エネルギー）"
+msgstr "Max SCF Iterations / SCF Convergence Threshold (Energy)"
+
+#: ../../cu_surface/reproduction.rst:161
+msgid "100／1.0e-12 Ry"
+msgstr "100 / 1.0e-12 Ry"
+
+#: ../../cu_surface/reproduction.rst:163
+msgid "最適化最大ステップ数／力の収束閾値 (eV/Å)"
+msgstr "Max Optimization Steps / Force Convergence Threshold (eV/Å)"
+
+#: ../../cu_surface/reproduction.rst:164
+msgid "100／0.05"
+msgstr "100 / 0.05"
+
+#: ../../cu_surface/reproduction.rst:165
+msgid "100／0.01"
+msgstr "100 / 0.01"
+
+#: ../../cu_surface/reproduction.rst:166
+msgid "目標圧力／応力の収束閾値 (GPa)"
+msgstr "Target Pressure / Stress Convergence Threshold (GPa)"
+
+#: ../../cu_surface/reproduction.rst:167
+msgid "0／0.01"
+msgstr "0 / 0.01"
+
+#: ../../cu_surface/reproduction.rst:168
+msgid "セル固定"
+msgstr "Fixed cell"
+
+#: ../../cu_surface/reproduction.rst:170
+msgid ""
+"次に、平衡格子から切った8層の :download:`(111) <structures/QE_111_8L.cif>` 、 "
+":download:`(100) <structures/QE_100_8L.cif>` 、 :download:`(110) "
+"<structures/QE_110_8L.cif>` "
+"のCIFを別々のMaterialとして登録します。いずれも面内原始セルで1層に1原子、c軸は面に垂直、向かい合う最外層間の初期距離は15 Åです。"
+" "
+"モデラーの「表面」はスラブサイズと真空サイズを面間隔単位で指定します。原子層数と最外層間の真空幅を独立に指定する欄がないため、ここではCIFを使います。"
+" 各Materialで :numref:`tab-cus-qe-job` のスラブ欄を設定し、全原子を緩和します。力の閾値はpw.xの入力で "
+"``forc_conv_thr = 0.00038893`` Ry/bohrになります。"
+msgstr ""
+"Next register the eight-layer :download:`(111) "
+"<structures/QE_111_8L.cif>`, :download:`(100) "
+"<structures/QE_100_8L.cif>`, and :download:`(110) "
+"<structures/QE_110_8L.cif>` slab CIFs cut from the equilibrium lattice as"
+" separate Materials. Each has an in-plane primitive cell with one atom "
+"per layer, a c-axis perpendicular to the surface, and an initial distance"
+" of 15 Å between opposing outermost layers. In the modeler, \"Surface\" "
+"takes slab and vacuum sizes in units of interplanar spacing. We use CIF "
+"files here because there are no separate fields for the atomic layer "
+"count and the vacuum width between outermost layers. For each Material "
+"use the slab settings in :numref:`tab-cus-qe-job` and relax all atoms. "
+"The force threshold becomes ``forc_conv_thr = 0.00038893`` Ry/bohr in the"
+" pw.x input."
+
+#: ../../cu_surface/reproduction.rst:174
+msgid ""
+"収束を確かめる場合は :download:`4・6層の初期CIF <structures/QE_convergence_cifs.zip>` "
+"も展開します。各面につき4・6・8層（真空15 Å）を標準k点で計算し、6層だけ真空10・20 Åを追加します。 同じ6層・15 "
+"ÅのMaterialでk点を粗く、細かくした2件も実行します。(111) と (100) は12×12×1と24×24×1、(110) "
+"は12×8×1と24×17×1です。 3面各7件が ``bfgs converged`` で終わり、実行ログの ``band occupation"
+" check (bands-v1)`` も21件とも ``ok`` で末尾は0でした。"
+msgstr ""
+"To check convergence, also extract the :download:`initial four- and six-"
+"layer CIF files <structures/QE_convergence_cifs.zip>`. For each face, run"
+" four, six, and eight layers with 15 Å of vacuum and the standard k-point"
+" grid. For six layers only, add vacuum widths of 10 and 20 Å. Run two "
+"more calculations with the same six-layer, 15 Å Material, one with a "
+"coarser grid and one with a finer grid. Use 12×12×1 and 24×24×1 for (111)"
+" and (100), and 12×8×1 and 24×17×1 for (110). All seven runs per face "
+"ended with ``bfgs converged``. The ``band occupation check (bands-v1)`` "
+"in the run log returned ``ok`` for all 21 runs, with a trailing value of "
+"0."
+
+#: ../../cu_surface/reproduction.rst:178
+#, python-brace-format
+msgid ""
+"QE 7.5は本番用と同じ実行スクリプトを ``qegnu-local:latest`` で使いました。手元のPC（Intel Core "
+"Ultra 5 225U、WSL2のDocker、2 "
+"MPI）でバルク1件とスラブ7件を計算し、バルクは119秒、スラブは1,435〜20,298秒でした。手元の時間には並行して動かした他の計算の負荷も含まれます。"
+" 残るスラブ14件は同じイメージをAWS EC2のc7a.16xlarge（AMD EPYC 9R14）で実行しました。6層12件は4 "
+"MPIで719〜3,349秒、8層2件は6 MPIで2,019秒と3,124秒でした。 (100) の4層・15 "
+"Å・18×18×1を両方で実行したところ、手元の2 MPIとEC2の4 MPIで最終エネルギー（``Final energy``）の差は "
+":math:`5\\times10^{-10}` Ryでした。"
+msgstr ""
+"We ran QE 7.5 with the production execution script in ``qegnu-"
+"local:latest``. On the local PC (Intel Core Ultra 5 225U, Docker on WSL2,"
+" two MPI processes), the bulk run took 119 s and seven slab runs took "
+"1,435–20,298 s each. These local times include the load from other "
+"concurrent calculations. We ran the remaining 14 slabs with the same "
+"image on an AWS EC2 c7a.16xlarge (AMD EPYC 9R14). The 12 six-layer slabs "
+"took 719–3,349 s with four MPI processes. The two eight-layer slabs took "
+"2,019 and 3,124 s with six MPI processes. We ran the four-layer (100) "
+"slab with 15 Å of vacuum and an 18×18×1 grid on both machines. The final "
+"energies (``Final energy``) from two local MPI processes and four EC2 MPI"
+" processes differed by :math:`5\\times10^{-10}` Ry."
+
+#: ../../cu_surface/reproduction.rst:183
+msgid "MLIPのバルクとスラブ"
+msgstr "MLIP Bulk and Slab Calculations"
+
+#: ../../cu_surface/reproduction.rst:185
+msgid ""
+"3モデルとも、まず4原子の慣用胞 ``mp-30_conventional.cif`` を使い、 :numref:`tab-cus-chg-"
+"job` または :numref:`tab-cus-ase-job` のバルク欄に従って格子を緩和します。 "
+"平衡格子定数はCHGNetで3.6169 Å、SevenNetで3.6231 Å、UMAで3.6153 "
+"Åです。各モデルで求めた格子とバルク1原子あたりのエネルギーを組にして使ってください。"
+msgstr ""
+"For all three models, first relax the lattice of the four-atom "
+"conventional cell ``mp-30_conventional.cif`` using the bulk settings in "
+":numref:`tab-cus-chg-job` or :numref:`tab-cus-ase-job`. The equilibrium "
+"lattice constants are 3.6169 Å for CHGNet, 3.6231 Å for SevenNet, and "
+"3.6153 Å for UMA. Pair each model's lattice with its own bulk energy per "
+"atom."
+
+#: ../../cu_surface/reproduction.rst:188
+msgid "CHGNetの入力。計算ソフトはLAMMPS、計算機能は「構造最適化」。"
+msgstr "CHGNet inputs for \"Geometry Optimization\" in LAMMPS."
+
+#: ../../cu_surface/reproduction.rst:199
+msgid "CHGNet（機械学習ポテンシャル）"
+msgstr "CHGNet (Machine-Learning Potential)"
+
+#: ../../cu_surface/reproduction.rst:201
+msgid "境界条件／スーパーセル複製"
+msgstr "Boundary Condition / Supercell Replicate"
+
+#: ../../cu_surface/reproduction.rst:202
+msgid "全軸Periodic／1、1、1"
+msgstr "Periodic on all axes / 1, 1, 1"
+
+#: ../../cu_surface/reproduction.rst:204
+msgid "エネルギー収束閾値 (etol)／力収束閾値 (ftol)"
+msgstr "Energy Convergence Tolerance (etol) / Force Convergence Tolerance (ftol)"
+
+#: ../../cu_surface/reproduction.rst:205
+msgid "0／1.0e-3 eV/Å"
+msgstr "0 / 1.0e-3 eV/Å"
+
+#: ../../cu_surface/reproduction.rst:207
+msgid "最大反復回数／最大エネルギー評価回数"
+msgstr "Max Iterations (maxiter) / Max Energy Evaluations (maxeval)"
+
+#: ../../cu_surface/reproduction.rst:208
+msgid "1000／10000"
+msgstr "1000 / 10000"
+
+#: ../../cu_surface/reproduction.rst:209
+msgid "10000／100000"
+msgstr "10000 / 100000"
+
+#: ../../cu_surface/reproduction.rst:210
+msgid "セル形状最適化／圧力異方性"
+msgstr "Box Optimization (box/relax) / Pressure Anisotropy"
+
+#: ../../cu_surface/reproduction.rst:211
+msgid "有効／異方性 (aniso)"
+msgstr "On / Anisotropic (aniso)"
+
+#: ../../cu_surface/reproduction.rst:212
+msgid "無効"
+msgstr "Off"
+
+#: ../../cu_surface/reproduction.rst:214
+msgid ""
+"CHGNetは ``lammps-chgnet-local`` の1プロセス・1スレッドで計算しました。使用した "
+"``/opt/chgnet/chgnet.pt`` は本番SIFに同梱されたモデルと同一です。SHA-256は次の値です。"
+msgstr ""
+"We ran CHGNet in ``lammps-chgnet-local`` with one process and one thread."
+" The ``/opt/chgnet/chgnet.pt`` file we used is identical to the model "
+"bundled in the production SIF. Its SHA-256 is given below."
+
+#: ../../cu_surface/reproduction.rst:216
+msgid "3b58e700ac771a79a269f88154d083b119c3bde0b78099a92f83a34faaff3697"
+msgstr "3b58e700ac771a79a269f88154d083b119c3bde0b78099a92f83a34faaff3697"
+
+#: ../../cu_surface/reproduction.rst:220
+msgid "SevenNetとUMAの入力。機械学習MDのASE-MDを使用。"
+msgstr ""
+"SevenNet and UMA inputs. The calculation software is ASE-MD (machine-"
+"learning MD)."
+
+#: ../../cu_surface/reproduction.rst:233
+msgid "Pretrained-model プロバイダー／モデル名"
+msgstr "Pretrained-model Provider / Model Name"
+
+#: ../../cu_surface/reproduction.rst:234
+msgid "SevenNet／7net-mf-ompa、またはfairchem／uma-s-1p1"
+msgstr "SevenNet / 7net-mf-ompa or fairchem / uma-s-1p1"
+
+#: ../../cu_surface/reproduction.rst:236
+msgid "力の収束閾値／最適化最大ステップ数"
+msgstr "Force Convergence Threshold / Max Optimization Steps"
+
+#: ../../cu_surface/reproduction.rst:237
+msgid "0.01 eV/Å／500"
+msgstr "0.01 eV/Å / 500"
+
+#: ../../cu_surface/reproduction.rst:240
+msgid ""
+"SevenNetとUMAは ``asemd-local`` （ASE 3.30.0、sevenn 0.13.0、fairchem-core "
+"2.22.0）を1 CPUで使いました。実行側がSevenNetには ``modal=mpa``、UMAには ``task_name=omat``"
+" を指定します。 スラブには、MLIPの配布ZIP内のモデル別フォルダ（chgnet、7net、fairchem）から、求める面と層数の "
+"``rsdft.atom`` を取り出します。 このファイルは緩和前のCIFです。拡張子を ``.cif`` "
+"にして各面をMaterialとして登録し、同じモデルのスラブ欄を設定します。3面の比較には8層、層数の確認には4・6層も使います。"
+msgstr ""
+"We ran SevenNet and UMA on one CPU in ``asemd-local`` (ASE 3.30.0, sevenn"
+" 0.13.0, fairchem-core 2.22.0). The runner specifies ``modal=mpa`` for "
+"SevenNet and ``task_name=omat`` for UMA. For the slabs, extract the "
+"``rsdft.atom`` file for the desired face and layer count from the model "
+"folder (chgnet, 7net, or fairchem) in the supplied MLIP archive. This "
+"file is the unrelaxed structure in CIF format. Change the extension to "
+"``.cif``, register each face as a Material, and use the slab settings for"
+" the same model. Use eight layers to compare the three faces and include "
+"four and six layers to check the effect of thickness."
+
+#: ../../cu_surface/reproduction.rst:244
+msgid ""
+"ASEでは終了状態に加え、最終ステップで全原子に働く力のうち、最大のノルムが閾値未満かを確認します。 CHGNetでは "
+"``log.lammps`` の停止理由を読みます。配布した (100) の4層だけは ``linesearch alpha is zero`` "
+"で停止し、力の閾値に達していません。解析表には終了理由を残し、代表値には力が収束した8層を使います。"
+msgstr ""
+"For the ASE runs, check the exit status and also verify that the largest "
+"force norm among all atoms at the final step is below the threshold. For "
+"CHGNet, read the stopping criterion in ``log.lammps``. Among the supplied"
+" CHGNet outputs, only the four-layer (100) slab stopped with ``linesearch"
+" alpha is zero`` before reaching the force threshold. The analysis table "
+"records the reason for termination. We use the force-converged eight-"
+"layer slab for the representative value."
+
+#: ../../cu_surface/reproduction.rst:247
+msgid ""
+"手元のPCで各ジョブに1 "
+"CPUを割り当て、他の計算と並行して実行しました。スラブ1件にかかった時間はCHGNetで約2〜7秒、SevenNetで約14〜26秒、UMAで約188〜362秒でした。最適化そのものはどのジョブも数秒で、時間の大半はモデルの読み込みと準備（UMAではコンパイル）に使われました。"
+msgstr ""
+"On the local PC we assigned one CPU to each Job and ran Jobs alongside "
+"other calculations. Each slab took about 2–7 s with CHGNet, 14–26 s with "
+"SevenNet, and 188–362 s with UMA. Optimization itself took only a few "
+"seconds in every Job. Most of the time went into loading and preparing "
+"the model, including compilation for UMA."
+
+#: ../../cu_surface/reproduction.rst:252
+msgid "出力のダウンロードと解析"
+msgstr "Downloading and Analyzing the Output"
+
+#: ../../cu_surface/reproduction.rst:254
+msgid ""
+"配布した3個の出力ZIPを展開せずに同じフォルダ（例： ``downloads`` ）に入れ、スクリプトをその外に置きます。 "
+"自分の計算結果を使う場合は、各Jobの「ファイル」→「出力ファイル」→「一括ダウンロード」で取得したZIPを同じフォルダに集めます。Job名とZIP名は任意です。"
+" Python 3.10以降、NumPy、Matplotlibを使って実行してください。"
+msgstr ""
+"Place the three supplied output ZIP files together in one folder (such as"
+" ``downloads``) without extracting them. Place the script outside this "
+"folder. For your own calculations, collect the ZIP files obtained from "
+"\"Files\" → \"Output Files\" → \"Batch Download\" for each Job in the "
+"same folder. You can choose any Job name and ZIP filename. Run the script"
+" with Python 3.10 or later, NumPy, and Matplotlib."
+
+#: ../../cu_surface/reproduction.rst:258
+msgid "python3 analyze_cu_surface.py downloads --out figures"
+msgstr "python3 analyze_cu_surface.py downloads --out figures"
+
+#: ../../cu_surface/reproduction.rst:262
+msgid ""
+"LAMMPSでは計算ログと構造、QEではpw.xの入力と出力、ASEでは ``ase.in`` と ``QuloudJob.traj`` "
+"を読みます。ASE軌跡の最終フレームにあるエネルギーと力を直接読むため、解析時のASEのインストールは不要です。 出力先の ``figures``"
+" には本文のPNG 5枚と次のCSVができます。"
+msgstr ""
+"For LAMMPS the script reads the log and structures, for QE the pw.x input"
+" and output, and for ASE ``ase.in`` and ``QuloudJob.traj``. It reads "
+"energies and forces directly from the final frame of the ASE trajectory, "
+"so analysis does not require an ASE installation. The output directory "
+"``figures`` contains the five PNG figures from the article and the "
+"following CSV files."
+
+#: ../../cu_surface/reproduction.rst:265
+msgid "``bulk.csv`` は各手法の平衡格子定数と1原子あたりのエネルギーです。"
+msgstr ""
+"``bulk.csv`` gives the equilibrium lattice constant and energy per atom "
+"for each method."
+
+#: ../../cu_surface/reproduction.rst:266
+msgid "``job_inputs.csv`` はバルクとスラブで使用した入力条件です。QEはpw.xの単位で出力します。"
+msgstr ""
+"``job_inputs.csv`` records the input settings for the bulk and slabs. QE "
+"values are in pw.x units."
+
+#: ../../cu_surface/reproduction.rst:267
+msgid ""
+"``surface_energies.csv`` は1スラブ1行です。 :numref:`tab-cus-energy` と :numref"
+":`tab-cus-slab` はEAMの ``at_bulk_a=True`` 、 ``slab_size=6`` 、 "
+"``vacuum_size=4`` の3行に対応します。面積、真空の初期幅、表面エネルギーはそれぞれ ``area_A2`` 、 "
+"``initial_gap_A`` 、 ``gamma_J_m2`` です。"
+msgstr ""
+"``surface_energies.csv`` contains one row per slab. :numref:`tab-cus-"
+"energy` and :numref:`tab-cus-slab` correspond to the three EAM rows with "
+"``at_bulk_a=True``, ``slab_size=6``, and ``vacuum_size=4``. The area, "
+"initial vacuum width, and surface energy are in ``area_A2``, "
+"``initial_gap_A``, and ``gamma_J_m2``, respectively."
+
+#: ../../cu_surface/reproduction.rst:268
+msgid "``qe_convergence.csv`` の各列は :numref:`tab-cus-qe-conv` の条件変更に対応します。"
+msgstr ""
+"Each column of ``qe_convergence.csv`` corresponds to a change of settings"
+" in :numref:`tab-cus-qe-conv`."
+
+#: ../../cu_surface/reproduction.rst:269
+#, python-brace-format
+msgid ""
+"``comparison.csv`` には :numref:`tab-cus-literature` の自計算5行、{110} "
+"が消える境目と余裕、3面族の面積率が入ります。原典から引用した文献のPBEとNISTの値は、出典を付けて ``references.csv`` "
+"に出力します。"
+msgstr ""
+"``comparison.csv`` contains the five rows of our calculations in :numref"
+":`tab-cus-literature`, the threshold for loss of {110}, the margin to "
+"that threshold, and the area fractions of the three families of planes. "
+"The published PBE and NIST values are written to ``references.csv`` with "
+"their sources."
+

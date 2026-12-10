@@ -1,0 +1,729 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../fe_magnetism/reproduction.rst:2
+msgid "計算条件と再現手順"
+msgstr "Calculation Conditions and Reproduction Procedure"
+
+#: ../../fe_magnetism/reproduction.rst:4
+#, python-brace-format
+msgid ""
+":doc:`compression` "
+"の圧縮曲線は、格子を固定した構造を一つずつQuloudに登録し、自己無撞着電子状態計算（SCF）を行って作れます。 まず2.83 "
+"Åのbcc原始胞でスピンの設定だけを変えれば、2件で磁性によるエネルギー差を確かめられます。 配布した出力から図を作る場合は "
+":numref:`{number}. {name} <fe-analysis>` に進んでください。"
+msgstr ""
+"You can reproduce the compression curves in :doc:`compression` by "
+"registering each fixed-lattice structure in Quloud and running a self-"
+"consistent field calculation (\"Single-Point SCF\") for each one. To "
+"start, with the 2.83 Å bcc primitive cell, changing only the spin setting"
+" lets you check the magnetic energy difference in two calculations. To "
+"generate the figures from the supplied output, go to :numref:`{number}. "
+"{name} <fe-analysis>`."
+
+#: ../../fe_magnetism/reproduction.rst:9
+msgid "計算環境と配布ファイル"
+msgstr "Computing Environment and Downloadable Files"
+
+#: ../../fe_magnetism/reproduction.rst:11
+msgid ""
+"2026年12月にQuloud v7.0.3の生成器で入力を作り、手元のDockerイメージ ``qegnu-local:latest`` "
+"のQuantum ESPRESSO 7.5で計算しました。スメアリング幅を狭めた追加計算には1 MPIプロセス、それ以外には2 "
+"MPIプロセスを使い、各プロセスを1 OpenMPスレッドで実行しました。 Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。"
+msgstr ""
+"In December 2026 we generated the inputs with the Quloud v7.0.3 input "
+"generator and ran Quantum ESPRESSO 7.5 in the local Docker image ``qegnu-"
+"local:latest``. We used one MPI process for the additional calculations "
+"with a narrower smearing width and two for all others, with one OpenMP "
+"thread per process. We have not rerun these calculations in the Quloud "
+"interface or compared the output with that of the production environment."
+
+#: ../../fe_magnetism/reproduction.rst:15
+msgid ""
+":download:`bccとhcpの構造39件（CIFのZIP） <data/fe_structures.zip>` "
+"。理想格子と分率座標から作成しました。 ZIPを展開して使う構造を1件ずつMaterialとして登録します。"
+msgstr ""
+":download:`39 bcc and hcp structures (ZIP of CIF files) "
+"<data/fe_structures.zip>`. We generated these structures from ideal "
+"lattices and fractional coordinates. Extract the archive and register "
+"each structure you need as a separate Material."
+
+#: ../../fe_magnetism/reproduction.rst:17
+msgid ""
+":download:`記事で使ったSCFの入出力105組（ZIP） <data/fe_scf_outputs.zip>` 。 "
+"PAWの主系列・感度試験69件、USPPの相の比較25件のほかに、固定構造でカットオフを調べるための7件とスメアリング幅を調べるための4件を収めました。"
+" カットオフ試験の8条件のうち、PAWのbcc・71 Ryは主系列と同じ条件・同じ全エネルギーなので、その出力を兼用します。 各ジョブの "
+"``output/`` に最終の ``QuloudJob.scf.in`` と ``QuloudJob.scf.out`` を収めました。 "
+"波動関数・電荷密度、再計算前の出力、図表に使わない比較ジョブ、UPFは含めていません。"
+msgstr ""
+":download:`105 SCF input/output pairs used in the article (ZIP) "
+"<data/fe_scf_outputs.zip>`. The archive contains 69 PAW runs for the main"
+" series and sensitivity tests, 25 USPP phase-comparison runs, and an "
+"additional seven cutoff tests and four smearing-width tests on fixed "
+"structures. Of the eight cutoff-test settings, the 71 Ry PAW bcc run has "
+"the same settings and total energy as its counterpart in the main series,"
+" so both use the same output. The ``output/`` directory for each Job "
+"contains the final ``QuloudJob.scf.in`` and ``QuloudJob.scf.out``. The "
+"archive omits wavefunctions, charge densities, output from before reruns,"
+" comparison Jobs unused in the figures and tables, and UPF files."
+
+#: ../../fe_magnetism/reproduction.rst:22
+msgid ""
+":download:`解析スクリプト analyze_fe.py <scripts/analyze_fe.py>` 。Python "
+"3.10以降、NumPy、Matplotlibを使います。"
+msgstr ""
+":download:`Analysis script analyze_fe.py <scripts/analyze_fe.py>`. "
+"Requires Python 3.10 or later, NumPy, and Matplotlib."
+
+#: ../../fe_magnetism/reproduction.rst:25
+msgid "構造の用意"
+msgstr "Structure Preparation"
+
+#: ../../fe_magnetism/reproduction.rst:27
+#, python-brace-format
+msgid ""
+"bccのファイル名の ``a2.83`` は立方体の一辺 :math:`a` （Å）です。 ``fe_bcc_prim_a2.83.cif`` "
+"は1原子の原始胞で、モデラーに表示される3辺は :math:`\\sqrt{3}a/2=2.45085` Å、3角は109.47122°です。 "
+"``fe_bcc_conv_a2.83.cif`` は2原子の慣用胞で、3辺は2.83 Å、3角は90°です。原始胞の体積は慣用胞の半分です。"
+msgstr ""
+"In a bcc filename, ``a2.83`` gives the cube edge :math:`a` in Å. For the "
+"one-atom primitive cell ``fe_bcc_prim_a2.83.cif``, the modeler shows "
+"three edges of :math:`\\sqrt{3}a/2=2.45085` Å and three angles of "
+"109.47122°. For the two-atom conventional cell ``fe_bcc_conv_a2.83.cif``,"
+" all three edges are 2.83 Å and all three angles are 90°. The primitive "
+"cell has half the volume of the conventional cell."
+
+#: ../../fe_magnetism/reproduction.rst:31
+msgid ""
+"hcpは底面の角 :math:`\\gamma=120^\\circ`、ほかの2角が90°の六方晶です。 2原子セルにFeを分率座標 (0, 0,"
+" 0) と (2/3, 1/3, 1/2) で置きます。 原子当たり体積 :math:`V` と軸比 :math:`r=c/a` "
+"を決めると、CIFに書く3辺は :eq:`eq-fe-hcp-cell` で求まります。"
+msgstr ""
+"The hcp structure has a hexagonal cell with a basal angle of "
+":math:`\\gamma=120^\\circ` and two angles of 90°. The two Fe atoms occupy"
+" fractional coordinates (0, 0, 0) and (2/3, 1/3, 1/2). Given the volume "
+"per atom :math:`V` and the axial ratio :math:`r=c/a`, Equation :eq:`eq-"
+"fe-hcp-cell` gives the three edge lengths for the CIF."
+
+#: ../../fe_magnetism/reproduction.rst:35
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"V &= \\sqrt{3}\\,a^2 c / 4,\\\\\n"
+"a=b &= (4V/(\\sqrt{3}\\,r))^{1/3},\\\\\n"
+"c &= r a .\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"V &= \\sqrt{3}\\,a^2 c / 4,\\\\\n"
+"a=b &= (4V/(\\sqrt{3}\\,r))^{1/3},\\\\\n"
+"c &= r a .\n"
+"\\end{aligned}"
+
+#: ../../fe_magnetism/reproduction.rst:44
+msgid ""
+"例えば ``fe_hcp_v10.30_ca1.58.cif`` は :math:`V=10.30` Å³/原子、 :math:`r=1.58` "
+"で、辺は2.46922027、2.46922027、3.90136803 Åです。 "
+"配布CIFは空間群P1として全原子を明示しています。体積を保って軸比を変えるときは、式のとおり底面の2辺と高さをともに変えます。 "
+"配布CIFを使う場合は、セルを変換せず、そのまま\\ `原子構造の登録 <https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\ を行います。"
+msgstr ""
+"For example, ``fe_hcp_v10.30_ca1.58.cif`` has :math:`V=10.30` Å³/atom and"
+" :math:`r=1.58`, with edges of 2.46922027, 2.46922027, and 3.90136803 Å. "
+"The supplied CIF files list every atom explicitly in space group P1. To "
+"vary the axial ratio at fixed volume, change both basal edges and the "
+"height as in the equation. To use a supplied CIF, follow the instructions"
+" for \\ `registering atomic structures <https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\  in the Quloud"
+" online manual (in Japanese) without converting the cell."
+
+#: ../../fe_magnetism/reproduction.rst:49
+msgid "擬ポテンシャルの選択"
+msgstr "Pseudopotential Selection"
+
+#: ../../fe_magnetism/reproduction.rst:51
+msgid ""
+"`計算 Job の登録 <https://manual.quloud-"
+"platform.quemix.com/source/calculation.html>`__\\ で計算ソフト「Quantum "
+"ESPRESSO」、 計算機能「自己無撞着電子状態計算（SCF）」、交換相関汎関数「GGA-PBE」を選びます。 "
+"v7.0.3で新規に作るときは、次の2か所を順に設定します。"
+msgstr ""
+"Follow the instructions for `registering a calculation Job "
+"<https://manual.quloud-platform.quemix.com/source/calculation.html>`__\\"
+"  and select \"Quantum ESPRESSO\" as the software, \"Single-Point SCF\" "
+"as the capability, and \"GGA-PBE\" as the exchange-correlation "
+"functional. For a new Job in v7.0.3, set the following two fields in "
+"order."
+
+#: ../../fe_magnetism/reproduction.rst:55
+msgid ""
+"「擬ポテンシャルセット」を既定の「Ultrasoft (rrkjus)」から **「PAW (kjpaw)」** に変えます。 "
+"既定のセットではFeに ``Fe.pbe-spn-rrkjus_psl.1.0.0.UPF`` が入ります。"
+msgstr ""
+"Change \"Pseudopotential Set\" from the default \"Ultrasoft (rrkjus)\" to"
+" **\"PAW (kjpaw)\"**. The default set supplies ``Fe.pbe-spn-"
+"rrkjus_psl.1.0.0.UPF`` for Fe."
+
+#: ../../fe_magnetism/reproduction.rst:57
+msgid ""
+"**「Feの擬ポテンシャル」** で ``Fe.pbe-spn-kjpaw_psl.1.0.0.UPF`` を選びます。 "
+"セットを変えた直後の先頭候補は ``Fe.pbe-n-kjpaw_psl.1.0.0.UPF`` （46／237 Ry）です。 ファイル名の "
+"``spn-kjpaw`` とカットオフの71／496 Ryを確認します。"
+msgstr ""
+"Under **\"Fe Pseudopotential\"**, select ``Fe.pbe-spn-"
+"kjpaw_psl.1.0.0.UPF``. Immediately after you change the set, the first "
+"candidate is ``Fe.pbe-n-kjpaw_psl.1.0.0.UPF`` (46/237 Ry). Check for "
+"``spn-kjpaw`` in the filename and for cutoffs of 71/496 Ry."
+
+#: ../../fe_magnetism/reproduction.rst:61
+msgid ""
+"主系列と比較系列は、どちらもPSLibrary 1.0.0のスカラー相対論的なFeのデータで、3s・3pを含む16価電子です。 由来は\\ "
+"`PSLibrary <https://dalcorso.github.io/pslibrary/>`__\\ と\\ `Quantum "
+"ESPRESSOのFe一覧 <https://pseudopotentials.quantum-"
+"espresso.org/legacy_tables/ps-library/fe>`__\\ を参照してください。 "
+"同名で生成版の異なるUPFを区別するため、手元の計算に使ったファイル（atomic "
+"7.3.1で生成）のSHA-256を示します。上がPAW、下がUSPPです。"
+msgstr ""
+"The main and comparison series both use scalar-relativistic Fe data from "
+"PSLibrary 1.0.0 with 16 valence electrons, including 3s and 3p. For the "
+"sources, see \\ `PSLibrary <https://dalcorso.github.io/pslibrary/>`__\\  "
+"and \\ `the Quantum ESPRESSO Fe listing <https://pseudopotentials"
+".quantum-espresso.org/legacy_tables/ps-library/fe>`__\\ . UPF files "
+"generated with different versions can share a name. The SHA-256 hashes "
+"below identify the files used locally (generated with atomic 7.3.1), with"
+" PAW first and USPP second."
+
+#: ../../fe_magnetism/reproduction.rst:65
+msgid ""
+"c2cb1778131c8a79d0bdde257b994873e22f39546d86f6e45fdff7476033f641\n"
+"766a7d0e4d13dbfcaef2eab4749beccda05203fa58c374f6190bf81875ece70e"
+msgstr ""
+"c2cb1778131c8a79d0bdde257b994873e22f39546d86f6e45fdff7476033f641\n"
+"766a7d0e4d13dbfcaef2eab4749beccda05203fa58c374f6190bf81875ece70e"
+
+#: ../../fe_magnetism/reproduction.rst:71
+msgid "各体積のSCF"
+msgstr "SCF Calculations at Each Volume"
+
+#: ../../fe_magnetism/reproduction.rst:73
+msgid ""
+"再現するPAWの69件を :numref:`tab-fe-jobs` に示します。「コリニア磁性」を選ぶと "
+"「Feの初期スピン（starting_magnetization）」が表示されます。原始胞のFMは0.4、慣用胞のFMは0.2を入れます。 "
+"この値は価電子数に対する初期スピン分極の割合です。「非磁性」には初期スピンの入力はありません。"
+msgstr ""
+":numref:`tab-fe-jobs` lists the 69 PAW calculations to reproduce. "
+"Selecting \"Collinear magnetic\" displays \"Fe Initial Magnetic Moment "
+"(starting_magnetization)\". Enter 0.4 for FM in the primitive cell and "
+"0.2 for FM in the conventional cell. This value is the initial spin "
+"polarization as a fraction of the valence electron count. With \"Non-"
+"magnetic\", there is no initial magnetic moment field."
+
+#: ../../fe_magnetism/reproduction.rst:77
+msgid "PAWの構造・スピン・k点の組合せ。格子定数はÅ、体積はÅ³/原子"
+msgstr ""
+"Combinations of structure, spin, and k-point grid for PAW. Lattice "
+"constants are in Å and volumes in Å³/atom"
+
+#: ../../fe_magnetism/reproduction.rst:83
+msgid "構造と範囲"
+msgstr "Structure and range"
+
+#: ../../fe_magnetism/reproduction.rst:84
+msgid "スピン"
+msgstr "Spin"
+
+#: ../../fe_magnetism/reproduction.rst:85
+msgid "kグリッド"
+msgstr "k-point grid"
+
+#: ../../fe_magnetism/reproduction.rst:86
+msgid "件数"
+msgstr "Runs"
+
+#: ../../fe_magnetism/reproduction.rst:87
+msgid "bcc原始胞、2.30–2.90を0.05刻み、さらに2.83"
+msgstr "bcc primitive cell, 2.30–2.90 in steps of 0.05, plus 2.83"
+
+#: ../../fe_magnetism/reproduction.rst:88
+#: ../../fe_magnetism/reproduction.rst:100
+msgid "FMとNM"
+msgstr "FM and NM"
+
+#: ../../fe_magnetism/reproduction.rst:89
+msgid "12³"
+msgstr "12³"
+
+#: ../../fe_magnetism/reproduction.rst:90
+msgid "28"
+msgstr "28"
+
+#: ../../fe_magnetism/reproduction.rst:91
+msgid "bcc慣用胞、2.30、2.50、2.83"
+msgstr "bcc conventional cell, 2.30, 2.50, 2.83"
+
+#: ../../fe_magnetism/reproduction.rst:92
+#: ../../fe_magnetism/reproduction.rst:96
+msgid "FM"
+msgstr "FM"
+
+#: ../../fe_magnetism/reproduction.rst:93
+msgid "10³"
+msgstr "10³"
+
+#: ../../fe_magnetism/reproduction.rst:94
+msgid "3"
+msgstr "3"
+
+#: ../../fe_magnetism/reproduction.rst:95
+msgid "bcc原始胞、2.30、2.35"
+msgstr "bcc primitive cell, 2.30, 2.35"
+
+#: ../../fe_magnetism/reproduction.rst:97
+msgid "18³と24³"
+msgstr "18³ and 24³"
+
+#: ../../fe_magnetism/reproduction.rst:98
+msgid "4"
+msgstr "4"
+
+#: ../../fe_magnetism/reproduction.rst:99
+msgid "bcc原始胞、2.68、2.72、2.76、2.80、2.83、2.86、2.90"
+msgstr "bcc primitive cell, 2.68, 2.72, 2.76, 2.80, 2.83, 2.86, 2.90"
+
+#: ../../fe_magnetism/reproduction.rst:101
+msgid "18³"
+msgstr "18³"
+
+#: ../../fe_magnetism/reproduction.rst:102
+msgid "14"
+msgstr "14"
+
+#: ../../fe_magnetism/reproduction.rst:103
+msgid "hcp、9.40–10.90を0.30刻み。各体積で軸比1.53、1.58、1.63"
+msgstr ""
+"hcp, 9.40–10.90 in steps of 0.30, with axial ratios of 1.53, 1.58, and "
+"1.63 at each volume"
+
+#: ../../fe_magnetism/reproduction.rst:104
+msgid "NM"
+msgstr "NM"
+
+#: ../../fe_magnetism/reproduction.rst:105
+msgid "18×18×12"
+msgstr "18×18×12"
+
+#: ../../fe_magnetism/reproduction.rst:106
+msgid "18"
+msgstr "18"
+
+#: ../../fe_magnetism/reproduction.rst:107
+msgid "bcc原始胞2.80／hcp体積10.00・軸比1.58"
+msgstr "bcc primitive cell at 2.80 / hcp at volume 10.00 and axial ratio 1.58"
+
+#: ../../fe_magnetism/reproduction.rst:108
+msgid "FM／NM"
+msgstr "FM / NM"
+
+#: ../../fe_magnetism/reproduction.rst:109
+msgid "24³／24×24×16"
+msgstr "24³ / 24×24×16"
+
+#: ../../fe_magnetism/reproduction.rst:110
+msgid "2"
+msgstr "2"
+
+#: ../../fe_magnetism/reproduction.rst:112
+msgid ""
+"USPPの交差圧を再現するには、同じ表のbcc原始胞18³の低圧側7点（FM）とhcpの18×18×12の18点（NM）を、 "
+"セット「Ultrasoft (rrkjus)」、Feのファイル ``Fe.pbe-spn-rrkjus_psl.1.0.0.UPF`` "
+"で計算します。 :numref:`tab-fe-pp` の対照は、bcc原始胞2.83 "
+"Å（FM、12³）とhcpの体積10.30・軸比1.58（NM、12×12×8）です。 "
+"両方の構造で各擬ポテンシャルを使い、波動関数／電荷密度のカットオフを71／496 Ry、100／800 Ryの2通りにします。"
+msgstr ""
+"To reproduce the USPP transition pressure, use the set \"Ultrasoft "
+"(rrkjus)\" and the Fe file ``Fe.pbe-spn-rrkjus_psl.1.0.0.UPF`` for the "
+"seven low-pressure points in the bcc primitive-cell 18³ series (FM) and "
+"the 18 hcp points on the 18×18×12 grid (NM) in the same table. The "
+"structures compared in :numref:`tab-fe-pp` are the bcc primitive cell at "
+"2.83 Å (FM, 12³) and hcp at volume 10.30 and axial ratio 1.58 (NM, "
+"12×12×8). For both structures, use each pseudopotential at "
+"wavefunction/charge density cutoffs of 71/496 Ry and 100/800 Ry."
+
+#: ../../fe_magnetism/reproduction.rst:117
+msgid ""
+"スメアリング幅の確認には、同じ2構造でPAWの71／496 Ryを使い、bccを18³、hcpを18×18×12にします。 幅0.02 "
+"Ryの結果は主系列から取り、0.01 Ryと0.005 Ryの結果は追加計算から取ります。hcpの最終バンド数は主系列が30、追加計算が20です。"
+msgstr ""
+"To check the smearing width, use PAW at 71/496 Ry for the same two "
+"structures, with an 18³ grid for bcc and an 18×18×12 grid for hcp. Take "
+"the 0.02 Ry results from the main series and run additional calculations "
+"at 0.01 Ry and 0.005 Ry. The final hcp band count is 30 in the main "
+"series and 20 in the additional calculations."
+
+#: ../../fe_magnetism/reproduction.rst:120
+msgid ""
+"主系列の画面設定を :numref:`tab-fe-ui` に示します。kグリッドには :numref:`tab-fe-jobs` "
+"の各軸の値を入れます。"
+msgstr ""
+":numref:`tab-fe-ui` lists the interface settings for the main series. "
+"Enter the k-grid value for each axis from :numref:`tab-fe-jobs`."
+
+#: ../../fe_magnetism/reproduction.rst:122
+msgid "SCFの画面設定"
+msgstr "SCF settings in the Quloud interface"
+
+#: ../../fe_magnetism/reproduction.rst:128
+msgid "入力項目"
+msgstr "Input field"
+
+#: ../../fe_magnetism/reproduction.rst:129
+msgid "設定値"
+msgstr "Value"
+
+#: ../../fe_magnetism/reproduction.rst:130
+msgid "交換相関汎関数／荷電状態"
+msgstr "Exchange-Correlation Functional / Charge State"
+
+#: ../../fe_magnetism/reproduction.rst:131
+msgid "GGA-PBE／0"
+msgstr "GGA-PBE / 0"
+
+#: ../../fe_magnetism/reproduction.rst:132
+msgid "k グリッドオフセット（a・b・c 軸）／対称性利用"
+msgstr ""
+"k-grid offset (a-axis), k-grid offset (b-axis), k-grid offset (c-axis) / "
+"Using Symmetry"
+
+#: ../../fe_magnetism/reproduction.rst:133
+msgid "3軸とも無効／有効"
+msgstr "Off on all three axes / On"
+
+#: ../../fe_magnetism/reproduction.rst:134
+msgid "電子占有数スメアリング／スメアリング幅"
+msgstr "Electronic occupation number smearing / Smearing Width"
+
+#: ../../fe_magnetism/reproduction.rst:135
+msgid "Marzari-Vanderbilt／0.02 Ry"
+msgstr "Marzari-Vanderbilt / 0.02 Ry"
+
+#: ../../fe_magnetism/reproduction.rst:136
+msgid "平面波カットオフエネルギー"
+msgstr "Plane-wave cutoff energy"
+
+#: ../../fe_magnetism/reproduction.rst:137
+msgid "71 Ry"
+msgstr "71 Ry"
+
+#: ../../fe_magnetism/reproduction.rst:138
+msgid "密度・ポテンシャルカットオフエネルギー"
+msgstr "Density-potential cutoff energy"
+
+#: ../../fe_magnetism/reproduction.rst:139
+msgid "496 Ry"
+msgstr "496 Ry"
+
+#: ../../fe_magnetism/reproduction.rst:140
+msgid "SCF 最大反復回数／SCF 収束閾値（エネルギー）"
+msgstr "Max SCF Iterations / SCF Convergence Threshold (Energy)"
+
+#: ../../fe_magnetism/reproduction.rst:141
+msgid "100／1e-8 Ry"
+msgstr "100 / 1e-8 Ry"
+
+#: ../../fe_magnetism/reproduction.rst:142
+msgid "対角化手法"
+msgstr "Diagonalization"
+
+#: ../../fe_magnetism/reproduction.rst:143
+msgid "Davidson"
+msgstr "Davidson"
+
+#: ../../fe_magnetism/reproduction.rst:144
+msgid "ファンデルワールス補正／有効遮蔽媒質"
+msgstr "van der Waals correction / Effective Screening Medium"
+
+#: ../../fe_magnetism/reproduction.rst:145
+msgid "どちらも無効"
+msgstr "Both Off"
+
+#: ../../fe_magnetism/reproduction.rst:147
+msgid ""
+"画面でパラメータを保存した後、実行前の「Registered」のときに「ファイル」から ``QuloudJob.scf.in`` "
+"を開いて編集します。 ``&electrons`` "
+"の次の行に以下の1行を加え、保存します。パラメータを保存し直した場合は入力が再生成されるので、混合係数をもう一度確認します。 操作は\\ "
+"`ファイルの管理 <https://manual.quloud-"
+"platform.quemix.com/source/files.html>`__\\ にあります。"
+msgstr ""
+"After saving the parameters in the interface, open ``QuloudJob.scf.in`` "
+"under \"Files\" while the Job is still \"Registered\", before running it."
+" Add the following line immediately after ``&electrons`` and save the "
+"file. Saving the parameters again regenerates the input, so recheck the "
+"mixing coefficient if you do so. See \\ `managing files <https://manual"
+".quloud-platform.quemix.com/source/files.html>`__\\  for instructions."
+
+#: ../../fe_magnetism/reproduction.rst:151
+msgid "mixing_beta = 0.3"
+msgstr "mixing_beta = 0.3"
+
+#: ../../fe_magnetism/reproduction.rst:155
+msgid ""
+"生成された入力はbcc原始胞で ``ibrav = -3``、慣用胞で ``ibrav = 1``、hcpで ``ibrav = 4`` です。 "
+"どのbcc入力でも ``A`` は立方体の一辺です。hcpでは ``A`` と ``C`` をCIFの辺と照合します。 "
+"各点では格子を固定し、SCFの応力からその体積での圧力を読みます。セルを指定圧力で緩和する計算機能は別の「格子定数最適化」です。"
+msgstr ""
+"The generated inputs use ``ibrav = -3`` for the bcc primitive cell, "
+"``ibrav = 1`` for the conventional cell, and ``ibrav = 4`` for hcp. In "
+"both bcc inputs, ``A`` is the cube edge. For hcp, check ``A`` and ``C`` "
+"against the CIF edge lengths. Keep the lattice fixed at each point and "
+"read the pressure at that volume from the SCF stress. Relaxing the "
+"lattice constants at a specified pressure requires the separate \"Lattice"
+" Optimization\" capability."
+
+#: ../../fe_magnetism/reproduction.rst:160
+msgid "結果ファイルと実行時間"
+msgstr "Result Files and Run Times"
+
+#: ../../fe_magnetism/reproduction.rst:162
+msgid ""
+"`Job の実行 <https://manual.quloud-"
+"platform.quemix.com/source/runjob.html>`__\\ に従って実行し、 「ファイル」で "
+"``QuloudJob.scf.out`` のSCF収束（``convergence has been "
+"achieved``）と正常終了（``JOB DONE.``）を確認します。"
+msgstr ""
+"Follow the instructions for `running a Job <https://manual.quloud-"
+"platform.quemix.com/source/runjob.html>`__\\ . Under \"Files\", check "
+"``QuloudJob.scf.out`` for SCF convergence (``convergence has been "
+"achieved``) and normal termination (``JOB DONE.``)."
+
+#: ../../fe_magnetism/reproduction.rst:165
+msgid ""
+"「SCF」カードの全エネルギーは最後の ``!    total energy`` "
+"です。単位はRy/セルで、hcpとbcc慣用胞では2で割ると原子当たりになります。 1 Ryは約13.60569 "
+"eVです。PAWの出力では交換相関の表記が ``SLA PW PBX PBC`` になります。"
+msgstr ""
+"The total energy on the \"SCF\" card is the last ``!    total energy`` "
+"value. Its unit is Ry/cell. For hcp and the bcc conventional cell, divide"
+" by two to get the energy per atom. One Ry is about 13.60569 eV. The PAW "
+"output lists exchange and correlation as ``SLA PW PBX PBC``."
+
+#: ../../fe_magnetism/reproduction.rst:167
+msgid ""
+"「応力・圧力」カードの圧力は最終応力の ``P=`` です。kbarを10で割るとGPaです。 FeのPAWの推奨最小カットオフ（71／496 "
+"Ry）では、この圧力は平衡付近のbccで数GPa低く出ます。 "
+"数GPaの精度で圧力を比べるには、カットオフを上げて応力の収束を確認するか、複数の体積で計算した :math:`E(V)` "
+"の傾きから圧力を求めます。"
+msgstr ""
+"The pressure on the \"Stress / Pressure\" card is the final ``P=`` in the"
+" stress output. Divide kbar by 10 to obtain GPa. At the recommended "
+"minimum cutoffs for Fe PAW (71/496 Ry), this pressure is several GPa too "
+"low for bcc near equilibrium. To compare pressures to within a few GPa, "
+"raise the cutoffs and check stress convergence, or determine pressure "
+"from the slope of :math:`E(V)` calculated at several volumes."
+
+#: ../../fe_magnetism/reproduction.rst:170
+#, python-brace-format
+msgid ""
+"磁気モーメントは結果カードにはありません。出力の最後の ``total magnetization`` "
+"（:math:`\\mu_{\\mathrm B}` /セル）を読みます。 非磁性の計算ではこの行は出ません。"
+msgstr ""
+"The result cards do not show the magnetic moment. Read the last ``total "
+"magnetization`` in the output (:math:`\\mu_{\\mathrm B}` per cell). "
+"Nonmagnetic calculations omit this line."
+
+#: ../../fe_magnetism/reproduction.rst:173
+#, python-brace-format
+msgid ""
+"例えば2.83 Åのbcc原始胞（12³）の全エネルギーは、FMで−329.26424298 Ry、NMで−329.22602015 Ryです。 "
+"差は−520.0 meV/原子で、FMのモーメントは2.18 :math:`\\mu_{\\mathrm B}` /原子です。 hcpの "
+"``fe_hcp_v10.30_ca1.58.cif`` （NM、18×18×12）では−658.51583955 "
+"Ry/セル、最終応力から求めた圧力は−68.39 kbarです。"
+msgstr ""
+"For example, for the bcc primitive cell at 2.83 Å (12³), the total "
+"energies are −329.26424298 Ry for FM and −329.22602015 Ry for NM. The "
+"difference is −520.0 meV/atom and the FM moment is 2.18 "
+":math:`\\mu_{\\mathrm B}` per atom. For hcp ``fe_hcp_v10.30_ca1.58.cif`` "
+"(NM, 18×18×12), the energy is −658.51583955 Ry/cell and the final stress "
+"gives a pressure of −68.39 kbar."
+
+#: ../../fe_magnetism/reproduction.rst:177
+msgid ""
+":numref:`tab-fe-jobs` の69件を手元の2 "
+"MPIで実行したとき、bcc原始胞の12³はFMが1件20–47秒、NMが7–14秒でした。 "
+"hcpの18×18×12は1件135–206秒（18件で約49分）、24×24×16は309秒でした。 "
+"合計で延べ約89分です。いずれも最終出力末尾の ``PWSCF ... WALL`` です。ジョブの起動待ちや再計算前のSCFの時間は含みません。"
+" hcp全件とbcc慣用胞の2.83 ÅのFMでは、最高バンドの占有が残り、手元のランナーがバンド数を20から30に増やして再計算しました。 "
+"これらの配布入力は最終回のコピーで ``&system`` に ``nbnd = 30`` があります。出力の ``number of Kohn-"
+"Sham states`` で確認できます。"
+msgstr ""
+"We ran the 69 calculations in :numref:`tab-fe-jobs` locally with two MPI "
+"processes. On the 12³ grid, the bcc primitive cell took 20–47 s per FM "
+"run and 7–14 s per NM run. For hcp, the 18×18×12 grid took 135–206 s per "
+"run (about 49 min for 18 runs), and 24×24×16 took 309 s. The times sum to"
+" about 89 min. They are the ``PWSCF ... WALL`` times at the end of the "
+"final output and exclude queue time and SCF runs before a restart. For "
+"every hcp run and the FM bcc conventional cell at 2.83 Å, the highest "
+"band still had nonzero occupation. The local runner increased the band "
+"count from 20 to 30 and reran these calculations. The supplied inputs for"
+" these cases are copies from the final run and specify the band count "
+"under ``&system`` as ``nbnd = 30``. You can confirm this from ``number of"
+" Kohn-Sham states`` in the output."
+
+#: ../../fe_magnetism/reproduction.rst:186
+msgid "出力からの表と図の再生成"
+msgstr "Regenerating Tables and Figures from Output"
+
+#: ../../fe_magnetism/reproduction.rst:188
+msgid ""
+"「一括ダウンロード」で保存したジョブごとのZIPをフォルダ（例では ``downloads`` ）に集めます。 "
+"配布した手元計算を使う場合は、同じフォルダに ``fe_scf_outputs.zip`` だけを入れます。 "
+"ZIPは展開せず、ダウンロードした解析スクリプトを次のように実行します。"
+msgstr ""
+"Collect the per-Job ZIP files saved with \"Batch Download\" in one folder"
+" (``downloads`` in this example). If using the supplied local results, "
+"place only ``fe_scf_outputs.zip`` in that folder. Leave the archives "
+"intact and run the downloaded analysis script as follows."
+
+#: ../../fe_magnetism/reproduction.rst:192
+msgid ""
+"python3 -m pip install numpy matplotlib\n"
+"python3 analyze_fe.py downloads --out fe_results"
+msgstr ""
+"python3 -m pip install numpy matplotlib\n"
+"python3 analyze_fe.py downloads --out fe_results"
+
+#: ../../fe_magnetism/reproduction.rst:197
+msgid ""
+"展開済みのフォルダも読めます。スクリプトは同じ階層の最終の入出力を対にして、セル、スピン、擬ポテンシャル、カットオフ、k点、スメアリング幅を判別します。"
+" ジョブ名は自由です。同じ条件を異なる環境で実行した場合はフォルダを分けます。 2件から始めても各点と同一体積のFM・NMの差を読めます。 "
+":numref:`tab-fe-analysis` に配布ZIP全体で再生成できる値を示します。"
+msgstr ""
+"The script also accepts extracted directories. It reads the final "
+"input/output pair in each directory to identify the cell, spin, "
+"pseudopotential, cutoffs, k-points, and smearing width. Job names are "
+"arbitrary. If you ran the same settings in different environments, put "
+"the results in separate folders. Even with just two runs you can inspect "
+"each point and the FM–NM difference at the same volume. :numref:`tab-fe-"
+"analysis` lists the quantities you can regenerate from the entire "
+"supplied archive."
+
+#: ../../fe_magnetism/reproduction.rst:201
+msgid "解析結果（CSV）の読み方"
+msgstr "Interpreting the analysis results (CSV)"
+
+#: ../../fe_magnetism/reproduction.rst:207
+msgid "ファイル"
+msgstr "File"
+
+#: ../../fe_magnetism/reproduction.rst:208
+msgid "算出した量"
+msgstr "Quantities calculated"
+
+#: ../../fe_magnetism/reproduction.rst:209
+msgid "``points.csv`` ／ ``timing.csv``"
+msgstr "``points.csv`` / ``timing.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:210
+msgid "各ジョブの構造・条件、原子当たりのエネルギー・モーメント、応力から求めた圧力、WALL秒／条件別の件数・最短・最長・延べ秒"
+msgstr ""
+"Structure, settings, energy and moment per atom, pressure from stress, "
+"and wall time in seconds for each Job / count, minimum, maximum, and "
+"total time in seconds for each set of conditions"
+
+#: ../../fe_magnetism/reproduction.rst:211
+msgid "``pairs.csv`` ／ ``eos.csv`` ／ ``enthalpy.csv``"
+msgstr "``pairs.csv`` / ``eos.csv`` / ``enthalpy.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:212
+msgid "PAWのbcc原始胞12³での同一体積のFM−NMエネルギー差／平衡量と当てはめ範囲／同じ外圧でのFM−NMエンタルピー差"
+msgstr ""
+"For PAW bcc primitive cells on the 12³ grid, FM − NM energy difference at"
+" equal volume / equilibrium properties and fitting range / FM − NM "
+"enthalpy difference at equal external pressure"
+
+#: ../../fe_magnetism/reproduction.rst:213
+msgid "``hcp_axis_ratio.csv`` ／ ``phases.csv``"
+msgstr "``hcp_axis_ratio.csv`` / ``phases.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:214
+msgid "各体積の最適軸比／同圧でのhcp NM−bcc FMのエンタルピー差。bcc NM系列もある場合はhcp NM−bcc NMを併記"
+msgstr ""
+"Optimal axial ratio at each volume / hcp NM − bcc FM enthalpy difference "
+"at equal pressure, with hcp NM − bcc NM also listed if the bcc NM series "
+"is available"
+
+#: ../../fe_magnetism/reproduction.rst:215
+msgid "``phase_summary.csv`` ／ ``k_checks.csv`` ／ ``cutoff_checks.csv``"
+msgstr "``phase_summary.csv`` / ``k_checks.csv`` / ``cutoff_checks.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:216
+msgid "交差圧と感度、交差点の両相の体積とbccのモーメント／密なk点と元のk点のエネルギー差／固定構造でのhcp−bccのエネルギー差"
+msgstr ""
+"Transition pressure and its sensitivity, volumes of both phases and bcc "
+"moment at the crossing / energy difference between dense and original "
+"k-point grids / hcp − bcc energy difference for fixed structures"
+
+#: ../../fe_magnetism/reproduction.rst:217
+msgid "``pressure_checks.csv``"
+msgstr "``pressure_checks.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:218
+#, python-brace-format
+msgid ""
+"bcc FM（12³）の応力から得た圧力と、同じ体積での :math:`-\\mathrm{d}E/\\mathrm{d}V` "
+"の比較。後者は71／496 Ryの6点に当てはめた値"
+msgstr ""
+"Pressure from the stress for bcc FM (12³) compared with "
+":math:`-\\mathrm{d}E/\\mathrm{d}V` at the same volume. The latter comes "
+"from a six-point fit at 71/496 Ry"
+
+#: ../../fe_magnetism/reproduction.rst:219
+msgid "``smearing_checks.csv``"
+msgstr "``smearing_checks.csv``"
+
+#: ../../fe_magnetism/reproduction.rst:220
+msgid "PAWの固定構造で求めたスメアリング幅ごとのhcp NM−bcc FMのエネルギー差とhcpのバンド数"
+msgstr ""
+"hcp NM − bcc FM energy difference at each smearing width for fixed PAW "
+"structures, and number of hcp bands"
+
+#: ../../fe_magnetism/reproduction.rst:222
+#, python-brace-format
+msgid ""
+"出力先には :numref:`fig-fe-cell` 、 :numref:`fig-fe-energy` 、 :numref:`fig-fe-"
+"moment` 、 :numref:`fig-fe-phases` のPNGもできます。 3次のBirch–Murnaghan式では、エネルギーが"
+" :math:`V^{-2/3}` の3次多項式で表せます。 最小二乗で係数を決め、走査した体積範囲内の極小で :math:`B_0=V_0 "
+"E''(V_0)` を求めます。 各相で :math:`-E'(V)=P` を満たす体積を選び、共通圧力域の中で :math:`E+PV` "
+"の差が符号を変える位置を二分法で求めます。 ``phase_summary.csv`` の ``main`` "
+"が本文の交差圧です。``constant_k_offsets`` は各相の代表1点で測ったk点差だけエネルギー曲線を上下に動かした試算です。"
+msgstr ""
+"The output directory also contains PNG files for :numref:`fig-fe-cell`, "
+":numref:`fig-fe-energy`, :numref:`fig-fe-moment`, and :numref:`fig-fe-"
+"phases`. In the third-order Birch–Murnaghan equation, energy is a cubic "
+"polynomial in :math:`V^{-2/3}`. The script determines the coefficients by"
+" least squares and evaluates :math:`B_0=V_0 E''(V_0)` at the minimum "
+"within the scanned volume range. For each phase it selects the volume "
+"satisfying :math:`-E'(V)=P` and uses bisection to locate the sign change "
+"in the difference in :math:`E+PV` within the common pressure range. In "
+"``phase_summary.csv``, ``main`` gives the transition pressure reported in"
+" the article. The ``constant_k_offsets`` estimate shifts each energy "
+"curve by the k-point energy difference measured at one representative "
+"point for that phase."
+

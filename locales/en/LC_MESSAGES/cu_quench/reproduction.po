@@ -1,0 +1,682 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 21:39+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_quench/reproduction.rst:2
+msgid "計算条件と再現手順"
+msgstr "Calculation Conditions and Reproduction Procedure"
+
+#: ../../cu_quench/reproduction.rst:4
+msgid ""
+":doc:`quench` の数値は、手元のDockerでLAMMPS（22 Jul 2025 Update "
+"4）を1プロセス・1スレッドで実行した結果です。 配布する21件はQuloud "
+"v7.0.3の入力生成器で作りました。256原子の結晶参照と種345678の10・200 ps冷却では、 構造ファイルとMD入力がQuloud "
+"v7.0.2の入力生成器で作ったものとバイト単位で一致しました。再実行した3件では、軌跡とRDFはファイル全体、 "
+"温度・体積・エンタルピーは全出力ステップの値が一致しました。Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。"
+msgstr ""
+"For :doc:`quench` we ran LAMMPS (22 Jul 2025 Update 4) locally in Docker "
+"with one process and one thread. We generated the inputs for all 21 "
+"supplied Jobs with the Quloud v7.0.3 input generator. For the 256-atom "
+"reference crystal and the 10 and 200 ps cooling runs with seed 345678, "
+"the structure files and MD inputs were byte-for-byte identical to those "
+"generated with v7.0.2. When we reran these three cases, the entire "
+"trajectory and RDF files matched those of the original runs, as did the "
+"temperature, volume, and enthalpy at every output step. We have not rerun"
+" any of the calculations in the Quloud interface or compared the output "
+"with that of the production environment."
+
+#: ../../cu_quench/reproduction.rst:10
+msgid "構造とポテンシャル"
+msgstr "Structure and Potential"
+
+#: ../../cu_quench/reproduction.rst:12
+msgid ""
+"プロジェクトで「＋ 新規マテリアル」→「ファイルアップロード」を選び、 :download:`Cu_conv_444.cif "
+"<structures/Cu_conv_444.cif>` を登録します。 出典は\\ `Materials Project の mp-30 "
+"<https://next-gen.materialsproject.org/materials/mp-30>`__\\ です。 "
+"原始胞を慣用胞（一辺3.57743 Å、4原子）に変換し、4×4×4に複製してあります。 モデラーでCuが256原子、一辺14.30972 "
+"Åの立方体になっていることを確認します。"
+msgstr ""
+"In the project, select \"New Material\" → \"File Upload\" and register "
+":download:`Cu_conv_444.cif <structures/Cu_conv_444.cif>`. The structure "
+"comes from \\ `Materials Project entry mp-30 <https://next-"
+"gen.materialsproject.org/materials/mp-30>`__\\ . We converted the "
+"primitive cell to a four-atom conventional cell with an edge of 3.57743 Å"
+" and replicated it 4×4×4. In the modeler, check that the cube contains "
+"256 Cu atoms and has an edge length of 14.30972 Å."
+
+#: ../../cu_quench/reproduction.rst:17
+msgid ""
+"MishinらのCu用EAMポテンシャルとして\\ `NIST IPRの Cu01.eam.alloy "
+"<https://www.ctcms.nist.gov/potentials/Download/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--"
+"Cu-1/2/Cu01.eam.alloy>`__\\ を取得します。 ファイル名を保ったまま、次の手順でアップロードします。使った版はC. A."
+" Beckerが2009年2月4日に変換したもので、SHA-256は以下です。"
+msgstr ""
+"Download \\ `Cu01.eam.alloy from NIST IPR "
+"<https://www.ctcms.nist.gov/potentials/Download/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--"
+"Cu-1/2/Cu01.eam.alloy>`__\\  for the Cu EAM potential of Mishin et al. "
+"Keep the filename when uploading it in the next step. C. A. Becker "
+"converted the version used here on February 4, 2009. Its SHA-256 hash is "
+"given below."
+
+#: ../../cu_quench/reproduction.rst:20
+msgid "5e374260448eea5c26de59432d75e702c1778cc6999d2527a789e5387ce9dc9e"
+msgstr "5e374260448eea5c26de59432d75e702c1778cc6999d2527a789e5387ce9dc9e"
+
+#: ../../cu_quench/reproduction.rst:24
+msgid ""
+"画面の操作は\\ `原子構造の登録 <https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\ にあります。"
+msgstr ""
+"For the interface steps, see \\ `registering atomic structures "
+"<https://manual.quloud-"
+"platform.quemix.com/source/jobs_and_models_atom.html>`__\\  in the Quloud"
+" online manual (in Japanese)."
+
+#: ../../cu_quench/reproduction.rst:27
+msgid "Jobの登録と実行"
+msgstr "Registering and Running Jobs"
+
+#: ../../cu_quench/reproduction.rst:29
+msgid ""
+"同じMaterialで計算ソフト「LAMMPS」、計算機能「古典分子動力学」を選びます。 :numref:`tab-cuquench-"
+"fields` に共通の設定、 :numref:`tab-cuquench-schedule` に温度スケジュールの各行を示します。 "
+"目標圧力は全区間で0 barです。緩和時間は温度0.1 ps、圧力1 psです。 項目はマニュアルの\\ `計算 Job の登録 "
+"<https://manual.quloud-platform.quemix.com/source/calculation.html>`__\\ "
+"でも確認できます。"
+msgstr ""
+"For the same Material, select \"LAMMPS\" as the software and \"Classical "
+"MD\" as the capability. :numref:`tab-cuquench-fields` lists the common "
+"settings, and :numref:`tab-cuquench-schedule` gives each row of the "
+"temperature schedule. The target pressure is 0 bar throughout. The "
+"relaxation times are 0.1 ps for temperature and 1 ps for pressure. The "
+"manual also describes the fields under \\ `registering a calculation Job "
+"<https://manual.quloud-platform.quemix.com/source/calculation.html>`__\\ "
+"."
+
+#: ../../cu_quench/reproduction.rst:34
+msgid "LAMMPSの入力項目"
+msgstr "LAMMPS input fields"
+
+#: ../../cu_quench/reproduction.rst:40
+msgid "画面の項目"
+msgstr "Input field"
+
+#: ../../cu_quench/reproduction.rst:41
+msgid "指定する値"
+msgstr "Value"
+
+#: ../../cu_quench/reproduction.rst:42
+msgid "原子間ポテンシャル／原子間ポテンシャルファイル"
+msgstr "Interatomic Potential / Interatomic Potential File"
+
+#: ../../cu_quench/reproduction.rst:43
+msgid "ファイルアップロード／Cu01.eam.alloy"
+msgstr "File Upload / Cu01.eam.alloy"
+
+#: ../../cu_quench/reproduction.rst:44
+msgid "境界条件／スーパーセル複製（a, b, c軸）"
+msgstr ""
+"Boundary Condition (a-axis), Boundary Condition (b-axis), Boundary "
+"Condition (c-axis) / Supercell Replicate (a-axis), Supercell Replicate "
+"(b-axis), Supercell Replicate (c-axis)"
+
+#: ../../cu_quench/reproduction.rst:45
+msgid "全軸Periodic（周期）／256原子では各軸1、2048原子では各軸2"
+msgstr ""
+"Periodic on all axes / 1 on each axis for 256 atoms, 2 on each axis for "
+"2048 atoms"
+
+#: ../../cu_quench/reproduction.rst:46
+msgid "タイムステップ／アンサンブル"
+msgstr "Timestep / Ensemble"
+
+#: ../../cu_quench/reproduction.rst:47
+msgid "0.001 ps／NPT（等温等圧）"
+msgstr "0.001 ps / NPT (isothermal-isobaric)"
+
+#: ../../cu_quench/reproduction.rst:48
+msgid "圧力異方性"
+msgstr "Pressure Anisotropy"
+
+#: ../../cu_quench/reproduction.rst:49
+msgid "等方性 (iso)"
+msgstr "Isotropic (iso)"
+
+#: ../../cu_quench/reproduction.rst:50
+msgid "追加で計算する物理量 (compute)"
+msgstr "Additional Quantity (compute)"
+
+#: ../../cu_quench/reproduction.rst:51
+msgid "動径分布関数 (rdf)。元素ペア欄は空欄"
+msgstr "Radial Distribution Function (rdf); leave the element-pair field blank"
+
+#: ../../cu_quench/reproduction.rst:52
+msgid "詳細設定の thermo_style"
+msgstr "thermo_style in advanced settings"
+
+#: ../../cu_quench/reproduction.rst:53
+msgid "custom step etotal temp density vol press enthalpy"
+msgstr "custom step etotal temp density vol press enthalpy"
+
+#: ../../cu_quench/reproduction.rst:54
+msgid "thermo 出力間隔"
+msgstr "thermo Output Interval"
+
+#: ../../cu_quench/reproduction.rst:55
+msgid "100（0.1 psごと）"
+msgstr "100 (every 0.1 ps)"
+
+#: ../../cu_quench/reproduction.rst:56
+msgid "dump コマンド"
+msgstr "dump Command"
+
+#: ../../cu_quench/reproduction.rst:57
+msgid "1 all atom 1000 QuloudJob.lammpstrj"
+msgstr "1 all atom 1000 QuloudJob.lammpstrj"
+
+#: ../../cu_quench/reproduction.rst:59
+msgid "温度スケジュールの入力。最終行以外ではその行の温度から次の行の温度へ移り、最終行ではその温度を保ちます"
+msgstr ""
+"Temperature schedule inputs. Each row before the last moves from the "
+"temperature in that row to the temperature in the next row. The final row"
+" holds the temperature constant."
+
+#: ../../cu_quench/reproduction.rst:64 ../../cu_quench/reproduction.rst:200
+msgid "Job"
+msgstr "Job"
+
+#: ../../cu_quench/reproduction.rst:65
+msgid "行"
+msgstr "Row"
+
+#: ../../cu_quench/reproduction.rst:66
+msgid "温度 (K)"
+msgstr "Temperature (K)"
+
+#: ../../cu_quench/reproduction.rst:67
+msgid "圧力 (bar)"
+msgstr "Pressure (bar)"
+
+#: ../../cu_quench/reproduction.rst:68
+msgid "ステップ数"
+msgstr "Steps"
+
+#: ../../cu_quench/reproduction.rst:69 ../../cu_quench/reproduction.rst:74
+#: ../../cu_quench/reproduction.rst:79 ../../cu_quench/reproduction.rst:84
+msgid "冷却"
+msgstr "Cooling"
+
+#: ../../cu_quench/reproduction.rst:70
+msgid "1"
+msgstr "1"
+
+#: ../../cu_quench/reproduction.rst:71 ../../cu_quench/reproduction.rst:86
+#: ../../cu_quench/reproduction.rst:91
+msgid "300"
+msgstr "300"
+
+#: ../../cu_quench/reproduction.rst:72 ../../cu_quench/reproduction.rst:77
+#: ../../cu_quench/reproduction.rst:82 ../../cu_quench/reproduction.rst:87
+#: ../../cu_quench/reproduction.rst:92 ../../cu_quench/reproduction.rst:209
+msgid "0"
+msgstr "0"
+
+#: ../../cu_quench/reproduction.rst:73 ../../cu_quench/reproduction.rst:88
+#: ../../cu_quench/reproduction.rst:93
+msgid "20000"
+msgstr "20000"
+
+#: ../../cu_quench/reproduction.rst:75
+msgid "2"
+msgstr "2"
+
+#: ../../cu_quench/reproduction.rst:76 ../../cu_quench/reproduction.rst:81
+msgid "2000"
+msgstr "2000"
+
+#: ../../cu_quench/reproduction.rst:78
+msgid "30000"
+msgstr "30000"
+
+#: ../../cu_quench/reproduction.rst:80
+msgid "3"
+msgstr "3"
+
+#: ../../cu_quench/reproduction.rst:83
+msgid "10000・50000・200000・1000000 のいずれか"
+msgstr "10000, 50000, 200000, or 1000000"
+
+#: ../../cu_quench/reproduction.rst:85
+msgid "4"
+msgstr "4"
+
+#: ../../cu_quench/reproduction.rst:89 ../../cu_quench/reproduction.rst:125
+msgid "結晶参照"
+msgstr "Reference crystal"
+
+#: ../../cu_quench/reproduction.rst:90
+msgid "1のみ"
+msgstr "Row 1 only"
+
+#: ../../cu_quench/reproduction.rst:95
+msgid ""
+"**256原子。** 配布CIFのまま、300 Kの結晶参照を1件登録します。冷却のJobは「行を追加」で4行にします。 "
+"3行目のステップ数を10000・50000・200000・1000000にすると、冷却時間が順に10・50・200・1000 psになります。 "
+"各冷却時間で初速度の種を345678・11111・22222・33333に変えて4件ずつ、結晶と合わせて計17件です。"
+msgstr ""
+"**256 atoms.** Register one 300 K reference crystal using the supplied "
+"CIF as is. For cooling Jobs, use \"Add row\" to create a schedule with "
+"four rows. Setting the step count in row 3 to 10000, 50000, 200000, or "
+"1000000 gives cooling times of 10, 50, 200, or 1000 ps, respectively. Use"
+" four initial velocity seeds (345678, 11111, 22222, and 33333) at each "
+"cooling time. Including the reference crystal, this gives 17 Jobs."
+
+#: ../../cu_quench/reproduction.rst:99
+msgid ""
+"**2048原子。** 同じ256原子のMaterialを選び、Jobの「スーパーセル複製」でa・b・c軸をすべて2にします。 "
+"モデラーでさらに複製する操作は不要です。結晶参照と10・50・200 ps冷却を、いずれも既定の種345678で登録します（計4件）。"
+msgstr ""
+"**2048 atoms.** Select the same 256-atom Material and set \"Supercell "
+"Replicate (a-axis)\", \"Supercell Replicate (b-axis)\", and \"Supercell "
+"Replicate (c-axis)\" to 2 in the Job. No further replication in the "
+"modeler is necessary. Register the reference crystal and the 10, 50, and "
+"200 ps cooling runs, all with the default seed 345678 (four Jobs)."
+
+#: ../../cu_quench/reproduction.rst:102
+msgid ""
+"**種の変更。** Quloud v7.0.3の画面で生成する初速度の乱数の種は345678に固定されています。 "
+"別の種のJobだけ、入力を直接編集します。 パラメータを保存した後、Statusが「Registered」のJobの「ファイル」で入力の "
+"``in.QuloudJob`` を開き、次の行の ``345678`` だけを置き換えて保存します。"
+msgstr ""
+"**Changing the seed.** The Quloud v7.0.3 interface fixes the random seed "
+"for initial velocities at 345678. Edit the input directly only for Jobs "
+"that require a different seed. After saving the parameters, open "
+"``in.QuloudJob`` under \"Files\" while the Job status is \"Registered\". "
+"Replace only ``345678`` on the following line and save."
+
+#: ../../cu_quench/reproduction.rst:106
+msgid "velocity all create 300.0 345678 dist gaussian"
+msgstr "velocity all create 300.0 345678 dist gaussian"
+
+#: ../../cu_quench/reproduction.rst:110
+msgid ""
+"種を書き換えた後に「ジョブを編集」でパラメータを保存し直すと、入力が再生成され、種が345678に戻ります。 「Run Job」→ CPU区分 "
+"→「詳細設定を開く」で「MPIプロセス数」1、「スレッド数」1を指定します。 操作の詳細は\\ `Jobの実行 <https://manual"
+".quloud-platform.quemix.com/source/runjob.html>`__\\ と\\ `ファイルの表示・編集 "
+"<https://manual.quloud-platform.quemix.com/source/files.html>`__\\ にあります。"
+msgstr ""
+"If you save the parameters again under \"Edit Job\" after changing the "
+"seed, the input is regenerated and the seed reverts to 345678. Choose "
+"\"Run Job\", select the \"CPU\" tab, and choose \"Open Advanced "
+"Settings\". Set \"MPI processes\" and \"Threads\" to 1 each. See \\ "
+"`running a Job <https://manual.quloud-"
+"platform.quemix.com/source/runjob.html>`__\\  and \\ `viewing and editing"
+" files <https://manual.quloud-platform.quemix.com/source/files.html>`__\\"
+"  for details."
+
+#: ../../cu_quench/reproduction.rst:114
+msgid ""
+"手元での1件あたりの実行時間は :numref:`tab-cuquench-runtime` のとおりです。 "
+"冷却に加えて加熱と保持も含む値で、計算機や同時に動かすジョブの数で変わります。"
+msgstr ""
+":numref:`tab-cuquench-runtime` lists the local run time per Job. These "
+"times include heating and holding as well as cooling and depend on the "
+"machine and the number of concurrent Jobs."
+
+#: ../../cu_quench/reproduction.rst:117
+msgid "1コアでのLAMMPSの実行時間（秒）。ログ末尾の Total wall time。256原子の冷却は4種の最小〜最大"
+msgstr ""
+"LAMMPS run times on one core in seconds, from Total wall time at the end "
+"of the log. Ranges for 256-atom cooling runs give the minimum and maximum"
+" over four seeds"
+
+#: ../../cu_quench/reproduction.rst:122
+msgid "条件"
+msgstr "Condition"
+
+#: ../../cu_quench/reproduction.rst:123
+msgid "256原子"
+msgstr "256 atoms"
+
+#: ../../cu_quench/reproduction.rst:124
+msgid "2048原子"
+msgstr "2048 atoms"
+
+#: ../../cu_quench/reproduction.rst:126
+msgid "22"
+msgstr "22"
+
+#: ../../cu_quench/reproduction.rst:127
+msgid "170"
+msgstr "170"
+
+#: ../../cu_quench/reproduction.rst:128
+msgid "10 ps冷却"
+msgstr "10 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:129
+msgid "59〜61"
+msgstr "59–61"
+
+#: ../../cu_quench/reproduction.rst:130
+msgid "512"
+msgstr "512"
+
+#: ../../cu_quench/reproduction.rst:131
+msgid "50 ps冷却"
+msgstr "50 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:132
+msgid "85〜86"
+msgstr "85–86"
+
+#: ../../cu_quench/reproduction.rst:133
+msgid "745"
+msgstr "745"
+
+#: ../../cu_quench/reproduction.rst:134
+msgid "200 ps冷却"
+msgstr "200 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:135
+msgid "183〜186"
+msgstr "183–186"
+
+#: ../../cu_quench/reproduction.rst:136
+msgid "1413"
+msgstr "1413"
+
+#: ../../cu_quench/reproduction.rst:137
+msgid "1000 ps冷却"
+msgstr "1000 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:138
+msgid "561〜705"
+msgstr "561–705"
+
+#: ../../cu_quench/reproduction.rst:139
+msgid "未計算"
+msgstr "Not calculated"
+
+#: ../../cu_quench/reproduction.rst:142
+msgid "出力と解析"
+msgstr "Output and Analysis"
+
+#: ../../cu_quench/reproduction.rst:144
+msgid ""
+"Jobが終了したら出力ファイルの「一括ダウンロード」で各JobのZIPを同じフォルダに保存します。 こちらの計算で試す場合は、 "
+":download:`21件の解析用出力（ZIP） <outputs.zip>` を一度展開します。 "
+"中のJob別ZIPはそのまま使えます。ZIPの代わりに、各Jobの出力を別々のサブディレクトリに展開しても解析できます。 "
+"原子数・冷却時間・種はファイル名に依存せず、ログから読み取ります。"
+msgstr ""
+"When the Jobs finish, use \"Batch Download\" under \"Output Files\" to "
+"save each Job's ZIP file in the same folder. To use our output instead, "
+"extract the :download:`analysis output for 21 Jobs (ZIP) <outputs.zip>` "
+"once. The per-Job ZIP files inside can be used as they are. The analysis "
+"also accepts output extracted into separate subdirectories for each Job. "
+"The script reads the atom count, cooling time, and seed from the logs "
+"independently of the filenames."
+
+#: ../../cu_quench/reproduction.rst:149
+msgid ""
+"``log.lammps`` の各 ``Step`` 表に瞬間の ``Temp`` （K）、``Volume`` "
+"（Å³/セル）、``Enthalpy`` （eV/セル）があります。 最後の10 "
+"psの100標本（終端を含む）を平均し、体積とエンタルピーを原子数で割ります。 エンタルピー差は「冷却後 − "
+"同じ原子数の結晶」、体積差（%）は「冷却後の体積 ÷ 同じ原子数の結晶の体積 − 1」の100倍です。"
+msgstr ""
+"In ``log.lammps`` each ``Step`` table contains instantaneous ``Temp`` "
+"(K), ``Volume`` (Å³/cell), and ``Enthalpy`` (eV/cell). The analysis "
+"averages the 100 samples in the final 10 ps, including the endpoint, and "
+"divides volume and enthalpy by the atom count. The enthalpy difference is"
+" the post-cooling value minus the value for the crystal with the same "
+"atom count. The volume difference (%) is 100 × (post-cooling volume / "
+"reference crystal volume − 1)."
+
+#: ../../cu_quench/reproduction.rst:152
+msgid ""
+"``QuloudJob.gr`` は最終温度区間だけのRDFです。1ブロックは100ステップ（0.1 "
+"ps）の平均で、画面には最後の1ブロックが出ます。 記事では変動を抑えるため、最後の100ブロックを平均しました。"
+msgstr ""
+"``QuloudJob.gr`` contains the RDF for the final temperature interval "
+"only. Each block averages 100 steps (0.1 ps), and the interface shows the"
+" last block. For the results reported here, we averaged the final 100 "
+"blocks to reduce fluctuations."
+
+#: ../../cu_quench/reproduction.rst:154
+msgid ""
+"``QuloudJob.lammpstrj`` には1 ps間隔の原子ID、分率座標、セル境界があります。 "
+"CNAはこの軌跡で周期境界を含めて求めます。2000 KのMSDもこのファイルから求められます。 "
+"IDごとに隣接フレーム間で最も近い周期像をつなぎ、各時刻のセル長と下端の座標で実座標に直します。 "
+"この復元は、1保存間隔に分率座標の各成分が半周期を超えて動かないことを仮定します。 "
+"画面の追加物理量の指定は温度スケジュールの最終区間だけに適用されるため、高温保持の変位はこの方法で得ます。"
+msgstr ""
+"``QuloudJob.lammpstrj`` records atom IDs, fractional coordinates, and "
+"cell bounds every 1 ps. CNA is computed from this trajectory with "
+"periodic boundaries, and the MSD at 2000 K can also be obtained from it. "
+"For each atom ID, the script connects the nearest periodic images in "
+"adjacent frames and converts to Cartesian coordinates using the cell "
+"lengths and lower bounds at each time. This reconstruction assumes that "
+"no fractional coordinate component moves by more than half a period in "
+"one sampling interval. The additional quantities selected in the "
+"interface apply only to the last segment of the temperature schedule, so "
+"we use this reconstruction for displacements during the high-temperature "
+"hold."
+
+#: ../../cu_quench/reproduction.rst:160
+msgid ""
+"配布版には全21件のログと最終配置を残しました。256原子・種345678の4本では冷却中のCNAに使う配置も残し （10・50 psは1 "
+"ps、200 psは4 ps、1000 psは20 ps間隔）、10 ps冷却のJobには初期配置と両保持区間の1 psごとの配置を含めました。 "
+"RDFは図に使う256原子・種345678の5件について最後の100ブロックだけを収録しました。 "
+"その他の配置・RDF、入力のコピー、ポテンシャル、ログと重複する標準出力は省いています。 200 ps・1000 "
+"ps冷却後のfcc＋hcpを最後の10 psで平均するには、各Jobの元の軌跡からこの区間の1 "
+"psごとの配置を読み取り、それぞれにCNAを行います。"
+msgstr ""
+"The download includes logs and final configurations for all 21 runs. For "
+"the four 256-atom runs with seed 345678, it also includes configurations "
+"for CNA during cooling (every 1 ps for 10 and 50 ps cooling, every 4 ps "
+"for 200 ps, and every 20 ps for 1000 ps). The 10 ps Job also includes the"
+" initial configuration and configurations every 1 ps during both holds. "
+"For the RDF, the archive includes only the final 100 blocks of the five "
+"256-atom runs with seed 345678 used in the figure. It omits other "
+"configurations and RDF data, input copies, the potential, and standard "
+"output duplicated in the log. To average fcc+hcp over the final 10 ps "
+"after 200 and 1000 ps cooling, read the configurations at 1 ps intervals "
+"from each Job's original trajectory over that interval and run CNA on "
+"each."
+
+#: ../../cu_quench/reproduction.rst:166
+msgid ""
+":download:`解析スクリプト analyze_quench.py <analysis/analyze_quench.py>` "
+"を保存し、NumPyとMatplotlibを使えるPython 3.10以降で次を実行します。 "
+"以下は配布版を使う例です。自分のJobを使う場合は、最後のコマンドの ``jobs`` に実際の保存先を指定します。"
+msgstr ""
+"Save the :download:`analysis script analyze_quench.py "
+"<analysis/analyze_quench.py>` and run the following commands with Python "
+"3.10 or later, NumPy, and Matplotlib. This example uses the supplied "
+"output. For your own Jobs, replace ``jobs`` in the last command with the "
+"actual folder."
+
+#: ../../cu_quench/reproduction.rst:169
+msgid ""
+"python3 -m pip install numpy matplotlib\n"
+"python3 -m zipfile -e outputs.zip jobs\n"
+"python3 analyze_quench.py jobs --out results"
+msgstr ""
+"python3 -m pip install numpy matplotlib\n"
+"python3 -m zipfile -e outputs.zip jobs\n"
+"python3 analyze_quench.py jobs --out results"
+
+#: ../../cu_quench/reproduction.rst:175
+msgid ""
+"``results/N256/summary.csv`` と ``results/N2048/summary.csv`` "
+"に各Jobの数値が出ます。 ``fcc`` と ``hcp`` は最終フレームの原子数、 ``dH_meV_atom`` "
+"は結晶とのエンタルピー差、``dV_pct`` は結晶に対する体積の増加率です。 ``largest_cluster`` "
+"はfccまたはhcpに判定された最近接原子のうち、最大の連結成分に属する原子数です。 ``winding_axes`` "
+"はその成分の中で、隣接原子をたどって出発原子の別の周期像に到達できる方向を示します。"
+msgstr ""
+"``results/N256/summary.csv`` and ``results/N2048/summary.csv`` give the "
+"results for each Job. The columns ``fcc`` and ``hcp`` count atoms in each"
+" class in the final frame, ``dH_meV_atom`` is the enthalpy difference "
+"from the crystal, and ``dV_pct`` is the percentage increase in volume "
+"relative to the crystal. The column ``largest_cluster`` counts atoms in "
+"the largest connected component formed by nearest neighbors classified as"
+" fcc or hcp. The column ``winding_axes`` gives the directions in which a "
+"path through adjacent atoms in that component reaches another periodic "
+"image of the starting atom."
+
+#: ../../cu_quench/reproduction.rst:180
+msgid ""
+"``results/cooling_time.png`` は全冷却Jobの3指標、``results/ranges.csv`` "
+"は原子数・冷却時間ごとの最小値と最大値です。 差を出すには同じ原子数の結晶参照も同じフォルダに入れます。 ``N256`` "
+"には6図を作ります。温度履歴・構造断面・加熱とMSD・冷却過程・RDFには既定種を、エンタルピー差と局所構造の散布図には全種を使います。 "
+"``heating.csv`` は1 psごとの体積と実測温度、``motion.csv`` は各保持開始からのMSDです。 "
+"``cooling.csv`` は冷却時の目標温度・実測温度・エンタルピー・体積、``cooling_cna.csv`` "
+"は同じ過程のCNA、``rdf.csv`` は図に使った平均RDFです。 ``summary.csv`` の ``wall_s`` が "
+":numref:`tab-cuquench-runtime` の秒数に対応します。"
+msgstr ""
+"``results/cooling_time.png`` shows the three measures for all cooling "
+"Jobs, and ``results/ranges.csv`` lists their minimum and maximum by atom "
+"count and cooling time. To calculate differences, include the reference "
+"crystal with the same atom count in the same folder. The script generates"
+" six figures in ``N256``. It uses the default seed for the temperature "
+"schedule, structural slices, heating and MSD, cooling, and RDF plots, and"
+" all seeds for the scatter plot of enthalpy difference versus local "
+"structure. ``heating.csv`` gives the volume and measured temperature at 1"
+" ps intervals, and ``motion.csv`` gives the MSD from the start of each "
+"hold. ``cooling.csv`` contains target and measured temperatures, "
+"enthalpy, and volume during cooling, ``cooling_cna.csv`` the CNA results "
+"during cooling, and ``rdf.csv`` the averaged RDF used in the figure. In "
+"``summary.csv`` the ``wall_s`` column gives the times in seconds in "
+":numref:`tab-cuquench-runtime`."
+
+#: ../../cu_quench/reproduction.rst:188
+msgid "照合する値"
+msgstr "Values to Check"
+
+#: ../../cu_quench/reproduction.rst:190
+msgid ""
+":numref:`tab-cuquench-check` は種345678の手元の値です。 "
+"異なる計算機では丸めのわずかな違いが長い軌跡で増幅するため、最終フレームでfcc・hcpと判定される原子数は変わりえます。 "
+"Quloudで計算した結果と比べるときは、結晶参照（256原子）と200 ps冷却（256・2048原子）の3件を使います。 "
+"いずれも画面から作れます。まず結晶の値を確認し、次に同じ冷却時間でセルの大きさを変えた2件の原子あたりの値を比べます。"
+msgstr ""
+":numref:`tab-cuquench-check` gives the values we obtained locally with "
+"seed 345678. Small rounding differences between computers can grow over a"
+" long trajectory, so the final numbers of atoms classified as fcc or hcp "
+"can vary. To compare with Quloud results, use the 256-atom reference "
+"crystal and the 200 ps cooling runs for 256 and 2048 atoms. All three can"
+" be set up in the interface. Check the crystal values first, then compare"
+" the per-atom values for the two cell sizes at the same cooling time."
+
+#: ../../cu_quench/reproduction.rst:195
+msgid "300 Kでの照合例。体積とエンタルピーは最後の10 psの平均、fccとhcpは終了時点"
+msgstr ""
+"Example values to check at 300 K. Volume and enthalpy are averages over "
+"the final 10 ps, and fcc and hcp are counts at the endpoint"
+
+#: ../../cu_quench/reproduction.rst:201
+msgid "体積 (Å³/原子)"
+msgstr "Volume (Å³/atom)"
+
+#: ../../cu_quench/reproduction.rst:202
+msgid "エンタルピー (eV/原子)"
+msgstr "Enthalpy (eV/atom)"
+
+#: ../../cu_quench/reproduction.rst:203
+msgid "fcc"
+msgstr "fcc"
+
+#: ../../cu_quench/reproduction.rst:204
+msgid "hcp"
+msgstr "hcp"
+
+#: ../../cu_quench/reproduction.rst:205
+msgid "256原子の結晶参照"
+msgstr "256-atom reference crystal"
+
+#: ../../cu_quench/reproduction.rst:206
+msgid "11.975"
+msgstr "11.975"
+
+#: ../../cu_quench/reproduction.rst:207
+msgid "−3.4624"
+msgstr "−3.4624"
+
+#: ../../cu_quench/reproduction.rst:208
+msgid "256"
+msgstr "256"
+
+#: ../../cu_quench/reproduction.rst:210
+msgid "256原子の200 ps冷却"
+msgstr "256 atoms, 200 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:211
+msgid "12.157"
+msgstr "12.157"
+
+#: ../../cu_quench/reproduction.rst:212
+msgid "−3.4129"
+msgstr "−3.4129"
+
+#: ../../cu_quench/reproduction.rst:213
+msgid "46"
+msgstr "46"
+
+#: ../../cu_quench/reproduction.rst:214
+msgid "78"
+msgstr "78"
+
+#: ../../cu_quench/reproduction.rst:215
+msgid "2048原子の200 ps冷却"
+msgstr "2048 atoms, 200 ps cooling"
+
+#: ../../cu_quench/reproduction.rst:216
+msgid "12.096"
+msgstr "12.096"
+
+#: ../../cu_quench/reproduction.rst:217
+msgid "−3.4323"
+msgstr "−3.4323"
+
+#: ../../cu_quench/reproduction.rst:218
+msgid "1457"
+msgstr "1457"
+
+#: ../../cu_quench/reproduction.rst:219
+msgid "137"
+msgstr "137"
+
+#: ../../cu_quench/reproduction.rst:221
+msgid ""
+"固定した近接距離での分類には、熱振動の影響が入ります。スクリプトは3.00 Åと3.20 Åでも最終フレームを再判定します。 "
+"例えば256原子・種22222の200 ps冷却では、fcc＋hcpが3.00、3.10、3.20 Åの順で195、178、75原子です。 "
+"同じ種の10 ps冷却では21、20、15原子です。冷却条件による差が見えても、百分率は判定距離とともに示す必要があります。"
+msgstr ""
+"Thermal vibrations affect classifications that use a fixed neighbor "
+"cutoff. The script also reclassifies the final frame at 3.00 Å and 3.20 "
+"Å. For example, for 256 atoms with seed 22222 after 200 ps cooling, the "
+"fcc+hcp counts are 195, 178, and 75 at 3.00, 3.10, and 3.20 Å, "
+"respectively. After 10 ps cooling with the same seed, the counts are 21, "
+"20, and 15. Even when a difference between cooling conditions is visible,"
+" report the cutoff along with each percentage."
+

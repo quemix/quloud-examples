@@ -29,7 +29,7 @@ EAMは2026年11月に手元のDockerで、Quloud v7.0.2のモデラーと入力�
    5e374260448eea5c26de59432d75e702c1778cc6999d2527a789e5387ce9dc9e
 
 「ファイルアップロード」で慣用胞のCIFをMaterialとして登録し、「ジョブ作成」で計算ソフトをLAMMPS、計算機能を「構造最適化」にします。
-:numref:`tab-cus-job` のバルクの値で登録し、「実行」の詳細設定でMPIプロセス数を1にします。
+:numref:`tab-cus-job` のバルクの値で登録し、「Run Job」→「詳細設定を開く」でMPIプロセス数を1にしてから「実行」を選びます。
 登録と実行の操作はマニュアルの\ `原子構造の登録 <https://manual.quloud-platform.quemix.com/source/jobs_and_models_atom.html>`__\ 、\ `計算 Job の登録 <https://manual.quloud-platform.quemix.com/source/calculation.html>`__\ 、\ `Job の実行 <https://manual.quloud-platform.quemix.com/source/runjob.html>`__\ を参照してください。
 
 .. list-table:: LAMMPS「構造最適化」の入力。記載のない項目は既定値。
@@ -120,13 +120,13 @@ EAMの層数・真空・格子の比較
 真空の比較にはスラブサイズを8に固定し、真空サイズ2、6、8の3件を各面に追加します。真空サイズ4の計算を両方で使います。
 
 白抜き四角には、最適化する前の慣用胞（3.57743067 Å）をモデラーで開き、真空サイズ4、スラブサイズ2、4、6、8、12のスラブを各面で作ります。
-スラブの最適化とバルク参照の値は丸印と同じです。これでバルク1件と各面17件、計52件になります。
+スラブの最適化条件とバルク参照のエネルギーは丸印と同じです。これでバルク1件と各面17件、計52件になります。
 
 QEのバルクとスラブ
 ==================
 
 :download:`QEのバルクCIF <structures/QE_bulk.cif>` を「ファイルアップロード」で登録します。1原子のfcc原始胞です。
-計算ソフトQuantum ESPRESSOの「格子最適化」で、 :numref:`tab-cus-qe-job` のバルク欄を設定します。Cuの擬ポテンシャルは一覧から ``Cu.pbe-dn-kjpaw_psl.1.0.0.UPF`` を選んでください。
+計算ソフトQuantum ESPRESSOの「格子定数最適化」で、 :numref:`tab-cus-qe-job` のバルク欄を設定します。Cuの擬ポテンシャルは一覧から ``Cu.pbe-dn-kjpaw_psl.1.0.0.UPF`` を選んでください。
 最適化後の慣用格子定数は3.629867 Åです。参照エネルギーには、セルが決まった後の最後のSCFで得た −213.09682456 Ry/原子を使います。
 
 .. list-table:: Quantum ESPRESSOの画面入力。スラブは8層・真空15 Åの標準条件。
@@ -140,7 +140,7 @@ QEのバルクとスラブ
      - バルク
      - スラブ
    * - 計算機能
-     - 格子最適化
+     - 格子定数最適化
      - 構造最適化
    * - スピン／荷電状態／交換相関汎関数
      - 非磁性／0／GGA-PBE
@@ -228,7 +228,7 @@ CHGNetは ``lammps-chgnet-local`` の1プロセス・1スレッドで計算し�
      - バルク
      - スラブ
    * - 計算機能
-     - 格子最適化
+     - 格子定数最適化
      - 構造最適化
    * - Pretrained-model プロバイダー／モデル名
      - SevenNet／7net-mf-ompa、またはfairchem／uma-s-1p1

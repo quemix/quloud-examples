@@ -1,0 +1,757 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_quench/quench.rst:2
+msgid "銅を溶かして急冷すると、どんな構造になるか"
+msgstr "What Structure Forms When Cu Is Melted and Quenched?"
+
+#: ../../cu_quench/quench.rst:4
+msgid ""
+"銅の結晶では、原子の位置に規則性があります。いったん溶かすと原子は互いの位置を入れ替えます。 "
+"その液体を冷やしたとき、原子が結晶の並び方を取り戻すには、どれくらいの時間が要るでしょうか。 "
+"初速度を変えて銅を溶かし、それぞれの液体を出発点に、10・50・200・1000 psかけて300 Kまで冷やしてみます。 "
+"冷却時間を順に延ばすたびに、どの試行でも結晶に似た配列が増えるでしょうか。"
+msgstr ""
+"Atoms occupy ordered positions in a copper crystal. Once it melts, the "
+"atoms exchange places. When the liquid cools, how long does it take the "
+"atoms to recover a crystalline arrangement? We melt copper using "
+"different initial velocities, then cool each resulting liquid to 300 K "
+"over 10, 50, 200, or 1000 ps. Does each successive increase in cooling "
+"time produce more crystal-like order in every trial?"
+
+#: ../../cu_quench/quench.rst:10
+msgid "計算する銅の結晶と温度条件"
+msgstr "Copper Crystal and Temperature Schedule"
+
+#: ../../cu_quench/quench.rst:12
+msgid ""
+"出発点は面心立方（fcc）構造の銅です。立方体の頂点と面の中心に原子を置いた単位胞を、各方向に4個ずつ並べます。 出発構造と温度の変え方を "
+":numref:`fig-cuquench-protocol` "
+"に示します。この周期セルの中の256原子を、銅用の埋め込み原子法（EAM）ポテンシャル [1]_ [2]_ を使った分子動力学で追跡します。 "
+":numref:`tab-cuquench-protocol` の各過程で、圧力の目標を0 "
+"barにして、セルの一辺が自由に伸び縮みできるようにします。 "
+"初速度を決める乱数の種を4通り用意し、種ごとに加熱と液体の保持までを共通にして、冷却時間だけを変えます。 "
+"セルの大きさによる違いを調べるため、各辺を2倍にした2048原子でも、一つの種で10・50・200 ps冷却を行います。 "
+"どちらのセルにも、加熱せずに300 Kで保持した結晶を比較用に用意します。"
+msgstr ""
+"We start with face-centered cubic (fcc) copper. We place atoms at the "
+"corners and face centers of a cubic unit cell and repeat it four times in"
+" each direction. :numref:`fig-cuquench-protocol` shows the initial "
+"structure and the temperature schedule. We track the 256 atoms in this "
+"periodic cell by molecular dynamics using an embedded-atom method (EAM) "
+"potential for copper [1]_ [2]_. At every stage in :numref:`tab-cuquench-"
+"protocol` the target pressure is 0 bar, allowing the cube edge to expand "
+"or contract freely. We use four random seeds for the initial velocities. "
+"For each seed the heating and liquid hold are identical across runs, and "
+"only the cooling time changes. To test the effect of cell size, we double"
+" each edge and run 2048 atoms with one seed and cooling times of 10, 50, "
+"and 200 ps. For each cell size we also hold an unheated crystal at 300 K "
+"as a reference."
+
+#: ../../cu_quench/quench.rst:19
+msgid "周期的なfcc銅256原子と、高温保持後に四通りの速さで冷却する温度履歴。"
+msgstr ""
+"Periodic 256-atom fcc copper cell and temperature schedule with four "
+"cooling rates after the high-temperature hold."
+
+#: ../../cu_quench/quench.rst:23
+msgid ""
+"左上はfcc銅256原子の出発構造で、枠は一辺14.31 Åの周期セルです。下段は加熱開始からの目標温度、右上はその初めの部分の拡大図です。 "
+"灰色の線は共通の加熱と保持を示します。50 psからは10・50・200・1000 psの各条件で一定の速さで冷やし、300 Kで20 "
+"ps保持します。"
+msgstr ""
+"The upper left shows the initial 256-atom fcc copper structure. The frame"
+" is a periodic cell with an edge length of 14.31 Å. The lower panel shows"
+" the target temperature from the start of heating, and the upper right "
+"enlarges the early part. Gray lines denote the common heating and holding"
+" stages. Starting at 50 ps, each run cools at a constant rate over 10, "
+"50, 200, or 1000 ps, then holds at 300 K for 20 ps."
+
+#: ../../cu_quench/quench.rst:26
+msgid "計算の温度履歴。1 psは1兆分の1秒"
+msgstr "Simulation temperature schedule. One ps is one trillionth of a second"
+
+#: ../../cu_quench/quench.rst:31
+msgid "過程"
+msgstr "Stage"
+
+#: ../../cu_quench/quench.rst:32
+msgid "目標温度"
+msgstr "Target temperature"
+
+#: ../../cu_quench/quench.rst:33
+msgid "時間"
+msgstr "Duration"
+
+#: ../../cu_quench/quench.rst:34
+msgid "結晶を加熱"
+msgstr "Heat crystal"
+
+#: ../../cu_quench/quench.rst:35
+msgid "300 → 2000 K"
+msgstr "300 → 2000 K"
+
+#: ../../cu_quench/quench.rst:36 ../../cu_quench/quench.rst:45
+#: ../../cu_quench/quench.rst:48
+msgid "20 ps"
+msgstr "20 ps"
+
+#: ../../cu_quench/quench.rst:37
+msgid "液体を保持"
+msgstr "Hold liquid"
+
+#: ../../cu_quench/quench.rst:38
+msgid "2000 K"
+msgstr "2000 K"
+
+#: ../../cu_quench/quench.rst:39
+msgid "30 ps"
+msgstr "30 ps"
+
+#: ../../cu_quench/quench.rst:40
+msgid "冷却"
+msgstr "Cool"
+
+#: ../../cu_quench/quench.rst:41
+msgid "2000 → 300 K"
+msgstr "2000 → 300 K"
+
+#: ../../cu_quench/quench.rst:42
+msgid "10・50・200・1000 ps（2048原子は200 psまで）"
+msgstr "10, 50, 200, or 1000 ps (up to 200 ps for 2048 atoms)"
+
+#: ../../cu_quench/quench.rst:43
+msgid "冷却後の保持"
+msgstr "Hold after cooling"
+
+#: ../../cu_quench/quench.rst:44 ../../cu_quench/quench.rst:47
+msgid "300 K"
+msgstr "300 K"
+
+#: ../../cu_quench/quench.rst:46
+msgid "比較用の結晶（別計算）"
+msgstr "Reference crystal (separate run)"
+
+#: ../../cu_quench/quench.rst:51
+msgid "融解に伴う体積と原子の移動"
+msgstr "Volume and Atomic Motion During Melting"
+
+#: ../../cu_quench/quench.rst:53
+msgid ""
+":numref:`fig-cuquench-melting` の左で、結晶を加熱したときの原子あたりの体積を見てみましょう。 17〜18 "
+"psの平均は13.33 Å³ですが、19〜20 psには14.19 Å³に増えます。 この二つの区間での実測温度の平均は1783 Kと1952 "
+"Kです。 体積が増えた状態で原子は自由に移動できるでしょうか。各原子が保持開始時から動いた距離を二乗し、全原子で平均した \\ `平均二乗変位 "
+"<https://technical-notes.quemix.com/md/diffusion.html#mean-squared-"
+"displacement>`__\\ を同じ図の右に示します。 2000 Kでは30 psで155 "
+"Å²に達しました。平均二乗変位の平方根にすると約12 Åで、最近接原子間の距離（約2.6 Å）の数倍を移動しています。 10 "
+"psで冷やした後の300 K保持では20 ps後でも0.45 "
+"Å²です。体積の増加と、保持中も続く原子の移動の両方から、高温側を液体と判断できます。"
+msgstr ""
+"Consider the volume per atom during heating in the left panel of :numref"
+":`fig-cuquench-melting`. Its average rises from 13.33 Å³ at 17–18 ps to "
+"14.19 Å³ at 19–20 ps. The mean measured temperatures in these intervals "
+"are 1783 K and 1952 K, respectively. Can atoms move freely in the "
+"expanded state? The right panel shows the \\ `mean squared displacement "
+"<https://technical-notes.quemix.com/md/diffusion.html#mean-squared-"
+"displacement>`__\\ , the squared displacement of each atom from its "
+"position at the start of the hold, averaged over all atoms. At 2000 K it "
+"reached 155 Å² in 30 ps. Its square root is about 12 Å, several times the"
+" nearest-neighbor distance (about 2.6 Å). During the 300 K hold after 10 "
+"ps of cooling, the mean squared displacement was only 0.45 Å² even after "
+"20 ps. Both the increase in volume and the sustained atomic motion during"
+" the hold identify the high-temperature state as a liquid."
+
+#: ../../cu_quench/quench.rst:61
+msgid "加熱終盤で原子体積が跳び、2000 K保持で平均二乗変位が時間とともに増える。"
+msgstr ""
+"The volume per atom jumps near the end of heating, and the mean squared "
+"displacement increases with time during the 2000 K hold."
+
+#: ../../cu_quench/quench.rst:65
+msgid ""
+"256原子、種345678の10 ps冷却。左は原子あたりの体積の1 ps平均で、点線は2000 K保持の開始です。 右は2000 "
+"K保持と冷却後の300 K保持における全原子の平均二乗変位（MSD）です。各保持の開始を0 psとします。"
+msgstr ""
+"The 256-atom run with seed 345678 and a cooling time of 10 ps. The left "
+"panel shows volume per atom averaged over 1 ps. The dotted line marks the"
+" start of the 2000 K hold. The right panel shows the mean squared "
+"displacement (MSD) over all atoms during the 2000 K hold and the post-"
+"cooling hold at 300 K. Time is measured from 0 ps at the start of each "
+"hold."
+
+#: ../../cu_quench/quench.rst:68
+msgid ""
+"同じEAMに対し、NISTは固体と液体を初めから接触させ、両方が残る条件から融点を1323.26 ± 1.46 K（標準誤差）と求めています "
+"[2]_。 実物の銅の固液平衡には、1気圧での凝固の定点1357.77 Kがあります [3]_。 ここでの加熱速度は85 "
+"K/psで、出発時の結晶には自由表面も固液界面もありません。 "
+"液体の領域が生まれるまで結晶が過熱しうる条件です。今回の体積の跳びは、この加熱履歴で融解を観測した温度域を示します。"
+msgstr ""
+"For the same EAM, NIST started with solid and liquid in contact and found"
+" a melting temperature of 1323.26 ± 1.46 K (standard error) from the "
+"conditions under which both phases persisted [2]_. For real copper, "
+"solid–liquid equilibrium at one atmosphere is given by the freezing point"
+" of copper, a defining fixed point at 1357.77 K [3]_. Our heating rate "
+"was 85 K/ps, and the initial crystal had neither a free surface nor a "
+"solid–liquid interface. These conditions allow superheating before a "
+"liquid region forms. The volume jump identifies the temperature range in "
+"which we observed melting on this heating schedule."
+
+#: ../../cu_quench/quench.rst:74
+msgid "冷却中のエンタルピーと局所構造"
+msgstr "Enthalpy and Local Structure During Cooling"
+
+#: ../../cu_quench/quench.rst:76
+#, python-brace-format
+msgid ""
+"液体を2000 Kから300 Kまで線形に冷やすと、10 psの場合の冷却速度は :math:`1.7\\times10^{14}` K/s、 "
+"50・200・1000 psでは順に "
+":math:`3.4\\times10^{13}`、:math:`8.5\\times10^{12}`、:math:`1.7\\times10^{12}`"
+" K/sです。 :numref:`fig-cuquench-cooling` で、系のエンタルピー :math:`H=E+pV` "
+"と、結晶に似た配列を取り戻した原子の割合を比べます。 ここで :math:`E` は運動エネルギーを含む全エネルギー、:math:`p` "
+"は各時刻の内圧、:math:`V` はセル全体の体積です。"
+msgstr ""
+"Cooling linearly from 2000 K to 300 K in 10 ps gives a cooling rate of "
+":math:`1.7\\times10^{14}` K/s. For 50, 200, and 1000 ps, the rates are "
+":math:`3.4\\times10^{13}`, :math:`8.5\\times10^{12}`, and "
+":math:`1.7\\times10^{12}` K/s, respectively. :numref:`fig-cuquench-"
+"cooling` compares the system enthalpy :math:`H=E+pV` with the fraction of"
+" atoms that recover a crystal-like arrangement. Here :math:`E` is the "
+"total energy including kinetic energy, :math:`p` is the instantaneous "
+"internal pressure, and :math:`V` is the volume of the entire cell."
+
+#: ../../cu_quench/quench.rst:81
+msgid ""
+"局所構造の判定には共通近接原子解析（CNA）を用います。300 Kで保持した256原子のfcc結晶の平均体積から、最近接距離は2.57 "
+"Å、第2近接距離は3.63 Åと求まります。 近接原子を選ぶ判定距離は、その中点の3.10 "
+"Åとしました。これはLAMMPSがfcc結晶に勧める格子定数の約0.854倍に当たります [4]_。 "
+"この距離を使って、隣り合う2原子が共有する近接原子の数と、その間のつながり方を調べます。 "
+"fccと六方最密（hcp）構造はどちらも最近接原子が12個ありますが、原子面の積み重なり方が違うため、このつながり方で区別できます。 "
+"どちらかに該当する原子の割合を「fcc＋hcp」とします。高温では熱振動によって隣接関係が変わりやすいので、割合の比較は主に300 Kで行います。"
+msgstr ""
+"We use common neighbor analysis (CNA) to classify local structure. The "
+"mean volume of the 256-atom fcc crystal held at 300 K gives nearest- and "
+"second-neighbor distances of 2.57 Å and 3.63 Å. We chose their midpoint, "
+"3.10 Å, as the neighbor cutoff. This corresponds to about 0.854 times the"
+" lattice constant, as recommended by LAMMPS for fcc crystals [4]_. With "
+"this cutoff, we examine how many neighbors two adjacent atoms share and "
+"how those neighbors connect to one another. Both fcc and hexagonal close-"
+"packed (hcp) structures have 12 nearest neighbors, but their atomic "
+"planes stack differently, allowing CNA to distinguish them by "
+"connectivity. We call the fraction of atoms in either class “fcc+hcp”. "
+"Thermal vibrations can readily change neighbor relationships at high "
+"temperature, so we compare fractions mainly at 300 K."
+
+#: ../../cu_quench/quench.rst:87
+msgid "200 ps冷却では設定温度約740〜640 Kで最密配列の原子の割合が上がる。"
+msgstr ""
+"During 200 ps cooling, the fraction of atoms in close-packed environments"
+" rises as the target temperature falls from about 740 to 640 K."
+
+#: ../../cu_quench/quench.rst:91
+msgid ""
+"256原子、種345678の銅を4通りの速さで冷やしたときの変化です。横軸は熱浴の目標温度で、冷却は左から右に進みます。 上は85 "
+"K幅で平均した原子あたりのエンタルピー、下はCNAでfccまたはhcpと判定した原子の割合です。 配置の間隔は冷却時間10・50・200・1000"
+" psの順に1・1・4・20 psです。"
+msgstr ""
+"Cooling 256 copper atoms at four rates with seed 345678. The horizontal "
+"axis gives the target temperature of the heat bath, with cooling "
+"proceeding from left to right. The upper panel shows enthalpy per atom "
+"averaged in 85 K bins. The lower panel shows the fraction of atoms "
+"classified as fcc or hcp by CNA. The intervals between configurations are"
+" 1, 1, 4, and 20 ps for cooling times of 10, 50, 200, and 1000 ps, "
+"respectively."
+
+#: ../../cu_quench/quench.rst:95
+msgid ""
+"200 ps冷却では、設定温度約740 Kから640 Kの間に、fcc＋hcpの原子が9個から109個へ増えます。 この付近で10 "
+"ps冷却に比べてエンタルピーも低くなり、結晶に似た配列が増える過程を捉えています。 1000 ps冷却では、すでに810 "
+"Kで53個の原子がfccまたはhcpに該当し、エンタルピーも短い冷却より低くなっています。 10・50 "
+"ps冷却では、この種でこれほどの配列の成長は見えません。"
+msgstr ""
+"During 200 ps cooling, the fcc+hcp count rose from 9 to 109 as the target"
+" temperature fell from about 740 K to 640 K. Around this interval the "
+"enthalpy also fell below that of the 10 ps run; together, these changes "
+"capture the growth of crystal-like order. During 1000 ps cooling, 53 "
+"atoms already qualified as fcc or hcp at 810 K, and the enthalpy was "
+"lower than for shorter cooling times. The 10 and 50 ps runs showed no "
+"comparable growth for this seed."
+
+#: ../../cu_quench/quench.rst:101
+msgid "300 Kでの原子配列"
+msgstr "300 K Atomic Arrangements"
+
+#: ../../cu_quench/quench.rst:103
+msgid ""
+":numref:`fig-cuquench-sections` は、加熱していない300 Kの結晶と、10 psと200 "
+"psの冷却後の配置から同じ厚さの層を切り出したものです。 10 ps冷却では結晶に見られる原子の列が崩れています。200 "
+"ps冷却では、fccに加えてhcpの局所配列を持つ領域も現れます。 セル全体で数えると、10 ps冷却ではfccもhcpも0個、200 "
+"ps冷却ではfccが46個、hcpが78個でした。 "
+"hcpという局所判定は、最密面の積層順序が変わった場所でも生じます。この数だけでは独立したhcp相の量や結晶粒の数は決まりません。"
+msgstr ""
+":numref:`fig-cuquench-sections` shows slices of equal thickness from the "
+"unheated 300 K crystal and the configurations after 10 and 200 ps of "
+"cooling. After 10 ps the rows of atoms visible in the crystal have broken"
+" up. After 200 ps, regions with local hcp order appear along with fcc "
+"regions. Over the entire cell, the 10 ps run had zero fcc and zero hcp "
+"atoms. The 200 ps run had 46 fcc and 78 hcp atoms. A local hcp "
+"classification can also occur where the stacking sequence of close-packed"
+" planes changes. These counts alone determine neither the amount of a "
+"distinct hcp phase nor the number of crystal grains."
+
+#: ../../cu_quench/quench.rst:108
+msgid "断面内の原子を、fccは青、hcpは橙、それ以外は灰色で示す。"
+msgstr ""
+"Atoms in the slice are blue for fcc, orange for hcp, and gray for all "
+"other environments."
+
+#: ../../cu_quench/quench.rst:112
+msgid ""
+"256原子、300 K保持終了時のセル中央から厚さ4 Åの層を取り、xy面に投影しました。 左から加熱しない結晶、10 ps冷却、200 "
+"ps冷却です。青がfcc、橙がhcp、灰色がそれ以外です。種は345678です。"
+msgstr ""
+"For 256 atoms at the end of the 300 K hold, we took a 4 Å thick slice "
+"through the cell center and projected it onto the xy plane. From left to "
+"right are the unheated crystal and the 10 and 200 ps cooling runs. Blue "
+"denotes fcc, orange hcp, and gray all other environments. The seed is "
+"345678."
+
+#: ../../cu_quench/quench.rst:115
+msgid ""
+"原子間の距離にも違いが残ります。\\ `動径分布関数 <https://technical-"
+"notes.quemix.com/md/rdf.html#radial-distribution-function>`__\\ は、 "
+"ある原子から距離 :math:`r` の位置に別の原子がいる頻度を、同じ密度で一様に分布した場合と比べた量です。 :numref:`fig-"
+"cuquench-rdf` では、どの冷却時間でも、結晶と同じく約2.5 Åに最近接のピークが残っています。 結晶で目立つ約3.6 "
+"Åのピークは、10・50 ps冷却ではほぼ消え、200 ps冷却では再び現れます。"
+msgstr ""
+"Differences also persist in the interatomic distances. The \\ `radial "
+"distribution function <https://technical-notes.quemix.com/md/rdf.html"
+"#radial-distribution-function>`__\\  (RDF) measures how frequently "
+"another atom occurs at distance :math:`r` from a given atom relative to a"
+" uniform distribution at the same density. In :numref:`fig-cuquench-rdf` "
+"the nearest-neighbor peak around 2.5 Å persists for every cooling time, "
+"as in the crystal. The pronounced crystal peak near 3.6 Å nearly "
+"disappears after 10 or 50 ps of cooling and reappears after 200 ps."
+
+#: ../../cu_quench/quench.rst:120
+msgid ""
+"種345678では、約3.6 Åのピークは200 ps冷却の方が1000 ps冷却より明瞭です。一方、最終配置のfcc＋hcpは200 "
+"psで48.4%、1000 psで52.3%と、1000 psの方が高くなります。 動径分布関数と同じ最後の10 "
+"psについて、元の軌跡に保存した各配置でfcc＋hcpを求めて平均すると、両条件の割合はほぼ同じです。 "
+"最終配置1枚での差（48.4%と52.3%）は、保持中の配置ごとのゆらぎの範囲に収まります。 "
+"CNAは各原子のまわりのつながり方を分類し、動径分布関数は局所構造の種類によらず原子対が各距離に現れる頻度を表すので、二つの順位は一致するとは限りません。"
+msgstr ""
+"For seed 345678, the peak near 3.6 Å is clearer after 200 ps of cooling "
+"than after 1000 ps. By contrast, the final fcc+hcp fraction is higher at "
+"1000 ps, 52.3% versus 48.4% at 200 ps. If we average the fcc+hcp fraction"
+" over all configurations saved in the original trajectory during the same"
+" final 10 ps used for the radial distribution function, the two runs give"
+" nearly the same fraction. The difference between the individual final "
+"configurations (48.4% and 52.3%) lies within the fluctuations among "
+"configurations during the hold. Because CNA classifies neighbor "
+"connectivity around each atom, whereas the radial distribution function "
+"measures the frequency of atom pairs at each distance regardless of local"
+" structure, the two measures do not necessarily rank the runs in the same"
+" order."
+
+#: ../../cu_quench/quench.rst:125
+msgid "結晶にある3.6 Å付近のピークは10 ps冷却でほぼ消え、200 ps冷却で一部戻る。"
+msgstr ""
+"The crystal peak near 3.6 Å nearly vanishes after 10 ps of cooling and "
+"partially returns after 200 ps."
+
+#: ../../cu_quench/quench.rst:130
+msgid "加熱しない結晶と4通りの冷却後のCu–Cu動径分布関数。256原子、種345678で、いずれも300 K保持の最後の10 psを平均しました。"
+msgstr ""
+"Cu–Cu radial distribution functions for the unheated crystal and the four"
+" cooling times. Each curve is an average over the final 10 ps of the 300 "
+"K hold for 256 atoms with seed 345678."
+
+#: ../../cu_quench/quench.rst:133
+msgid "冷却時間と初速度による違い"
+msgstr "Effects of Cooling Time and Initial Velocities"
+
+#: ../../cu_quench/quench.rst:135
+msgid ""
+":numref:`fig-cuquench-time` の塗りつぶした点は、256原子を同じ温度まで冷やした16回の結果です。 上段は300 "
+"K保持の最終配置でのfcc＋hcpの割合です。中段と下段では保持の最後の10 psで平均を取り、 "
+"加熱しない同じ大きさの結晶からのずれを示します。エンタルピー差は原子あたりの差、体積差は結晶の体積に対する増加率です。 256原子の基準は "
+"−3.4624 eV/原子、11.975 Å³/原子です。"
+msgstr ""
+"The filled symbols in :numref:`fig-cuquench-time` show 16 runs in which "
+"256 atoms cooled to the same temperature. The top panel shows the fcc+hcp"
+" fraction in the final configuration of the 300 K hold. The middle and "
+"bottom panels show deviations from the unheated crystal of the same size,"
+" averaged over the final 10 ps of the hold. The enthalpy difference is "
+"per atom. The volume difference is the percentage increase relative to "
+"the crystal volume. For 256 atoms the reference values are −3.4624 "
+"eV/atom and 11.975 Å³/atom."
+
+#: ../../cu_quench/quench.rst:140
+msgid ""
+"256原子のfcc＋hcpの割合は200 psで48〜88%、1000 psで29〜100%に広がる。2048原子でも10 psより200 "
+"psで割合が高い。"
+msgstr ""
+"For 256 atoms, the fcc+hcp fraction spans 48–88% at 200 ps and 29–100% at"
+" 1000 ps. For 2048 atoms the fraction is also higher at 200 ps than at 10"
+" ps."
+
+#: ../../cu_quench/quench.rst:144
+msgid ""
+"2000 Kから300 Kまでの冷却時間と、300 K保持後の銅の構造・熱力学量。上から最終配置のfcc＋hcpの割合（CNA、3.10 Å）、 "
+"同じ原子数の結晶とのエンタルピー差、体積差です。後二者は最後の10 "
+"psの平均です。256原子の4種を塗りつぶした記号の形と濃淡で区別し、2048原子の種345678を白抜きの菱形で示します。 "
+"横軸は対数目盛で、重なる点を見分けるため各条件の点を目盛の左右に少しずらしています。"
+msgstr ""
+"Cooling time from 2000 K to 300 K and the resulting structural and "
+"thermodynamic properties of copper after the 300 K hold. From top to "
+"bottom are the final fcc+hcp fraction (CNA, 3.10 Å), the enthalpy "
+"difference from the crystal with the same number of atoms, and the volume"
+" difference from that crystal. The latter two are averages over the final"
+" 10 ps. Filled symbols of different shapes and shades distinguish the "
+"four seeds for 256 atoms. Open diamonds denote the 2048-atom runs with "
+"seed 345678. The horizontal scale is logarithmic. Points are offset "
+"slightly on either side of the ticks to distinguish overlapping results."
+
+#: ../../cu_quench/quench.rst:148
+msgid ""
+":numref:`tab-cuquench-ranges` に256原子の4種で得た値の幅をまとめます。10 psと50 "
+"psでは三つの指標すべてで範囲が重なります。 ところが200 psでは、4種のうち最も低いfcc＋hcpの割合（48.4%）でも、50 "
+"psの最大（16.8%）を上回ります。 エンタルピー差と体積差も、200 psでは4種すべてで10・50 psのどの試行よりも小さくなりました。"
+msgstr ""
+":numref:`tab-cuquench-ranges` summarizes the ranges for the four seeds "
+"with 256 atoms. For 10 and 50 ps the ranges overlap for all three "
+"measures. At 200 ps, however, even the lowest fcc+hcp fraction (48.4%) "
+"exceeds the highest at 50 ps (16.8%). For all four seeds at 200 ps, the "
+"enthalpy and volume differences were also smaller than in any 10 or 50 ps"
+" trial."
+
+#: ../../cu_quench/quench.rst:152
+msgid ""
+"256原子の銅を300 Kまで冷やしたときの4種の最小〜最大。fcc＋hcpは最終配置での割合（判定距離3.10 "
+"Å）、ΔHとΔVは保持の最後の10 psで平均した結晶との差"
+msgstr ""
+"Ranges over four seeds for 256 copper atoms cooled to 300 K. The fcc+hcp "
+"fraction is for the final configuration (cutoff 3.10 Å). ΔH and ΔV are "
+"differences from the reference crystal averaged over the final 10 ps of "
+"the hold"
+
+#: ../../cu_quench/quench.rst:157
+msgid "冷却時間"
+msgstr "Cooling time"
+
+#: ../../cu_quench/quench.rst:158
+msgid "fcc＋hcp (%)"
+msgstr "fcc+hcp (%)"
+
+#: ../../cu_quench/quench.rst:159
+msgid "ΔH (meV/原子)"
+msgstr "ΔH (meV/atom)"
+
+#: ../../cu_quench/quench.rst:160
+msgid "ΔV (%)"
+msgstr "ΔV (%)"
+
+#: ../../cu_quench/quench.rst:161
+msgid "10 ps"
+msgstr "10 ps"
+
+#: ../../cu_quench/quench.rst:162
+msgid "0〜7.8"
+msgstr "0–7.8"
+
+#: ../../cu_quench/quench.rst:163
+msgid "79.5〜88.3"
+msgstr "79.5–88.3"
+
+#: ../../cu_quench/quench.rst:164
+msgid "2.53〜2.89"
+msgstr "2.53–2.89"
+
+#: ../../cu_quench/quench.rst:165
+msgid "50 ps"
+msgstr "50 ps"
+
+#: ../../cu_quench/quench.rst:166
+msgid "0〜16.8"
+msgstr "0–16.8"
+
+#: ../../cu_quench/quench.rst:167
+msgid "60.0〜86.0"
+msgstr "60.0–86.0"
+
+#: ../../cu_quench/quench.rst:168
+msgid "1.59〜2.82"
+msgstr "1.59–2.82"
+
+#: ../../cu_quench/quench.rst:169
+msgid "200 ps"
+msgstr "200 ps"
+
+#: ../../cu_quench/quench.rst:170
+msgid "48.4〜87.5"
+msgstr "48.4–87.5"
+
+#: ../../cu_quench/quench.rst:171
+msgid "29.3〜49.5"
+msgstr "29.3–49.5"
+
+#: ../../cu_quench/quench.rst:172
+msgid "0.56〜1.52"
+msgstr "0.56–1.52"
+
+#: ../../cu_quench/quench.rst:173
+msgid "1000 ps"
+msgstr "1000 ps"
+
+#: ../../cu_quench/quench.rst:174
+msgid "28.5〜100"
+msgstr "28.5–100"
+
+#: ../../cu_quench/quench.rst:175
+msgid "5.9〜52.0"
+msgstr "5.9–52.0"
+
+#: ../../cu_quench/quench.rst:176
+msgid "0.01〜1.45"
+msgstr "0.01–1.45"
+
+#: ../../cu_quench/quench.rst:178
+msgid ""
+"1000 psまで延ばすと、最密配列が全原子に及んだ試行もあれば、28.5%にとどまった試行もあります。 200 psから1000 "
+"psで割合が増えたのは2種、減ったのも2種です。例えば種22222では69.5%から28.5%へ減り、種33333では48.8%から100%へ増えました。"
+" 後者の最終配置はfccとhcpが128原子ずつで、すべての原子がどちらかの最密配列を取りました。"
+msgstr ""
+"Extending the cooling time to 1000 ps produced close-packed environments "
+"for every atom in one trial but for only 28.5% of atoms in another. From "
+"200 to 1000 ps the fraction rose for two seeds and fell for two. For "
+"example, it fell from 69.5% to 28.5% for seed 22222 and rose from 48.8% "
+"to 100% for seed 33333. The latter final configuration contained 128 fcc "
+"and 128 hcp atoms, with every atom in one of the two close-packed "
+"environments."
+
+#: ../../cu_quench/quench.rst:182
+msgid ""
+"判定距離を変えると、例えば種22222の200 ps冷却でfcc＋hcpに数えた原子は、3.00 Åで195個、3.20 Åで75個です。 "
+"どちらの距離でも200 psの4種の割合は50 psの最大を上回り、200 psから1000 psでは同じ2種で割合が増え、残る2種で減りました。"
+" ただし、3.20 Åで見ると、種345678の増加は108個から110個にとどまります。"
+msgstr ""
+"Changing the cutoff changes the count. For example, in the 200 ps run "
+"with seed 22222, CNA counted 195 fcc+hcp atoms at 3.00 Å and 75 at 3.20 "
+"Å. At either cutoff the 200 ps fractions for all four seeds exceeded the "
+"maximum at 50 ps. From 200 to 1000 ps the fractions rose for the same two"
+" seeds and fell for the other two. At 3.20 Å, however, the increase for "
+"seed 345678 was only from 108 to 110 atoms."
+
+#: ../../cu_quench/quench.rst:186
+msgid ""
+":numref:`fig-cuquench-seeds` "
+"で同じ16回のエンタルピー差をfcc＋hcpの割合に対して描くと、最密配列が多いほど差が小さい傾向が見えます。 ただし種345678の10 "
+"psと50 psでは、最終配置のfcc＋hcpはともに0%でも、差は88.3と65.2 meV/原子です。 "
+"最終配置の局所判定が同じでも、保持中の平均エンタルピーには違いが残ります。"
+msgstr ""
+"Plotting the enthalpy difference against the fcc+hcp fraction for the "
+"same 16 runs in :numref:`fig-cuquench-seeds` shows that the difference "
+"tends to decrease as the close-packed fraction increases. For seed "
+"345678, however, the final fcc+hcp fraction was 0% at both 10 and 50 ps, "
+"yet the enthalpy differences were 88.3 and 65.2 meV/atom. Even when CNA "
+"gives the same result for the final configurations, the mean enthalpy "
+"during the hold still differs."
+
+#: ../../cu_quench/quench.rst:190
+msgid "256原子の冷却後は、最密配列が多い試行ほど結晶とのエンタルピー差が小さい傾向がある。"
+msgstr ""
+"After cooling 256 atoms, runs with more close-packed environments tend to"
+" have smaller enthalpy differences from the crystal."
+
+#: ../../cu_quench/quench.rst:195
+msgid ""
+"256原子の最終配置でのfcc＋hcpの割合と、300 K保持の最後の10 psで平均した結晶とのエンタルピー差。 "
+"丸は冷却時間ごとに色分けした4種の試行、四角は加熱しないfcc結晶です。"
+msgstr ""
+"Final fcc+hcp fraction for 256 atoms and the enthalpy difference from the"
+" crystal averaged over the final 10 ps of the 300 K hold. Circles show "
+"the four seed trials, colored by cooling time. The square denotes the "
+"unheated fcc crystal."
+
+#: ../../cu_quench/quench.rst:199
+msgid "セルの大きさによる違い"
+msgstr "Effect of Cell Size"
+
+#: ../../cu_quench/quench.rst:201
+msgid ""
+"200 ps冷却後には、結晶に似た領域がセルの大きさにまで広がっています。最終配置でfccまたはhcpと判定した原子どうしを3.10 "
+"Å以内で結ぶと、 256原子の4試行でも2048原子の1試行でも、それぞれ一つの領域になり、周期境界をまたいで自分自身とつながります。 "
+"領域の向きや欠陥の入り方は、この境界で原子の並びがつながるという制約を受けます。 "
+"そのため、256原子で得たfcc＋hcpの割合にも、セルの大きさが影響している可能性があります。"
+msgstr ""
+"After 200 ps of cooling, crystal-like regions extend across the cell. In "
+"each final configuration, we connected atoms classified as fcc or hcp if "
+"they were within 3.10 Å of each other. They formed a single region in "
+"each of the four 256-atom trials and in the one 2048-atom trial. In each "
+"case the region connects to itself across the periodic boundary. The "
+"requirement that the atomic arrangement be continuous across this "
+"boundary constrains the orientation of the region and the arrangement of "
+"defects. Cell size may therefore affect the fcc+hcp fractions obtained "
+"for 256 atoms."
+
+#: ../../cu_quench/quench.rst:206
+msgid ""
+"そこで、各辺を2倍にした2048原子でも、冷却時間とともに最密配列の割合がどう変わるかを調べました（ :numref:`fig-cuquench-"
+"time` の白抜きの菱形）。 種345678で10・50・200 "
+"psと冷却時間を延ばすと、fcc＋hcpは0.5%、2.4%、77.8%へ増えました。 "
+"同じ2048原子の結晶を基準にすると、エンタルピー差は85.3、83.0、29.0 meV/原子、体積差は2.79、2.67、0.99%です。 "
+"10 psより200 psで結晶に近づく傾向は両方のセルで見えます。一方、同じ種の200 "
+"psでも256原子の48.4%と2048原子の77.8%では、最密配列の割合が違います。"
+msgstr ""
+"We therefore doubled each cell edge to study how the close-packed "
+"fraction changes with cooling time for 2048 atoms (open diamonds in "
+":numref:`fig-cuquench-time`). With seed 345678, extending cooling from 10"
+" to 50 to 200 ps raised the fcc+hcp fraction from 0.5% to 2.4% to 77.8%. "
+"Relative to the 2048-atom crystal, the enthalpy differences were 85.3, "
+"83.0, and 29.0 meV/atom, and the volume differences were 2.79, 2.67, and "
+"0.99%. Both cell sizes came closer to the crystal at 200 ps than at 10 "
+"ps. However, even for the same seed and 200 ps cooling time, the close-"
+"packed fraction differed between the two cell sizes, at 48.4% for 256 "
+"atoms and 77.8% for 2048."
+
+#: ../../cu_quench/quench.rst:211
+msgid ""
+"2048原子は種1通り、1000 psは256原子だけなので、 "
+"セルを大きくすると結晶化しやすくなるか、さらに大きな試料での結晶粒の大きさや向きがどうなるかは、この比較からは決まりません。"
+msgstr ""
+"Because we used only one seed for 2048 atoms and ran 1000 ps cooling only"
+" for 256 atoms, this comparison cannot establish whether a larger cell "
+"crystallizes more readily or what grain sizes and orientations would "
+"occur in still larger samples."
+
+#: ../../cu_quench/quench.rst:215
+msgid "まとめ"
+msgstr "Summary"
+
+#: ../../cu_quench/quench.rst:217
+msgid ""
+"銅を溶かして同じ300 Kに戻しても、10 psの急冷では主に非晶質の構造が残り、200 psかけると結晶に似た配列が増えました。 "
+"この違いは両方のセルで局所構造、エンタルピー、体積に表れます。 一方、256原子で200 psから1000 "
+"psへ延ばしたときには、初速度によって局所構造の変化の向きまで分かれました。 "
+"この模型でも、冷却時間だけから最終配置の結晶化の度合いを一意に決めることはできません。"
+msgstr ""
+"Although every cooling run returned the molten copper to the same 300 K, "
+"a 10 ps quench left a mostly amorphous structure, whereas cooling over "
+"200 ps produced more crystal-like order. This difference appears in the "
+"local structure, enthalpy, and volume for both cell sizes. By contrast, "
+"when we extended cooling from 200 to 1000 ps for 256 atoms, even the "
+"direction of the change in local order depended on the initial "
+"velocities. Even in this model, cooling time alone does not uniquely "
+"determine the degree of crystallization in the final configuration."
+
+#: ../../cu_quench/quench.rst:222
+#, python-brace-format
+msgid ""
+"単元素金属の液体を実験でガラス化するのは難しく、例えばタンタルとバナジウムの微小試料では約 :math:`10^{14}` K/s "
+"の急冷でガラス化が観測されています [5]_。 "
+"計算の速い方と同じ桁ですが、元素も試料の寸法も異なります。ここで比べた4通りの冷却速度と二つの周期セルでは、結晶化の確率までは求まりません。 "
+"純銅の臨界冷却速度を求めるには、冷却速度の間を埋め、試料寸法と結晶化の起こる確率を調べる必要があります。"
+msgstr ""
+"It is difficult to vitrify a single-element liquid metal experimentally. "
+"For example, small tantalum and vanadium samples have formed glasses when"
+" quenched at about :math:`10^{14}` K/s [5]_. This is the same order of "
+"magnitude as our fastest cooling rate, but both the elements and the "
+"sample dimensions differ. The four cooling rates and two periodic cells "
+"considered here do not determine the probability of crystallization. "
+"Finding the critical cooling rate of pure copper would require sampling "
+"intermediate rates and studying sample size and the probability of "
+"crystallization."
+
+#: ../../cu_quench/quench.rst:226
+msgid ""
+"この事例は電子の自由度をEAMにまとめています。銅の格子定数を電子状態から求める例は :doc:`/cu_lattice/index` 、 "
+"金属の電子状態を計算するときのk点の選び方は :doc:`/kpoints/index` にあります。"
+msgstr ""
+"Here the EAM incorporates the electronic degrees of freedom into the "
+"potential. For an example of determining the copper lattice constant from"
+" its electronic structure, see :doc:`/cu_lattice/index`. For the choice "
+"of k-points in electronic structure calculations for metals, see "
+":doc:`/kpoints/index`."
+
+#: ../../cu_quench/quench.rst:230
+msgid "参考文献"
+msgstr "References"
+
+#: ../../cu_quench/quench.rst:232
+msgid ""
+"Y\\. Mishin, M. J. Mehl, D. A. Papaconstantopoulos, A. F. Voter and J. D."
+" Kress, `Structural stability and lattice defects in copper: Ab initio, "
+"tight-binding, and embedded-atom calculations "
+"<https://doi.org/10.1103/PhysRevB.63.224106>`__, Phys. Rev. B **63**, "
+"224106 (2001)."
+msgstr ""
+"Y\\. Mishin, M. J. Mehl, D. A. Papaconstantopoulos, A. F. Voter and J. D."
+" Kress, `Structural stability and lattice defects in copper: Ab initio, "
+"tight-binding, and embedded-atom calculations "
+"<https://doi.org/10.1103/PhysRevB.63.224106>`__, Phys. Rev. B **63**, "
+"224106 (2001)."
+
+#: ../../cu_quench/quench.rst:234
+msgid ""
+"NIST Interatomic Potentials Repository, `Mishin Cu-1, LAMMPS "
+"ipr1（ポテンシャルと固液二相法の Melting Temperature Estimates） "
+"<https://www.ctcms.nist.gov/potentials/entry/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--Cu-1/2001--Mishin-Y--"
+"Cu-1--LAMMPS--ipr1/calc.html>`__."
+msgstr ""
+"NIST Interatomic Potentials Repository, `Mishin Cu-1, LAMMPS ipr1 "
+"(potential and Melting Temperature Estimates from solid–liquid "
+"coexistence) <https://www.ctcms.nist.gov/potentials/entry/2001--"
+"Mishin-Y-Mehl-M-J-Papaconstantopoulos-D-A-et-al--Cu-1/2001--Mishin-Y--"
+"Cu-1--LAMMPS--ipr1/calc.html>`__."
+
+#: ../../cu_quench/quench.rst:236
+msgid ""
+"H\\. Preston-Thomas, `The International Temperature Scale of 1990 "
+"(ITS-90), Table 1 "
+"<https://www.bipm.org/documents/20126/41791796/ITS-90.pdf/b85c434b-16be-"
+"4ff1-f8fc-0c93027452d4>`__, Metrologia **27**, 3–10 (1990)."
+msgstr ""
+"H\\. Preston-Thomas, `The International Temperature Scale of 1990 "
+"(ITS-90), Table 1 "
+"<https://www.bipm.org/documents/20126/41791796/ITS-90.pdf/b85c434b-16be-"
+"4ff1-f8fc-0c93027452d4>`__, Metrologia **27**, 3–10 (1990)."
+
+#: ../../cu_quench/quench.rst:237
+msgid ""
+"LAMMPS, `compute cna/atom command "
+"<https://docs.lammps.org/compute_cna_atom.html>`__."
+msgstr ""
+"LAMMPS, `compute cna/atom command "
+"<https://docs.lammps.org/compute_cna_atom.html>`__."
+
+#: ../../cu_quench/quench.rst:238
+msgid ""
+"L\\. Zhong, J. Wang, H. Sheng, Z. Zhang and S. X. Mao, `Formation of "
+"monatomic metallic glasses through ultrafast liquid quenching "
+"<https://www.nature.com/articles/nature13617>`__, Nature **512**, 177–180"
+" (2014)."
+msgstr ""
+"L\\. Zhong, J. Wang, H. Sheng, Z. Zhang and S. X. Mao, `Formation of "
+"monatomic metallic glasses through ultrafast liquid quenching "
+"<https://www.nature.com/articles/nature13617>`__, Nature **512**, 177–180"
+" (2014)."
+

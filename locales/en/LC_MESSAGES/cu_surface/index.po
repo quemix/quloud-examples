@@ -1,0 +1,47 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../cu_surface/index.rst:3
+msgid "Cuの表面エネルギー"
+msgstr "Surface Energy of Cu"
+
+#: ../../cu_surface/index.rst:5
+#, python-brace-format
+msgid ""
+"銅の結晶を切る向きによって、表面に並ぶ原子の密度が変わります。 "
+"埋め込み原子法（EAM）、第一原理計算、3種の機械学習ポテンシャルのどれでも、最も作りやすい面は (111) です。平衡形状の稜に細い {110}"
+" 面が残るかは、手法によってどう変わるでしょうか。"
+msgstr ""
+"The density of atoms at a copper surface depends on the direction of the "
+"cut through the crystal. The embedded-atom method (EAM), first-principles"
+" calculations, and three machine-learning potentials all give (111) as "
+"the surface that costs the least energy to form. Does the equilibrium "
+"shape keep narrow {110} facets along its edges, and how does the answer "
+"depend on the method?"
+
+#: ../../cu_surface/index.rst:10
+msgid ":doc:`surface_energy`"
+msgstr ":doc:`surface_energy`"
+
+#: ../../cu_surface/index.rst:11
+msgid ":doc:`reproduction`"
+msgstr ":doc:`reproduction`"
+

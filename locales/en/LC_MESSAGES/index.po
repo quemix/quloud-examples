@@ -113,7 +113,7 @@ msgstr ""
 
 #: ../../index.rst:40
 msgid ":doc:`fe_magnetism/index`"
-msgstr ":doc:`Compression and Magnetism of Iron <fe_magnetism/index>`"
+msgstr ":doc:`fe_magnetism/index`"
 
 #: ../../index.rst:42
 msgid "Quantum ESPRESSOで鉄を圧縮し、体心立方構造の磁気モーメントと、六方最密構造が安定になる圧力を求めます。"
@@ -124,7 +124,7 @@ msgstr ""
 
 #: ../../index.rst:44
 msgid ":doc:`cu_surface/index`"
-msgstr ":doc:`Surface Energy of Copper <cu_surface/index>`"
+msgstr ":doc:`cu_surface/index`"
 
 #: ../../index.rst:46
 msgid "EAM、第一原理計算、3種の機械学習ポテンシャルで銅の3面を比べ、表面エネルギーの比から平衡形状に残る面を求めます。"
@@ -136,7 +136,7 @@ msgstr ""
 
 #: ../../index.rst:48
 msgid ":doc:`cu_quench/index`"
-msgstr ":doc:`Melting and Quenching of Copper <cu_quench/index>`"
+msgstr ":doc:`cu_quench/index`"
 
 #: ../../index.rst:50
 msgid "溶けた銅を異なる速さで冷やし、300 Kに戻った原子がどこまで結晶の配列を取り戻すかを調べます。"

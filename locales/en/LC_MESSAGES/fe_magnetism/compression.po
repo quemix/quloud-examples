@@ -1,0 +1,780 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 19:37+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../fe_magnetism/compression.rst:2
+msgid "圧縮した鉄の磁気モーメントと構造転移"
+msgstr "Magnetic Moment and Structural Transition of Compressed Fe"
+
+#: ../../fe_magnetism/compression.rst:4
+msgid ""
+"鉄を押し縮めると、磁石の性質はいつ失われるのでしょうか。常温・常圧の鉄では、 "
+"原子が体心立方（bcc）構造に並び、電子のスピンがそろって強磁性を示します。 圧力をかけると、原子間の距離と、原子の並び方の両方が変わりえます。 "
+"六方最密（hcp）構造に移る方が有利になるとき、bccの鉄にはどれだけ磁気モーメントが残るのでしょうか。"
+msgstr ""
+"When does iron lose its ferromagnetism under compression? At room "
+"temperature and ambient pressure, iron atoms form a body-centered cubic "
+"(bcc) structure, and their electron spins align, giving rise to "
+"ferromagnetism. Pressure can change both the distances between atoms and "
+"their arrangement. How much magnetic moment does bcc iron retain when the"
+" hexagonal close-packed (hcp) structure becomes more stable?"
+
+#: ../../fe_magnetism/compression.rst:10
+msgid "bcc構造とスピンの計算条件"
+msgstr "Calculation Conditions for the bcc Structure and Spin"
+
+#: ../../fe_magnetism/compression.rst:12
+msgid ""
+":numref:`fig-fe-cell` の立方体の一辺 :math:`a` を2.90 Åから2.30 Åまで縮めます。 "
+"隅の原子は隣の立方体と共有するので、立方体には実質2原子が含まれます。 したがってFe 1原子当たりの体積は :math:`V=a^3/2` "
+"です。"
+msgstr ""
+"For the cube in :numref:`fig-fe-cell`, we shorten the edge :math:`a` from"
+" 2.90 Å to 2.30 Å. The corner atoms are shared with neighboring cubes, so"
+" the cube contains the equivalent of two atoms. The volume per Fe atom is"
+" therefore :math:`V=a^3/2`."
+
+#: ../../fe_magnetism/compression.rst:16
+msgid "立方体の八つの隅と中心にFe原子を置いたbccの慣用胞。下辺の長さが格子定数a。"
+msgstr ""
+"Conventional cell of bcc Fe with atoms at the eight corners and at the "
+"center. The bottom edge has length a, the lattice constant."
+
+#: ../../fe_magnetism/compression.rst:22
+msgid "bcc Feの慣用胞。球はFe原子、立方体の辺は格子定数 :math:`a` です。中心の1原子と、八つの隅で合わせて1原子を含みます。"
+msgstr ""
+"Conventional cell of bcc Fe. The spheres represent Fe atoms, and the cube"
+" edge is the lattice constant :math:`a`. It contains one atom at the "
+"center and the equivalent of one atom at its eight corners combined."
+
+#: ../../fe_magnetism/compression.rst:24
+#, python-brace-format
+msgid ""
+"同じ体積で :numref:`tab-fe-method` の2通りの電子状態を求めます。強磁性（FM）の計算では、 "
+"上向きと下向きのスピンの電子数に初めに差をつけ、その差もエネルギーとともに自己無撞着に求めます。 この電子数の差が、ボーア磁子 "
+":math:`\\mu_{\\mathrm B}` で表したセルのスピン磁気モーメントです。 "
+"非磁性（NM）の計算では両者を等しく保ちます。hcpではNMを計算します。 スピンの扱いは技術ノートの\\ `電子状態計算におけるスピン "
+"<https://technical-notes.quemix.com/electronic/spin_treatment.html>`__\\ "
+"で解説しています。"
+msgstr ""
+"At each volume we calculate the two electronic states in :numref:`tab-fe-"
+"method`. In the ferromagnetic (FM) calculation, we start with different "
+"numbers of spin-up and spin-down electrons and determine the difference "
+"self-consistently along with the energy. This difference gives the spin "
+"magnetic moment of the cell in Bohr magnetons :math:`\\mu_{\\mathrm B}`. "
+"In the nonmagnetic (NM) calculation, we keep the populations equal. For "
+"hcp we calculate the NM state. See the Technical Notes on \\ `spin in "
+"electronic structure calculations <https://technical-"
+"notes.quemix.com/electronic/spin_treatment.html>`__\\  for details."
+
+#: ../../fe_magnetism/compression.rst:30
+msgid "計算の条件"
+msgstr "Calculation conditions"
+
+#: ../../fe_magnetism/compression.rst:36
+msgid "項目"
+msgstr "Item"
+
+#: ../../fe_magnetism/compression.rst:37
+msgid "設定"
+msgstr "Setting"
+
+#: ../../fe_magnetism/compression.rst:38
+msgid "構造"
+msgstr "Structure"
+
+#: ../../fe_magnetism/compression.rst:39
+msgid "bccは1原子原始胞、hcpは2原子胞。各SCFで原子と格子を固定"
+msgstr ""
+"One-atom primitive cell for bcc and two-atom cell for hcp. Atomic "
+"positions and lattice fixed in each SCF calculation"
+
+#: ../../fe_magnetism/compression.rst:40
+msgid "電子状態"
+msgstr "Electronic state"
+
+#: ../../fe_magnetism/compression.rst:41
+msgid "Quantum ESPRESSO 7.5、PBE。FMはコリニア磁性、NMは非磁性"
+msgstr ""
+"Quantum ESPRESSO 7.5, PBE. Collinear magnetic for FM and Non-magnetic for"
+" NM"
+
+#: ../../fe_magnetism/compression.rst:42
+msgid "擬ポテンシャル"
+msgstr "Pseudopotential"
+
+#: ../../fe_magnetism/compression.rst:43
+msgid ""
+"Quloudの既定はウルトラソフト擬ポテンシャル（USPP）です。主系列にはPSLibrary 1.0.0のPAW（spn-"
+"kjpaw、Feの3s・3pを含む16価電子）を選びました。交差圧への影響は :ref:`fe-pp-comparison` で示します。"
+msgstr ""
+"Quloud uses an ultrasoft pseudopotential (USPP) by default. For the main "
+"series we chose PAW from PSLibrary 1.0.0 (spn-kjpaw, with 16 valence "
+"electrons including Fe 3s and 3p). See :ref:`fe-pp-comparison` for its "
+"effect on the transition pressure."
+
+#: ../../fe_magnetism/compression.rst:44
+msgid "基底・占有数"
+msgstr "Basis and occupations"
+
+#: ../../fe_magnetism/compression.rst:45
+msgid "波動関数71 Ry、電荷密度496 Ry。Marzari–Vanderbiltスメアリング0.02 Ry"
+msgstr ""
+"Wavefunction cutoff 71 Ry, charge density cutoff 496 Ry. "
+"Marzari–Vanderbilt smearing of 0.02 Ry"
+
+#: ../../fe_magnetism/compression.rst:46
+msgid "k点"
+msgstr "k-points"
+
+#: ../../fe_magnetism/compression.rst:47
+msgid "bccの圧縮系列は12×12×12。相の比較ではbccは18×18×18、hcpは18×18×12。いずれもオフセットなし"
+msgstr ""
+"12×12×12 for the bcc compression series. For the phase comparison, "
+"18×18×18 for bcc and 18×18×12 for hcp. All grids have zero offset"
+
+#: ../../fe_magnetism/compression.rst:50
+msgid "エネルギーと平衡体積"
+msgstr "Energy and Equilibrium Volume"
+
+#: ../../fe_magnetism/compression.rst:52
+msgid ""
+":numref:`fig-fe-energy` の上段では、同じ体積でスピンをそろえるとエネルギーがどれだけ下がるかを読み取れます。 例えば "
+":math:`a=2.83` Å（ :math:`V=11.33` Å³/原子）では、FMはNMより520 meV/原子低くなります。 "
+"圧縮すると曲線は近づき、2.50 Åではその差が110 meV/原子に縮まります。 "
+"どの点でも、同じスメアリングを使ったSCFの最終全エネルギーを用いています。"
+msgstr ""
+"The upper panel of :numref:`fig-fe-energy` shows how much spin alignment "
+"lowers the energy at a given volume. For example, at :math:`a=2.83` Å "
+"(:math:`V=11.33` Å³/atom), FM lies 520 meV/atom below NM. The curves "
+"approach each other under compression. At 2.50 Å the difference falls to "
+"110 meV/atom. At every point we used the final SCF total energy with the "
+"same smearing."
+
+#: ../../fe_magnetism/compression.rst:57
+msgid "bccのFMとNMのエネルギーは圧縮端で重なり、平衡付近ではFMの極小が低く、大きな体積にある。"
+msgstr ""
+"The bcc FM and NM energies coincide at the compressed end. Near "
+"equilibrium the FM minimum lies lower and at a larger volume."
+
+#: ../../fe_magnetism/compression.rst:63
+msgid ""
+"PAWで計算したbcc Feの原子当たりの体積と相対エネルギー。ゼロは全計算点のうち最も低いエネルギーです（bcc原始胞、12×12×12）。 "
+"丸はFM、四角はNM。上段は計算点を結んだ線、下段は極小付近（2.70–2.90 "
+"Å）の6点に当てはめた3次のBirch–Murnaghan状態方程式です。"
+msgstr ""
+"Relative energy versus volume per atom for bcc Fe with PAW. Zero is the "
+"lowest energy among all calculated points (bcc primitive cell, 12×12×12)."
+" Circles denote FM and squares NM. The lines in the upper panel connect "
+"the calculated points. For each series, the lower panel shows a third-"
+"order Birch–Murnaghan equation of state fitted to six points near its "
+"minimum (2.70–2.90 Å)."
+
+#: ../../fe_magnetism/compression.rst:66
+msgid ""
+"下段では、各曲線の極小が無圧での平衡体積を与えます。極小の位置から平衡格子定数 :math:`a_0` を、 "
+"その付近の曲率から縮みにくさを表す体積弾性率 :math:`B_0` を求めると、 :numref:`tab-fe-eos` の値になります。 "
+"当てはめ方は技術ノートの\\ `状態方程式と体積弾性率 <https://technical-"
+"notes.quemix.com/electronic/equation_of_state.html>`__\\ にあります。"
+msgstr ""
+"In the lower panel the minimum of each curve gives the equilibrium volume"
+" at zero pressure. Its position gives the equilibrium lattice constant "
+":math:`a_0`, and the curvature near it gives the bulk modulus "
+":math:`B_0`, a measure of resistance to compression. The results are in "
+":numref:`tab-fe-eos`. The fit is explained in the Technical Notes page on"
+" the \\ `equation of state and bulk modulus <https://technical-"
+"notes.quemix.com/electronic/equation_of_state.html>`__\\ ."
+
+#: ../../fe_magnetism/compression.rst:70
+msgid "bcc Feの平衡格子定数と体積弾性率"
+msgstr "Equilibrium lattice constant and bulk modulus of bcc Fe"
+
+#: ../../fe_magnetism/compression.rst:76 ../../fe_magnetism/compression.rst:171
+msgid "条件"
+msgstr "Condition"
+
+#: ../../fe_magnetism/compression.rst:77
+msgid ":math:`a_0` (Å)"
+msgstr ":math:`a_0` (Å)"
+
+#: ../../fe_magnetism/compression.rst:78
+msgid ":math:`B_0` (GPa)"
+msgstr ":math:`B_0` (GPa)"
+
+#: ../../fe_magnetism/compression.rst:79
+msgid "FM、静的PBE-PAW"
+msgstr "FM, static PBE-PAW"
+
+#: ../../fe_magnetism/compression.rst:80
+msgid "2.835"
+msgstr "2.835"
+
+#: ../../fe_magnetism/compression.rst:81
+msgid "196"
+msgstr "196"
+
+#: ../../fe_magnetism/compression.rst:82
+msgid "NM、静的PBE-PAW"
+msgstr "NM, static PBE-PAW"
+
+#: ../../fe_magnetism/compression.rst:83
+msgid "2.762"
+msgstr "2.762"
+
+#: ../../fe_magnetism/compression.rst:84
+msgid "266"
+msgstr "266"
+
+#: ../../fe_magnetism/compression.rst:85
+msgid "室温の実験"
+msgstr "Room-temperature experiment"
+
+#: ../../fe_magnetism/compression.rst:86
+msgid "2.8664 [1]_"
+msgstr "2.8664 [1]_"
+
+#: ../../fe_magnetism/compression.rst:87
+msgid "166.4 [2]_"
+msgstr "166.4 [2]_"
+
+#: ../../fe_magnetism/compression.rst:89
+msgid ""
+"スピンをそろえると平衡体積が10.53から11.39 Å³/原子へ増え、格子定数も体積弾性率も実験値に近づきます。 実験の格子定数は25 "
+"°Cの粉末X線回折、体積弾性率は300 Kの単結晶の超音波測定による断熱値です。 "
+"計算は熱膨張や格子振動を含まない静止格子の値です。当てはめを2.75–2.90 Åの5点に絞ると、FMで2.835 Å、197 GPaになります。"
+msgstr ""
+"Aligning the spins increases the equilibrium volume from 10.53 to 11.39 "
+"Å³/atom and brings both the lattice constant and the bulk modulus closer "
+"to their experimental values. The experimental lattice constant comes "
+"from powder X-ray diffraction at 25 °C. The experimental bulk modulus is "
+"the adiabatic value from ultrasonic measurements on a single crystal at "
+"300 K. The calculations use a static lattice and omit thermal expansion "
+"and lattice vibrations. Restricting the fit to five points at 2.75–2.90 Å"
+" gives 2.835 Å and 197 GPa for FM."
+
+#: ../../fe_magnetism/compression.rst:93
+msgid ""
+"FMの平衡格子定数には、エネルギー曲線 :math:`E(V)` の極小から求めた2.835 Åを用います。 "
+"SCFの応力から求めた圧力が符号を変える2点を直線で結ぶと、無圧の格子定数は2.814 Åです。 この差は、71／496 "
+"Ryでは応力を収束させるのに必要な平面波が足りず、圧力が低く出るためです。"
+msgstr ""
+"We use the FM equilibrium lattice constant of 2.835 Å from the minimum of"
+" the energy curve :math:`E(V)`. Linear interpolation between the two "
+"points that bracket the sign change of the pressure from the SCF stress "
+"gives a zero-pressure lattice constant of 2.814 Å. This difference arises"
+" because at 71/496 Ry the basis contains too few plane waves to converge "
+"the stress, so the pressure comes out too low."
+
+#: ../../fe_magnetism/compression.rst:98
+msgid "圧力と磁気モーメント"
+msgstr "Pressure and Magnetic Moment"
+
+#: ../../fe_magnetism/compression.rst:100
+#, python-brace-format
+msgid ""
+"bccのまま圧縮すると、磁気モーメントは減少します。 :numref:`fig-fe-moment` "
+"の横軸は、各体積でのSCFの応力から求めた圧力です。 この目盛りで167 GPaまで圧縮しても、原始胞には1.37 "
+":math:`\\mu_{\\mathrm B}` /原子のモーメントが残ります。"
+msgstr ""
+"The magnetic moment decreases when we compress iron while retaining the "
+"bcc structure. The horizontal axis in :numref:`fig-fe-moment` gives the "
+"pressure calculated from the SCF stress at each volume. Even at 167 GPa "
+"on this scale, the primitive cell retains a moment of 1.37 "
+":math:`\\mu_{\\mathrm B}` per atom."
+
+#: ../../fe_magnetism/compression.rst:103
+msgid ""
+"bccを圧縮すると磁気モーメントが減り、SCFの応力から求めた約380 GPaではk点によって値がばらつく。約490 "
+"GPaの原始胞の計算点ではゼロ。"
+msgstr ""
+"The bcc magnetic moment decreases under compression. Near 380 GPa on the "
+"SCF stress scale, the moment varies with the k-point grid. It is zero at "
+"the primitive-cell point near 490 GPa."
+
+#: ../../fe_magnetism/compression.rst:109
+msgid ""
+"PAWで計算したbcc Feの磁気モーメントと、71／496 RyのSCF応力から得た圧力（圧縮側が正）。 "
+"丸は1原子原始胞の12³、白抜きの四角は2原子慣用胞の10³（セルのモーメントを2で割った値）です。 約380 "
+"GPaでは、同じ格子定数でも18³（三角）と24³（十字）でモーメントが異なります。 原始胞の2.83 Å（12³）では横軸の値が "
+":math:`E(V)` から求めた圧力より約4.5 GPa低く、100／800 Ryではこの差がほぼ消えます。 交差圧でのモーメントは、次節で "
+":math:`E(V)` から求めたbccの体積を使って読み取ります。"
+msgstr ""
+"Magnetic moment of bcc Fe calculated with PAW versus pressure from the "
+"SCF stress at 71/496 Ry (positive under compression). Circles show the "
+"one-atom primitive cell with a 12³ grid. Open squares show the two-atom "
+"conventional cell with a 10³ grid, with its moment divided by two. Near "
+"380 GPa the 18³ (triangle) and 24³ (cross) grids give different moments "
+"at the same lattice constant. At 2.83 Å in the primitive cell (12³), the "
+"pressure on the horizontal axis is about 4.5 GPa below the pressure from "
+":math:`E(V)`. At 100/800 Ry this difference nearly vanishes. In the next "
+"section we read off the moment at the transition pressure using the bcc "
+"volume obtained from :math:`E(V)`."
+
+#: ../../fe_magnetism/compression.rst:115
+#, python-brace-format
+msgid ""
+"図の約380 GPaの点では、k点を増やしてもモーメントは収束していません。原始胞の :math:`a=2.35` "
+"Åでk点を12³、18³、24³とすると、 順に0.61、0.38、0.62 :math:`\\mu_{\\mathrm B}` "
+"/原子となり、同じ格子定数でも0.2 :math:`\\mu_{\\mathrm B}` /原子以上動きます。 圧縮端の2.30 "
+"Å（SCFの応力で約491 GPa）では、三つのkグリッドすべてでモーメントが0.00になります。 "
+"この間に計算点がないため、bccのモーメントが消える圧力は特定できません。"
+msgstr ""
+"Near 380 GPa in the figure, the moment does not converge even as the "
+"k-point grid is refined. At :math:`a=2.35` Å in the primitive cell, grids"
+" of 12³, 18³, and 24³ give 0.61, 0.38, and 0.62 :math:`\\mu_{\\mathrm B}`"
+" per atom, respectively. The moment varies by at least 0.2 "
+":math:`\\mu_{\\mathrm B}` per atom even at the same lattice constant. At "
+"the compressed endpoint of 2.30 Å (about 491 GPa from the SCF stress), "
+"all three grids give 0.00. With no calculated points between these "
+"lattice constants, we cannot identify the pressure at which the bcc "
+"moment vanishes."
+
+#: ../../fe_magnetism/compression.rst:120
+#, python-brace-format
+msgid ""
+"相の安定性を比べるときは、エネルギー曲線の傾きから :math:`P=-\\mathrm{d}E/\\mathrm{d}V` "
+"として圧力を求めます。 例えばbcc FMの :math:`a=2.83` Å（12³）では、この圧力は0.98 "
+"GPaです。同じ格子で71／496 Ryの応力から求めると−3.48 GPaで、 約4.5 GPa低く出ます。カットオフを100／800 "
+"Ryに上げると応力からも0.92 GPaが得られます。"
+msgstr ""
+"To compare phase stability, we determine the pressure from the slope of "
+"the energy curve as :math:`P=-\\mathrm{d}E/\\mathrm{d}V`. For example, "
+"for bcc FM at :math:`a=2.83` Å (12³), this gives 0.98 GPa. At the same "
+"lattice constant, the stress at 71/496 Ry gives −3.48 GPa, about 4.5 GPa "
+"lower. With the cutoffs raised to 100/800 Ry, the stress also gives 0.92 "
+"GPa."
+
+#: ../../fe_magnetism/compression.rst:125
+msgid "bccとhcpのエンタルピー"
+msgstr "Enthalpy of bcc and hcp Iron"
+
+#: ../../fe_magnetism/compression.rst:127
+#, python-brace-format
+msgid ""
+"構造を変えられるときは、同じ外圧 :math:`P` で安定な状態を比べます。各相で "
+":math:`-\\mathrm{d}E/\\mathrm{d}V=P` となる体積を選びます。 静止格子に静水圧を加えたとき、エネルギー "
+":math:`E` と体積 :math:`V` を原子当たりにそろえると、 各相のエンタルピーは :eq:`eq-fe-enthalpy` "
+"で与えられます。"
+msgstr ""
+"When the structure can change, we compare the stable states at the same "
+"external pressure :math:`P`. For each phase we choose the volume at which"
+" :math:`-\\mathrm{d}E/\\mathrm{d}V=P`. For a static lattice under "
+"hydrostatic pressure, with energy :math:`E` and volume :math:`V` both "
+"expressed per atom, Equation :eq:`eq-fe-enthalpy` gives the enthalpy of "
+"each phase."
+
+#: ../../fe_magnetism/compression.rst:131
+msgid "H(P) = \\min_V \\bigl[E(V) + P V\\bigr]."
+msgstr "H(P) = \\min_V \\bigl[E(V) + P V\\bigr]."
+
+#: ../../fe_magnetism/compression.rst:136
+msgid ""
+"bccの中だけで体積を選び直すと、 :numref:`fig-fe-energy` 下段の曲線から、FMのエンタルピーはNMより 0 "
+"GPaで476 meV/原子、15 GPaで407 "
+"meV/原子低くなります。つまり、十数GPaではbccを保ったまま非磁性になる利得はありません。"
+msgstr ""
+"If we allow the volume to adjust within bcc alone, the curves in the "
+"lower panel of :numref:`fig-fe-energy` put the FM enthalpy below NM by "
+"476 meV/atom at 0 GPa and by 407 meV/atom at 15 GPa. Thus at pressures of"
+" about 10–20 GPa there is no enthalpy gain from becoming nonmagnetic "
+"while retaining bcc."
+
+#: ../../fe_magnetism/compression.rst:139
+msgid ""
+"次に、hcpの底面の辺 :math:`a` と高さ :math:`c` の比も選べるようにします。9.40–10.90 "
+"Å³/原子の6体積それぞれで、 軸比 :math:`c/a` "
+"を1.53、1.58、1.63とした3点に放物線を当てました。極小の軸比は1.578–1.584で、全体積で走査範囲の内側です。 "
+"この極小のエネルギーと、bccの2.68–2.90 Åの7点のエネルギーに、それぞれ状態方程式を当てます。"
+msgstr ""
+"Next we also allow the ratio between the hcp basal edge length :math:`a` "
+"and height :math:`c` to vary. At each of six volumes from 9.40 to 10.90 "
+"Å³/atom we fitted a parabola to three energies at axial ratios "
+":math:`c/a` of 1.53, 1.58, and 1.63. The minimizing ratios were "
+"1.578–1.584, inside the scan range at every volume. We fit an equation of"
+" state to these minimum energies for hcp and another to the seven bcc "
+"energies at 2.68–2.90 Å."
+
+#: ../../fe_magnetism/compression.rst:143
+msgid ""
+"常圧でのbccの安定性にはスピン分極が効いています。18³のbccを非磁性に限ると、0 GPaですでにhcpのエンタルピーはbccより391 "
+"meV/原子低くなります。"
+msgstr ""
+"Spin polarization contributes to the stability of bcc at ambient "
+"pressure. If we restrict bcc to the nonmagnetic state on the 18³ grid, "
+"hcp is already lower in enthalpy by 391 meV/atom at 0 GPa."
+
+#: ../../fe_magnetism/compression.rst:145
+#, python-brace-format
+msgid ""
+"PAWでは、bcc FMとhcp NMのエンタルピーが **13.6 GPa** で交差します。 :numref:`fig-fe-phases` "
+"の差 :math:`H_{\\rm hcp,NM}-H_{\\rm bcc,FM}` は0 GPaで+86 "
+"meV/原子です。正の側でbccが、負の側でhcpが安定です。 交差点での体積はbccが10.72、hcpが9.81 Å³/原子です。 "
+"圧力を上げるほど、体積の小さいhcpが有利になります。"
+msgstr ""
+"With PAW the enthalpies of bcc FM and hcp NM cross at **13.6 GPa**. In "
+":numref:`fig-fe-phases` the enthalpy difference :math:`H_{\\rm "
+"hcp,NM}-H_{\\rm bcc,FM}` is +86 meV/atom at 0 GPa. Positive values favor "
+"bcc and negative values favor hcp. At the crossing, the volumes are 10.72"
+" Å³/atom for bcc and 9.81 Å³/atom for hcp. Increasing pressure favors the"
+" smaller-volume hcp phase."
+
+#: ../../fe_magnetism/compression.rst:150
+#, python-brace-format
+msgid ""
+"交差圧でも、bccには約2.1 :math:`\\mu_{\\mathrm B}` /原子のモーメントが残っています。 "
+"交差点でのbccの体積を格子定数に直すと約2.78 Åです。18³のFM系列のうち、この値を挟む2.76 Åと2.80 "
+"Åのモーメントを格子定数で直線補間しました。"
+msgstr ""
+"Even at the transition pressure, bcc retains a magnetic moment of about "
+"2.1 :math:`\\mu_{\\mathrm B}` per atom. The bcc volume at the crossing "
+"corresponds to a lattice constant of about 2.78 Å. We linearly "
+"interpolated the moments from the 18³ FM series between the two lattice "
+"constants bracketing this value, 2.76 Å and 2.80 Å."
+
+#: ../../fe_magnetism/compression.rst:153
+msgid "hcp非磁性からbcc強磁性を引いたエンタルピーは圧力とともに下がり、PAWは13.6 GPa、USPPは26.0 GPaでゼロを横切る。"
+msgstr ""
+"The enthalpy of nonmagnetic hcp relative to ferromagnetic bcc decreases "
+"with pressure and crosses zero at 13.6 GPa for PAW and 26.0 GPa for USPP."
+
+#: ../../fe_magnetism/compression.rst:159
+msgid ""
+"hcp NMとbcc FMの原子当たりの静的エンタルピー差と外圧。各相の :math:`E(V)` "
+"の傾きから圧力を求めています。実線はPAW、破線は比較用のウルトラソフト擬ポテンシャル（USPP）です。 "
+"各線は同じ擬ポテンシャルで求めた2相の差で、両方の体積走査が覆う正圧域を示します。横線との交点（丸・四角）で2相の安定性が入れ替わります。"
+msgstr ""
+"Static enthalpy difference per atom between hcp NM and bcc FM versus "
+"external pressure. The pressure comes from the slope of :math:`E(V)` for "
+"each phase. The solid line shows PAW and the dashed line shows the "
+"ultrasoft pseudopotential (USPP) used for comparison. Each line gives the"
+" difference between two phases calculated with the same pseudopotential "
+"over the positive pressure range covered by both volume scans. The phases"
+" exchange stability where the curves cross the horizontal line (circle "
+"and square)."
+
+#: ../../fe_magnetism/compression.rst:162
+msgid ""
+"交差圧は計算条件でどれだけ動くでしょうか。PAWで一度に一つの条件を変えた結果を :numref:`tab-fe-sensitivity` "
+"に示します。 軸比を固定したときの変化は0.01 GPa未満で、体積範囲を狭めたときも0.03 GPa未満です。"
+msgstr ""
+"How sensitive is the transition pressure to the calculation settings? "
+":numref:`tab-fe-sensitivity` shows the results of changing one PAW "
+"setting at a time. Fixing the axial ratio shifts the pressure by less "
+"than 0.01 GPa, and narrowing the volume range shifts it by less than 0.03"
+" GPa."
+
+#: ../../fe_magnetism/compression.rst:165
+msgid "PAWの交差圧に対する軸比・当てはめ範囲の影響。変更していない相には全点を使用"
+msgstr ""
+"Effect of axial ratio and fitting range on the PAW transition pressure. "
+"All points are used for the phase whose settings are unchanged"
+
+#: ../../fe_magnetism/compression.rst:172
+msgid "交差圧 (GPa)"
+msgstr "Transition pressure (GPa)"
+
+#: ../../fe_magnetism/compression.rst:173
+msgid "各体積で軸比を最適化、両相とも全点"
+msgstr "Axial ratio optimized at each volume, all points for both phases"
+
+#: ../../fe_magnetism/compression.rst:174
+msgid "13.612"
+msgstr "13.612"
+
+#: ../../fe_magnetism/compression.rst:175
+msgid "hcpの軸比を全体積で1.58に固定"
+msgstr "hcp axial ratio fixed at 1.58 for all volumes"
+
+#: ../../fe_magnetism/compression.rst:176
+msgid "13.616"
+msgstr "13.616"
+
+#: ../../fe_magnetism/compression.rst:177
+msgid "hcpを9.70–10.60 Å³/原子の4点に限定"
+msgstr "hcp restricted to four points at 9.70–10.60 Å³/atom"
+
+#: ../../fe_magnetism/compression.rst:178
+msgid "13.615"
+msgstr "13.615"
+
+#: ../../fe_magnetism/compression.rst:179
+msgid "bccを2.72–2.86 Åの5点に限定"
+msgstr "bcc restricted to five points at 2.72–2.86 Å"
+
+#: ../../fe_magnetism/compression.rst:180
+msgid "13.633"
+msgstr "13.633"
+
+#: ../../fe_magnetism/compression.rst:182
+msgid ""
+"k点については、交差付近の各相で1点ずつ密度を上げました。hcp（10.00 "
+"Å³/原子、軸比1.58）を18×18×12から24×24×16にすると エネルギーは0.3 meV/原子下がり、bcc FM（2.80 "
+"Å）を18³から24³にすると1.1 meV/原子上がります。 仮にこの変化が各相の全体積で一定とすると交差は13.36 GPaとなり、約0.26"
+" GPa下がります。 密なk点で測ったのは各相の1点だけなので、この移動量は目安です。"
+msgstr ""
+"We increased the k-point density at one point per phase near the "
+"crossing. For hcp (10.00 Å³/atom, axial ratio 1.58), increasing the grid "
+"from 18×18×12 to 24×24×16 lowered the energy by 0.3 meV/atom. For bcc FM "
+"(2.80 Å), increasing it from 18³ to 24³ raised the energy by 1.1 "
+"meV/atom. If these changes were constant across all volumes of each "
+"phase, the crossing would be at 13.36 GPa, about 0.26 GPa lower. This "
+"shift is only an estimate because we used the denser grid at just one "
+"point per phase."
+
+#: ../../fe_magnetism/compression.rst:190
+msgid "擬ポテンシャルによる違い"
+msgstr "Effect of the Pseudopotential"
+
+#: ../../fe_magnetism/compression.rst:192
+msgid ""
+"Quloudの既定で選ばれるFeのUSPPでも、同じ体積・軸比・k点で比較しました。 :numref:`fig-fe-phases` の破線では0"
+" GPaの差が+159 meV/原子に広がり、交差圧は **26.0 GPa** まで上がります。 "
+"軸比の極小はUSPPでも1.578–1.584です。"
+msgstr ""
+"We repeated the comparison at the same volumes, axial ratios, and "
+"k-points using Quloud's default Fe USPP. On the dashed line in :numref"
+":`fig-fe-phases` the difference at 0 GPa widens to +159 meV/atom and the "
+"transition pressure rises to **26.0 GPa**. With USPP the minimizing axial"
+" ratios are again 1.578–1.584."
+
+#: ../../fe_magnetism/compression.rst:196
+msgid ""
+":numref:`tab-fe-pp` では、各相から一つずつ構造を選び、格子、スピン、k点を固定してカットオフだけを上げました。 "
+"表はこの2構造のエネルギー差です。圧力に合わせて体積を選び直した :numref:`fig-fe-phases` の値とは区別します。"
+msgstr ""
+"For :numref:`tab-fe-pp` we selected one structure per phase and raised "
+"only the cutoffs, keeping the lattice, spin, and k-points fixed. The "
+"table gives the energy difference between these two structures. In "
+":numref:`fig-fe-phases`, by contrast, the volume of each phase adjusts to"
+" the pressure."
+
+#: ../../fe_magnetism/compression.rst:199
+msgid ""
+"固定構造のエネルギー差（hcp NM − bcc FM、meV/原子）。bccは2.83 Å・12³、hcpは10.30 "
+"Å³/原子・軸比1.58・12×12×8"
+msgstr ""
+"Fixed-structure energy difference (hcp NM − bcc FM, meV/atom). bcc uses "
+"2.83 Å and a 12³ grid. hcp uses 10.30 Å³/atom, an axial ratio of 1.58, "
+"and a 12×12×8 grid"
+
+#: ../../fe_magnetism/compression.rst:205
+msgid "波動関数／電荷密度 (Ry)"
+msgstr "Wavefunction / charge density cutoff (Ry)"
+
+#: ../../fe_magnetism/compression.rst:206
+msgid "PAW"
+msgstr "PAW"
+
+#: ../../fe_magnetism/compression.rst:207
+msgid "USPP"
+msgstr "USPP"
+
+#: ../../fe_magnetism/compression.rst:208
+msgid "71／496"
+msgstr "71/496"
+
+#: ../../fe_magnetism/compression.rst:209
+msgid "84.9"
+msgstr "84.9"
+
+#: ../../fe_magnetism/compression.rst:210
+msgid "160.7"
+msgstr "160.7"
+
+#: ../../fe_magnetism/compression.rst:211
+msgid "100／800"
+msgstr "100/800"
+
+#: ../../fe_magnetism/compression.rst:212
+msgid "85.6"
+msgstr "85.6"
+
+#: ../../fe_magnetism/compression.rst:213
+msgid "161.4"
+msgstr "161.4"
+
+#: ../../fe_magnetism/compression.rst:215
+msgid ""
+"どちらの擬ポテンシャルでもカットオフを上げたときの変化は約0.7 meV/原子で、両者の差は約76 meV/原子残ります。 "
+"この2構造では相対エネルギーのずれをカットオフの不足では説明できません。100／800 Ryでの交差圧は求めていません。"
+msgstr ""
+"For both pseudopotentials, raising the cutoffs changes the energy "
+"difference by about 0.7 meV/atom. A gap of about 76 meV/atom remains "
+"between PAW and USPP. For these structures, insufficient cutoffs cannot "
+"explain the discrepancy in relative energy between the two "
+"pseudopotentials. We did not calculate the transition pressure at 100/800"
+" Ry."
+
+#: ../../fe_magnetism/compression.rst:219
+msgid "文献の平衡圧と室温の転移"
+msgstr "Equilibrium Pressure in the Literature and the Room-Temperature Transition"
+
+#: ../../fe_magnetism/compression.rst:221
+msgid ""
+"ZarkevichとJohnsonは、VASPのPBE-PAWで各圧力におけるセルの体積と形を緩和し、bcc FMとhcp "
+"NMの静的な共存圧を8.4 GPaと求めています [4]_ 。 今回のPAWの交差圧はこれより5.2 "
+"GPa高く、軸比や当てはめる体積範囲を変えたときの差、k点の感度の目安を上回ります。"
+msgstr ""
+"Zarkevich and Johnson relaxed the cell volume and shape at each pressure "
+"using PBE-PAW in VASP and obtained a static coexistence pressure of 8.4 "
+"GPa for bcc FM and hcp NM [4]_. Our PAW transition pressure is 5.2 GPa "
+"higher. This exceeds the shifts from changing the axial ratio or the "
+"fitted volume range and the estimated sensitivity to k-points."
+
+#: ../../fe_magnetism/compression.rst:224
+msgid ""
+"スメアリング幅を狭めると、固定した2構造のエネルギー差はむしろ広がりました。 bcc FM（2.83 Å、18³）とhcp NM（10.30 "
+"Å³/原子、軸比1.58、18×18×12）で、 Marzari–Vanderbiltの幅を0.02、0.01、0.005 "
+"Ryとすると、hcpからbccを引いた差は順に85.88、88.82、88.75 meV/原子です。 "
+"交差付近でも同じだけ差が広がるとすれば、hcpが有利になる圧力は上がる向きです。"
+msgstr ""
+"Narrowing the smearing width actually increased the energy difference "
+"between the two fixed structures. For bcc FM (2.83 Å, 18³) and hcp NM "
+"(10.30 Å³/atom, axial ratio 1.58, 18×18×12), Marzari–Vanderbilt smearing "
+"widths of 0.02, 0.01, and 0.005 Ry gave hcp minus bcc energy differences "
+"of 85.88, 88.82, and 88.75 meV/atom, respectively. If the difference "
+"increased by the same amount near the crossing, the pressure at which hcp"
+" becomes favorable would rise."
+
+#: ../../fe_magnetism/compression.rst:229
+msgid ""
+"固定構造で確かめたカットオフとスメアリング幅の影響からも、文献との圧力差は説明できませんでした。 "
+"PSLibraryとVASPのPAWデータセットの違いや、各圧力でセル形状を緩和する方法と各体積で軸比を選ぶ方法の違いが、交差圧にどれだけ効くかは確かめていません。"
+" 文献と条件をそろえた定量的な再現には至っていません。"
+msgstr ""
+"The cutoff and smearing width tests on the fixed structures could not "
+"explain the pressure difference from the literature either. We have not "
+"checked how much the transition pressure depends on the differences "
+"between the PSLibrary and VASP PAW datasets or on relaxing the cell shape"
+" at each pressure versus choosing an axial ratio at each volume. We have "
+"not quantitatively reproduced the literature result under matching "
+"conditions."
+
+#: ../../fe_magnetism/compression.rst:233
+msgid ""
+"室温の鉄を加圧したMathonらの実験では、同じ試料の強磁性信号が13.5–15.7 GPaで失われ、 構造が13.8–16.2 "
+"GPaでbccからhcpへ変わりました [3]_ 。今回のPAWの交差は構造変化の開始よりわずかに低く、圧力の規模は近い値です。 "
+"ただし実験が追うのは転移の進行で、開始圧には新しい相が生じる障壁や非静水圧の応力も影響します [4]_ 。 "
+"今回の静止格子の計算はゼロ点振動・温度の効果を含まず、hcpにはNMだけを仮定しています。 文献 [4]_ "
+"ではhcpの反強磁性も調べ、2原子セルの体積が21 Å³未満ではNMとのエネルギー差が小さいと報告しています。 "
+"実験で強磁性の信号が消えても、各原子の局所モーメントの大きさまでは決まりません。"
+msgstr ""
+"In room-temperature compression experiments on iron, Mathon et al. "
+"observed the ferromagnetic signal disappear over 13.5–15.7 GPa and the "
+"structure change from bcc to hcp over 13.8–16.2 GPa in the same sample "
+"[3]_. Our PAW crossing lies just below the onset of the structural change"
+" and is on a similar pressure scale. However, the experiment tracks the "
+"progress of the transition. Barriers to formation of the new phase and "
+"nonhydrostatic stresses also affect its onset pressure [4]_. Our static-"
+"lattice calculations omit zero-point vibrations and temperature effects "
+"and assume only NM for hcp. The authors of [4]_ also examined "
+"antiferromagnetic hcp and reported a small energy difference from NM for "
+"two-atom cell volumes below 21 Å³. The disappearance of the experimental "
+"ferromagnetic signal does not determine the magnitude of the local moment"
+" on each atom."
+
+#: ../../fe_magnetism/compression.rst:241
+msgid "まとめ"
+msgstr "Summary"
+
+#: ../../fe_magnetism/compression.rst:243
+#, python-brace-format
+msgid ""
+"PAWのエネルギー曲線から求めた交差圧13.6 GPaでも、bccを保てば鉄の磁気モーメントは約2.1 :math:`\\mu_{\\mathrm"
+" B}` /原子です。 この圧力を超えると、非磁性として計算したhcpの方が強磁性のbccより安定になります。 "
+"十数GPaで実物の強磁性が失われる過程には、bcc内のモーメントの減少だけでなく、構造の変化も関わります。"
+msgstr ""
+"Even at the transition pressure of 13.6 GPa from the PAW energy curves, "
+"iron retains a magnetic moment of about 2.1 :math:`\\mu_{\\mathrm B}` per"
+" atom if it remains bcc. Above this pressure, hcp calculated as "
+"nonmagnetic is more stable than ferromagnetic bcc. The loss of "
+"ferromagnetism in real iron at pressures in the teens of gigapascals "
+"involves a structural change as well as a decrease in the moment within "
+"bcc."
+
+#: ../../fe_magnetism/compression.rst:247
+msgid ""
+"Quloudの既定のUSPPでは、0 GPaでの両相のエンタルピー差がPAWの約2倍に広がり、交差圧は26.0 GPaになります。 "
+"磁性と構造がともに変わる相の安定性を比べるときは、別の擬ポテンシャルでも計算し、交差圧がどれだけ動くかを確かめてください。"
+msgstr ""
+"With Quloud's default USPP, the enthalpy difference between the two "
+"phases at 0 GPa is roughly twice the PAW value and the transition "
+"pressure is 26.0 GPa. When comparing the stability of phases that differ "
+"in both magnetism and structure, repeat the calculation with another "
+"pseudopotential and check how much the transition pressure shifts."
+
+#: ../../fe_magnetism/compression.rst:251
+msgid "参考文献"
+msgstr "References"
+
+#: ../../fe_magnetism/compression.rst:253
+msgid ""
+"H\\. E. Swanson, R. K. Fuyat and G. M. Ugrinic, `Standard X-ray "
+"Diffraction Powder Patterns, NBS Circular 539, Vol. IV "
+"<https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v4.pdf#page=7>`__,"
+" pp. 3–4 (1955)."
+msgstr ""
+"H\\. E. Swanson, R. K. Fuyat and G. M. Ugrinic, `Standard X-ray "
+"Diffraction Powder Patterns, NBS Circular 539, Vol. IV "
+"<https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v4.pdf#page=7>`__,"
+" pp. 3–4 (1955)."
+
+#: ../../fe_magnetism/compression.rst:255
+msgid ""
+"M\\. W. Guinan and D. N. Beshers, `Pressure derivatives of the elastic "
+"constants of α-iron to 10 kbs "
+"<https://doi.org/10.1016/0022-3697(68)90131-5>`__, Journal of Physics and"
+" Chemistry of Solids **29**, 541–549 (1968)."
+msgstr ""
+"M\\. W. Guinan and D. N. Beshers, `Pressure derivatives of the elastic "
+"constants of α-iron to 10 kbs "
+"<https://doi.org/10.1016/0022-3697(68)90131-5>`__, Journal of Physics and"
+" Chemistry of Solids **29**, 541–549 (1968)."
+
+#: ../../fe_magnetism/compression.rst:257
+msgid ""
+"O\\. Mathon et al., `Dynamics of the Magnetic and Structural α–ε Phase "
+"Transition in Iron <https://doi.org/10.1103/PhysRevLett.93.255503>`__, "
+"Physical Review Letters **93**, 255503 (2004). 実験グループによる\\ `磁気信号と構造の圧力範囲 "
+"<https://www.esrf.fr/UsersAndScience/Publications/Highlights/2004/XASMS/XASMS7>`__\\"
+" も参照。"
+msgstr ""
+"O\\. Mathon et al., `Dynamics of the Magnetic and Structural α–ε Phase "
+"Transition in Iron <https://doi.org/10.1103/PhysRevLett.93.255503>`__, "
+"Physical Review Letters **93**, 255503 (2004). See also the experimental "
+"group's \\ `pressure ranges for the magnetic signal and structural "
+"transition "
+"<https://www.esrf.fr/UsersAndScience/Publications/Highlights/2004/XASMS/XASMS7>`__\\"
+" ."
+
+#: ../../fe_magnetism/compression.rst:259
+msgid ""
+"N\\. A. Zarkevich and D. D. Johnson, `Coexistence pressure for a "
+"martensitic transformation from theory and experiment: Revisiting the "
+"bcc-hcp transition of iron under pressure "
+"<https://doi.org/10.1103/PhysRevB.91.174104>`__, Physical Review B "
+"**91**, 174104 (2015), Fig. 1, Table II."
+msgstr ""
+"N\\. A. Zarkevich and D. D. Johnson, `Coexistence pressure for a "
+"martensitic transformation from theory and experiment: Revisiting the "
+"bcc-hcp transition of iron under pressure "
+"<https://doi.org/10.1103/PhysRevB.91.174104>`__, Physical Review B "
+"**91**, 174104 (2015), Fig. 1, Table II."
+
