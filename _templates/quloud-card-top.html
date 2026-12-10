@@ -1,3 +1,3 @@
-{#- トップの本文末尾の Quloud の案内カード（技術ノートと同一に保つ）。トップには左サイドバーが無い（html_sidebars）。 -#}
+{#- トップの本文末尾の Quloud の案内カード（計算事例と技術ノートで同一に保つ）。トップには左サイドバーが無い（html_sidebars）。 -#}
 {% from "quemix-macros.html" import quloud_card with context %}
 {%- if pagename == root_doc %}{{ quloud_card('top-card') }}{% endif %}
