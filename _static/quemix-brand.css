@@ -73,13 +73,13 @@ html[data-theme="dark"] {
 }
 
 /* ドロワー（960px未満でテーマが navbar_end を移すサイドバー）の幅は、画面幅の約72%（350px まで）。ロゴが切れたり、ドロワーの余白に入ったりしないようにする。
-   576px 未満はロゴを高さ20px（幅約84px）に縮める。区切り線の左右の余白は、テーマの column-gap のまま等しい。
+   576px 未満はロゴを高さ1.25rem（16pxで20px、幅約84px）に縮める。区切り線の左右の余白は、テーマの column-gap のまま等しい。
    「配色・言語・区切り線・ロゴ（20px）」の1行は、項目 42+42+1+84px と間 16px×3 で 217px。ドロワーの内側の幅がそれに8px足した225px 未満になると、
-   ロゴをボタンの下の行に回し、区切り線は隠す。幅は画面ではなくドロワー自身の幅（コンテナークエリ）で決める。ドロワーの縦スクロールバーが
+   ロゴをボタンの下の行に回し、区切り線は隠す。幅は画面ではなくドロワー自身の幅（コンテナークエリ。対応しないブラウザーは画面幅）で決める。ドロワーの縦スクロールバーが
    クラシックな15px のスクロールバーで内側の幅を削るとき（技術ノートの長いナビ）も、そのぶん早く回り込む（画面幅 360px・375px など） */
 @media (max-width: 575.98px) {
     .sidebar-header-items__end .quemix-brand__image {
-        height: 20px;
+        height: 1.25rem;
     }
 }
 
@@ -87,7 +87,8 @@ html[data-theme="dark"] {
     container-type: inline-size;
 }
 
-@container (max-width: 224.98px) {
+/* しきい値は rem（14.06rem は16pxで225px）。ボタン・間・ロゴの高さがどれも rem なので、既定の文字サイズを変えた利用者でも同じ比率で回り込む */
+@container (max-width: 14.06rem) {
     .sidebar-header-items__end {
         flex-wrap: wrap;
     }
@@ -98,6 +99,24 @@ html[data-theme="dark"] {
 
     .sidebar-header-items__end .quemix-brand__logo {
         flex-basis: 100%;
+    }
+}
+
+/* コンテナークエリに対応しないブラウザー（Safari 16 未満、Firefox 110 未満）では、上の規則が効かないので、
+   以前の画面幅（350px 未満）で同じように回り込む（ドロワーの縦スクロールバーが内側の幅を削る分までは見ない） */
+@supports not (container-type: inline-size) {
+    @media (max-width: 349.98px) {
+        .sidebar-header-items__end {
+            flex-wrap: wrap;
+        }
+
+        .sidebar-header-items__end .quemix-brand__divider {
+            display: none;
+        }
+
+        .sidebar-header-items__end .quemix-brand__logo {
+            flex-basis: 100%;
+        }
     }
 }
 

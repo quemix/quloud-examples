@@ -156,12 +156,9 @@ html[data-theme="dark"] .slide-style-table caption {
     list-style: none;
 }
 
-.case-list > ul > li {
-    margin: 0;
-}
-
 /* Quloudの案内カード（li.quloud-card。_ext/quemix_card.py が一覧の最後に足す）も、一覧のほかの項目と同じ規則が効く */
 .case-list > ul > li {
+    margin: 0;
     padding: 1rem 1.15rem;
     border: 1px solid var(--pst-color-border);
     border-radius: 0.5rem;
