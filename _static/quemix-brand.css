@@ -52,9 +52,10 @@ html[data-theme="dark"] {
     margin: 0;
 }
 
-/* ロゴの左右の空白をそろえる。右の空白は ロゴ→区切り線（サイト名）の間隔で、左の空白に合わせて足す。
+/* ロゴの左右の空白をそろえる。右の空白は ロゴ→区切り線（サイト名）の間隔で、左の空白に合わせて足す（ただし2remまで）。
    左の空白は、960px以上ではヘッダーの左の余白（.bd-header__innerのpadding 1rem と、88remを超える幅で中央寄せされる分）、
-   960px未満ではハンバーガーボタンとロゴの間の1rem。ヘッダーを幅の基準（コンテナ）にして、スクロールバーを除いた幅から求める */
+   960px未満ではハンバーガーボタンとロゴの間の1rem。中央寄せの分は広い画面で大きくなるので、右は1rem+1remまでにとどめる。
+   ヘッダーを幅の基準（コンテナ）にして、スクロールバーを除いた幅から求める */
 .bd-header {
     container-type: inline-size;
 }
@@ -66,23 +67,45 @@ html[data-theme="dark"] {
 
 @media (min-width: 960px) {
     .quemix-brand__logo {
-        margin-right: calc(max(0px, (100cqw - 88rem) / 2) + 0.25rem);
+        margin-right: calc(min(max(0px, (100cqw - 88rem) / 2), 1rem) + 0.25rem);
     }
 
-    /* テーマはヘッダー左を幅の1/4（col-lg-3）に固定するので、余白を足すとロゴが縮む。中身の幅より狭くしない */
+    /* テーマはヘッダー左を幅の1/4（col-lg-3）、右を3/4（col-lg-9）に固定し、ロゴを縮めてしまう。ロゴは縮めず、足りないときはサイト名を省略記号で縮める。
+       右側（ナビゲーション・検索・ボタン）は折り返さず、縮めない */
     .bd-header .navbar-header-items__start {
-        min-width: max-content;
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    .bd-header .navbar-header-items__start .navbar-item,
+    .quemix-brand,
+    .quemix-brand__site {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .quemix-brand__site .logo__title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .bd-header .navbar-header-items {
+        flex: 1 0 auto;
+        width: auto;
+        flex-wrap: nowrap;
+        column-gap: 1rem;
+        /* サイト名とナビゲーションの間は24px以上あける */
+        padding-left: 1.5rem;
     }
 }
 
-/* ロゴを縮めず全幅で出すと、960〜991pxではヘッダーの右側（検索・ボタン）が折り返すので、左右の項目の間の余白を詰める */
-@media (min-width: 960px) and (max-width: 991.98px) {
-    .bd-header .navbar-header-items {
-        padding-left: 0;
-    }
-
-    .bd-header .navbar-header-items__end {
-        column-gap: 0.75rem;
+/* 1280px未満は、検索ボタンを虫眼鏡だけにして（テーマは960px未満で同じ表示にする）ヘッダーを1行に収める。
+   ボタンの aria-label と title はそのまま */
+@media (min-width: 960px) and (max-width: 1279.98px) {
+    .bd-header .search-button-field > :not(svg, i) {
+        display: none;
     }
 }
 

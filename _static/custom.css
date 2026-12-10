@@ -103,31 +103,6 @@ html[data-theme="dark"] .slide-style-table caption {
     }
 }
 
-/* 英語版は共通の部品（language-switcher.css）が、ヘッダーを折り返さず1行に押し込む。ロゴを縮めない今は、
-   項目名が2行に割れてしまう幅（960〜1279px）に限り、テーマ本来の折り返しに戻して、検索とボタンを2行目に回す */
-@media (min-width: 960px) and (max-width: 1279.98px) {
-    html[lang="en"] #pst-header.bd-header .navbar-header-items {
-        flex-wrap: wrap;
-    }
-}
-
-/* 同じ部品は960〜991pxでヘッダー左も縮めて隠す（ロゴが消え、サイト名が切れる）。縮めず、中身の幅を保つ */
-@media (min-width: 960px) and (max-width: 991.98px) {
-    html[lang="en"] #pst-header.bd-header .navbar-header-items__start {
-        flex-shrink: 0;
-        min-inline-size: max-content;
-        overflow: visible;
-    }
-}
-
-/* 960〜991pxはロゴを縮めずに表示するとヘッダーの右側が折り返すので、項目の間隔を（そろえたまま）1remに詰める */
-@media (min-width: 960px) and (max-width: 991.98px) {
-    .bd-header .navbar-header-items__center,
-    .bd-header .examples-navbar {
-        column-gap: 1rem;
-    }
-}
-
 /* 隣の Quloud のリンク（quloud-navbar-link.html、技術ノートと共通の部品）も、「技術ノート」と同じ色・下線にする。
    モバイルのドロワー（左サイドバーの上部）では、このナビの項目と同じ間隔（0.5rem）で並べる */
 .quloud-navbar-link {
