@@ -157,12 +157,12 @@ html[data-theme="dark"] .slide-style-table caption {
     list-style: none;
 }
 
-/* トップ末尾のQuloudの案内カードも、事例のカードと同じ見た目にする（最下段で幅2倍）。
-   カードの上は事例の行の間隔（--case-gap）だけあける */
 .case-list > ul > li {
     margin: 0;
 }
 
+/* トップ末尾のQuloudの案内カードも、事例のカードと同じ見た目にする（最下段で幅2倍）。
+   カードの上は事例の行の間隔（--case-gap）だけあける */
 .case-list > ul > li,
 .bd-footer-article .quloud-card {
     padding: 1rem 1.15rem;
