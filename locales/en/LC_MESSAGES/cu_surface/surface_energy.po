@@ -890,13 +890,12 @@ msgstr ""
 #: ../../cu_surface/surface_energy.rst:295
 #, python-brace-format
 msgid ""
-"Patraらの文献の表示値では、境目も (110) も小数第2位で1.63 J/m²です。この丸め精度では {110} の有無を判定できません "
-"[3]_ 。"
+"Patraらの文献に載っている丸め値を使うと、境目も (110) の表面エネルギーも小数第2位で1.63 J/m²になります。この丸め精"
+"度では {110} の有無を判定できません [3]_ 。"
 msgstr ""
-"With the rounded values reported by Patra et al., both the threshold "
-"derived from them and the (110) energy are 1.63 J/m² to two decimal "
-"places. At this precision it is impossible to decide whether {110} "
-"appears [3]_."
+"Using the rounded values reported by Patra et al., both the calculat"
+"ed threshold and the (110) surface energy round to 1.63 J/m². At thi"
+"s precision it is impossible to decide whether {110} appears [3]_."
 
 #: ../../cu_surface/surface_energy.rst:297
 #, python-brace-format

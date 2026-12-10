@@ -305,13 +305,14 @@ msgstr ""
 
 #: ../../cu_surface/reproduction.rst:83
 msgid ""
-"バルクの最終構造の結果カードで「Materialとして保存」を選び、保存した4原子のMaterialをモデラーで開きます。「表面」を開き、Miller"
-" index の3欄を順に「1、1、1」「1、0、0」「1、1、0」のいずれかにします。"
+"バルクの最終構造の結果カードで「Materialとして保存」を選び、保存した4原子のMaterialをモデラーで開きます。「表面」を開き"
+"、「Miller index」の3欄に、対象とする面の指数を一つずつ入力します。(111) 面なら 1、1、1、(100) 面なら 1、"
+"0、0、(110) 面なら 1、1、0 です。"
 msgstr ""
-"On the result card for the final bulk structure, choose \"Save as "
-"Material\". Open the saved four-atom Material in the modeler. Open "
-"\"Surface\" and fill the three \"Miller index\" fields with the "
-"components of (1, 1, 1), (1, 0, 0), or (1, 1, 0)."
+"On the result card for the final bulk structure, choose \"Save as Mat"
+"erial\". Open the saved four-atom Material in the modeler. Open \"Surf"
+"ace\" and enter one index per \"Miller index\" field: 1, 1, 1 for the ("
+"111) surface; 1, 0, 0 for (100); or 1, 1, 0 for (110)."
 
 #: ../../cu_surface/reproduction.rst:84
 msgid ""

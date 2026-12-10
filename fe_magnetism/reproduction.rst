@@ -43,7 +43,7 @@ hcpは底面の角 :math:`\gamma=120^\circ`、ほかの2角が90°の六方晶�
 
 例えば ``fe_hcp_v10.30_ca1.58.cif`` は :math:`V=10.30` Å³/原子、 :math:`r=1.58` で、辺は2.46922027、2.46922027、3.90136803 Åです。
 配布CIFは空間群P1として全原子を明示しています。体積を保って軸比を変えるときは、式のとおり底面の2辺と高さをともに変えます。
-配布CIFを使う場合は、セルを変換せず、そのまま\ `原子構造の登録 <https://manual.quloud-platform.quemix.com/source/jobs_and_models_atom.html>`__\ を行います。
+配布CIFはセルを変換せずに登録します。操作はマニュアルの\ `原子構造の登録 <https://manual.quloud-platform.quemix.com/source/jobs_and_models_atom.html>`__\ を参照してください。
 
 擬ポテンシャルの選択
 --------------------

@@ -133,7 +133,7 @@ bccとhcpのエンタルピー
 
    H(P) = \min_V \bigl[E(V) + P V\bigr].
 
-bccの中だけで体積を選び直すと、 :numref:`fig-fe-energy` 下段の曲線から、FMのエンタルピーはNMより
+bcc構造のまま各圧力で体積を最適化すると、 :numref:`fig-fe-energy` 下段の曲線から、FMのエンタルピーはNMより
 0 GPaで476 meV/原子、15 GPaで407 meV/原子低くなります。つまり、十数GPaではbccを保ったまま非磁性になる利得はありません。
 
 次に、hcpの底面の辺 :math:`a` と高さ :math:`c` の比も選べるようにします。9.40–10.90 Å³/原子の6体積それぞれで、

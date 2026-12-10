@@ -113,8 +113,8 @@ msgstr "Electronic state"
 #: ../../fe_magnetism/compression.rst:41
 msgid "Quantum ESPRESSO 7.5、PBE。FMはコリニア磁性、NMは非磁性"
 msgstr ""
-"Quantum ESPRESSO 7.5, PBE. Collinear magnetic for FM and Non-magnetic for"
-" NM"
+"Quantum ESPRESSO 7.5, PBE. Collinear magnetic for FM and Non-magneti"
+"c for NM"
 
 #: ../../fe_magnetism/compression.rst:42
 msgid "擬ポテンシャル"
@@ -386,15 +386,15 @@ msgstr "H(P) = \\min_V \\bigl[E(V) + P V\\bigr]."
 
 #: ../../fe_magnetism/compression.rst:136
 msgid ""
-"bccの中だけで体積を選び直すと、 :numref:`fig-fe-energy` 下段の曲線から、FMのエンタルピーはNMより 0 "
-"GPaで476 meV/原子、15 GPaで407 "
-"meV/原子低くなります。つまり、十数GPaではbccを保ったまま非磁性になる利得はありません。"
+"bcc構造のまま各圧力で体積を最適化すると、 :numref:`fig-fe-energy` 下段の曲線から、FMのエンタルピーはNMよ"
+"り 0 GPaで476 meV/原子、15 GPaで407 meV/原子低くなります。つまり、十数GPaではbccを保ったまま非磁性にな"
+"る利得はありません。"
 msgstr ""
-"If we allow the volume to adjust within bcc alone, the curves in the "
-"lower panel of :numref:`fig-fe-energy` put the FM enthalpy below NM by "
-"476 meV/atom at 0 GPa and by 407 meV/atom at 15 GPa. Thus at pressures of"
-" about 10–20 GPa there is no enthalpy gain from becoming nonmagnetic "
-"while retaining bcc."
+"If we optimize the volume at each pressure while keeping the bcc str"
+"ucture, the curves in the lower panel of :numref:`fig-fe-energy` put"
+" the FM enthalpy below NM by 476 meV/atom at 0 GPa and by 407 meV/at"
+"om at 15 GPa. Thus at pressures of about 10–20 GPa there is no entha"
+"lpy gain from becoming nonmagnetic while retaining bcc."
 
 #: ../../fe_magnetism/compression.rst:139
 msgid ""
