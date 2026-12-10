@@ -52,9 +52,49 @@ html[data-theme="dark"] {
     margin: 0;
 }
 
+/* ロゴの左右の空白をそろえる。右の空白は ロゴ→区切り線（サイト名）の間隔で、左の空白に合わせて足す。
+   左の空白は、960px以上ではヘッダーの左の余白（.bd-header__innerのpadding 1rem と、88remを超える幅で中央寄せされる分）、
+   960px未満ではハンバーガーボタンとロゴの間の1rem。ヘッダーを幅の基準（コンテナ）にして、スクロールバーを除いた幅から求める */
+.bd-header {
+    container-type: inline-size;
+}
+
+.quemix-brand__logo {
+    margin-right: 0.25rem;
+    flex-shrink: 0;
+}
+
+@media (min-width: 960px) {
+    .quemix-brand__logo {
+        margin-right: calc(max(0px, (100cqw - 88rem) / 2) + 0.25rem);
+    }
+
+    /* テーマはヘッダー左を幅の1/4（col-lg-3）に固定するので、余白を足すとロゴが縮む。中身の幅より狭くしない */
+    .bd-header .navbar-header-items__start {
+        min-width: max-content;
+    }
+}
+
+/* ロゴを縮めず全幅で出すと、960〜991pxではヘッダーの右側（検索・ボタン）が折り返すので、左右の項目の間の余白を詰める */
+@media (min-width: 960px) and (max-width: 991.98px) {
+    .bd-header .navbar-header-items {
+        padding-left: 0;
+    }
+
+    .bd-header .navbar-header-items__end {
+        column-gap: 0.75rem;
+    }
+}
+
 @media (max-width: 575.98px) {
     .quemix-brand {
         gap: 0.5rem;
+    }
+
+    /* 区切り線が無い幅では、ボタンとロゴの間も、ロゴとサイト名の間（0.5rem）にそろえる */
+    .quemix-brand__logo {
+        margin-left: 0.5rem;
+        margin-right: 0;
     }
 
     .quemix-brand__image {
@@ -101,7 +141,7 @@ html[data-theme="dark"] {
     margin: 0;
 }
 
-/* 案内カード（左サイドバーの下とトップの本文末尾） */
+/* 案内カード（トップの本文末尾） */
 .quloud-card {
     margin-block: 1rem;
     padding: 0.75rem 1rem;

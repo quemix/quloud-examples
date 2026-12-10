@@ -77,9 +77,8 @@ html_context = {
 }
 html_sidebars = {'index': []}
 html_theme_options = {
-    'navbar_center': ['examples-navbar'],
-    'navbar_end': ['quloud-navbar-link', 'theme-switcher', 'language-switcher'],
-    'primary_sidebar_end': ['quloud-card'],
+    'navbar_center': ['examples-navbar', 'quloud-navbar-link'],
+    'navbar_end': ['theme-switcher', 'language-switcher'],
     'article_header_start': ['breadcrumbs', 'case-links'],
     'article_footer_items': ['case-end', 'quloud-card-top'],
     'footer_start': ['copyright'],
