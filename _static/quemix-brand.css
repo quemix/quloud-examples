@@ -28,8 +28,12 @@ html[data-theme="dark"] {
    区切り線とロゴを navbar_end の直接の項目にする。これで、区切り線の左右どちらの余白もテーマが項目の間に取る
    column-gap（ヘッダーは 1.12rem、ドロワーは 1rem）になり、テーマの値が変わっても追従する。
    項目はボタンと同じ高さの中央にそろえる（テーマの align-items: center） */
-.navbar-item:has(> .quemix-brand),
 .quemix-brand {
+    display: contents;
+}
+
+/* :has() に対応しないブラウザでは、この規則だけが落ちる（区切り線とロゴは .navbar-item の中に並び、余白は詰まるが、どちらも表示される） */
+.navbar-item:has(> .quemix-brand) {
     display: contents;
 }
 
@@ -45,10 +49,34 @@ html[data-theme="dark"] {
 }
 
 .quemix-brand__divider {
+    display: block;
     flex-shrink: 0;
     width: 1px;
     height: 1.5rem;
     background: var(--pst-color-border);
+}
+
+/* ドロワー（960px未満でテーマが navbar_end を移すサイドバー）の幅は、画面幅の約72%（350px まで）。ロゴが切れたり、ドロワーの余白に入ったりしないようにする。
+   576px 未満はロゴを高さ20px（幅約84px）に縮める。区切り線の左右の余白は、テーマの column-gap のまま等しい。
+   350px 未満（320px など）は、20px でも「配色・言語・区切り線・ロゴ」が1行に入らないので、ロゴをボタンの下の行に回し、区切り線は隠す */
+@media (max-width: 575.98px) {
+    .sidebar-header-items__end .quemix-brand__image {
+        height: 20px;
+    }
+}
+
+@media (max-width: 349.98px) {
+    .sidebar-header-items__end {
+        flex-wrap: wrap;
+    }
+
+    .sidebar-header-items__end .quemix-brand__divider {
+        display: none;
+    }
+
+    .sidebar-header-items__end .quemix-brand__logo {
+        flex-basis: 100%;
+    }
 }
 
 /* ヘッダー左はサイト名だけ。ロゴは右端なので、ヘッダーが窮屈なときはサイト名を省略記号で縮める */
