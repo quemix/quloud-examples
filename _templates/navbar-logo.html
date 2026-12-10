@@ -9,7 +9,7 @@
     <img src="{{ pathto('_static/quemix-logo-dark.png', 1) }}" class="quemix-brand__image only-dark pst-js-only" alt="{{ logo_alt }}" width="117" height="28"/>
   </a>
   <span class="quemix-brand__divider" aria-hidden="true"></span>
-  <a class="navbar-brand quemix-brand__site" href="{{ pathto(root_doc) }}">
+  <a class="navbar-brand quemix-brand__site" href="{{ pathto(root_doc) }}" title="{{ docstitle | e }}">
     <p class="title logo__title">{{ docstitle }}</p>
   </a>
 </div>

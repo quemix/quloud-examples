@@ -97,9 +97,16 @@ html[data-theme="dark"] .slide-style-table caption {
 }
 
 /* ヘッダーでは、「計算事例」「技術ノート」の間隔（上の gap: 1.25rem）に、右隣の Quloud のリンクとの間隔もそろえる */
+.bd-header .navbar-header-items__center {
+    column-gap: 1.25rem;
+}
+
+/* このサイトのナビゲーション（短いリンク3つ）は、1行に収める。右側（ナビゲーション・検索・ボタン）は縮めず折り返さず、
+   足りない分はサイト名（quemix-brand.css が省略記号で縮める）が引き受ける */
 @media (min-width: 960px) {
-    .bd-header .navbar-header-items__center {
-        column-gap: 1.25rem;
+    .bd-header .navbar-header-items {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
     }
 }
 
