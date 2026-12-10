@@ -1,15 +1,6 @@
 {#- テーマの navbar-logo の差し替え（計算事例と技術ノートで同一に保つ）。
-    ロゴは Quloud 製品ページへ、サイト名はこのサイトのトップへ、別々のリンクにする。
-    ダーク用の画像は JavaScript が無いと切り替わらないので、テーマと同じく pst-js-only を付ける。 -#}
-{% from "quemix-macros.html" import quloud_product_url with context %}
-{%- set logo_alt = 'Quemix (Quloud product page)' if language == 'en' else 'Quemix（Quloudの製品ページ）' %}
-<div class="quemix-brand">
-  <a class="quemix-brand__logo" href="{{ quloud_product_url('header-logo') }}">
-    <img src="{{ pathto('_static/quemix-logo.png', 1) }}" class="quemix-brand__image only-light" alt="{{ logo_alt }}" width="117" height="28"/>
-    <img src="{{ pathto('_static/quemix-logo-dark.png', 1) }}" class="quemix-brand__image only-dark pst-js-only" alt="{{ logo_alt }}" width="117" height="28"/>
-  </a>
-  <span class="quemix-brand__divider" aria-hidden="true"></span>
-  <a class="navbar-brand quemix-brand__site" href="{{ pathto(root_doc) }}" title="{{ docstitle | e }}">
-    <p class="title logo__title">{{ docstitle }}</p>
-  </a>
-</div>
+    ヘッダー左にはサイト名だけを置き、このサイトのトップへのリンクにする。
+    Quemix のロゴは、ヘッダー右端の quemix-logo.html に置く。 -#}
+<a class="navbar-brand quemix-brand__site" href="{{ pathto(root_doc) }}" title="{{ docstitle | e }}">
+  <p class="title logo__title">{{ docstitle }}</p>
+</a>

@@ -22,17 +22,19 @@ html[data-theme="dark"] {
     --pst-color-secondary-bg: #1c2b4a;
 }
 
-/* ヘッダー左: ロゴ | サイト名 */
+/* ヘッダー右端: 区切り線 | ロゴ（quemix-logo.html。navbar_end の最後）。ボタンと同じ高さの中央にそろえる */
 .quemix-brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    height: 100%;
+    margin-left: 0.5rem;
+    flex-shrink: 0;
 }
 
 .quemix-brand__logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .quemix-brand__image {
@@ -41,49 +43,28 @@ html[data-theme="dark"] {
 }
 
 .quemix-brand__divider {
-    align-self: stretch;
+    align-self: center;
     width: 1px;
-    margin-block: 1rem;
+    height: 1.5rem;
     background: var(--pst-color-border);
 }
 
+/* ヘッダー左はサイト名だけ。ロゴは右端なので、ヘッダーが窮屈なときはサイト名を省略記号で縮める */
 .quemix-brand__site .logo__title {
     margin: 0;
-}
-
-/* ロゴの左右の空白をそろえる。右の空白は ロゴ→区切り線（サイト名）の間隔で、左の空白に合わせて足す（ただし2remまで）。
-   左の空白は、960px以上ではヘッダーの左の余白（.bd-header__innerのpadding 1rem と、88remを超える幅で中央寄せされる分）、
-   960px未満ではハンバーガーボタンとロゴの間の1rem。中央寄せの分は広い画面で大きくなるので、右は1rem+1remまでにとどめる。 */
-.quemix-brand__logo {
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-}
-
-/* ロゴは縮めない。ヘッダーが窮屈なときは、サイト名を省略記号で縮める */
-.bd-header .navbar-header-items__start .navbar-item,
-.quemix-brand,
-.quemix-brand__site {
-    flex-shrink: 1;
-    min-width: 0;
-}
-
-.quemix-brand__site .logo__title {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+.bd-header .navbar-header-items__start .navbar-item,
+.quemix-brand__site {
+    flex-shrink: 1;
+    min-width: 0;
+}
+
 @media (min-width: 960px) {
-    /* 左の空白を、スクロールバーを除いたヘッダーの幅（100cqw）から求めるため、ヘッダーを幅の基準（コンテナ）にする */
-    .bd-header {
-        container-type: inline-size;
-    }
-
-    .quemix-brand__logo {
-        margin-right: calc(min(max(0px, (100cqw - 88rem) / 2), 1rem) + 0.25rem);
-    }
-
-    /* テーマはヘッダー左を幅の1/4（col-lg-3）、右を3/4（col-lg-9）に固定し、ロゴを縮めてしまう。
+    /* テーマはヘッダー左を幅の1/4（col-lg-3）、右を3/4（col-lg-9）に固定する。
        どちらも中身の幅を基準にし、足りないときは縮め（右は折り返す）、サイト名とナビゲーションの間は24px以上あける。
        ナビゲーションが長いサイトでも、横にあふれず折り返す */
     .bd-header .navbar-header-items__start {
@@ -110,24 +91,6 @@ html[data-theme="dark"] {
 }
 
 @media (max-width: 575.98px) {
-    .quemix-brand {
-        gap: 0.5rem;
-    }
-
-    /* 区切り線が無い幅では、ボタンとロゴの間も、ロゴとサイト名の間（0.5rem）にそろえる */
-    .quemix-brand__logo {
-        margin-left: 0.5rem;
-        margin-right: 0;
-    }
-
-    .quemix-brand__image {
-        height: 20px;
-    }
-
-    .quemix-brand__divider {
-        display: none;
-    }
-
     /* 狭い画面ではサイト名を省略記号で縮め、ヘッダー全体を画面幅に収める */
     .bd-header .navbar-header-items__start {
         flex-shrink: 1;
