@@ -48,6 +48,22 @@ html[data-theme="dark"] {
     width: auto;
 }
 
+/* 画面（スクロールバーを除く幅）がヘッダーの最大幅 88rem（テーマの .bd-page-width）より広いと、ヘッダーは中央に寄り、ロゴの右に空きができる。
+   そのときだけ、ロゴを「区切り線の右端」と「画面の右端」の中間へ寄せる。区切り線とその左の項目は動かさない。
+   ロゴは右端にあり、右にあく空きは (100cqw - 88rem)/2 + 1rem（ヘッダーの右の余白）、左は column-gap 1.12rem。
+   二つを等しくする移動量は (100cqw - 88rem)/4 + (1rem - 1.12rem)/2。最大幅を超えた直後は移動量が -0.06rem（約1px左）になる。
+   transform で動かすので、クリックできる範囲とフォーカスの枠はロゴの見た目と一致する。
+   100cqw は .bd-header の幅（container-type で用意）。ドロワーのロゴは .bd-header の外にあるので影響しない */
+.bd-header {
+    container-type: inline-size;
+}
+
+@container (min-width: 88rem) {
+    .bd-header .quemix-brand__logo {
+        transform: translateX(calc((100cqw - 88rem) / 4 - 0.06rem));
+    }
+}
+
 .quemix-brand__divider {
     display: block;
     flex-shrink: 0;
