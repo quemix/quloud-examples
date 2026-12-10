@@ -1,0 +1,97 @@
+/* Quemix のロゴと Quloud 製品ページへの動線（技術ノートと同一に保つ）。
+   色はロゴの紺 #003282 とオレンジ #ec6c00 から。オレンジは文字に使わない（白地で3.1:1）。
+   各色の背景とのコントラスト比は meta/plans/2026-12-10-quemix-brand-funnel-implementation.md に記録。 */
+html[data-theme="light"] {
+    --pst-color-primary: #003282;
+    --pst-color-secondary: #1f5fbf;
+    --pst-color-accent: #ec6c00;
+    --quemix-color-orange: #ec6c00;
+}
+
+html[data-theme="dark"] {
+    --pst-color-primary: #8cb4ff;
+    --pst-color-secondary: #c6d9ff;
+    --pst-color-accent: #ff9a40;
+    --quemix-color-orange: #ff9a40;
+}
+
+/* ヘッダー左: ロゴ | サイト名 */
+.quemix-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+}
+
+.quemix-brand__logo {
+    display: flex;
+    align-items: center;
+}
+
+.quemix-brand__image {
+    height: 28px;
+    width: auto;
+}
+
+.quemix-brand__divider {
+    align-self: stretch;
+    width: 1px;
+    margin-block: 1rem;
+    background: var(--pst-color-border);
+}
+
+.quemix-brand__site .logo__title {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .quemix-brand {
+        gap: 0.5rem;
+    }
+
+    .quemix-brand__image {
+        height: 20px;
+    }
+
+    .quemix-brand__site .logo__title {
+        font-size: 1rem;
+    }
+}
+
+/* 製品ページへのリンクに、テーマの外部リンクと同じアイコンを付ける */
+.quloud-navbar-link::after,
+.quloud-footer-link::after,
+.quloud-card__link::after {
+    content: var(--pst-icon-external-link);
+    font: var(--fa-font-solid);
+    font-size: 0.75em;
+    margin-left: 0.3em;
+}
+
+.quloud-footer {
+    margin: 0;
+}
+
+/* 案内カード（左サイドバーの下とトップの本文末尾） */
+.quloud-card {
+    margin-block: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--pst-color-border);
+    border-left: 3px solid var(--quemix-color-orange);
+    border-radius: 0.5rem;
+    background: var(--pst-color-surface);
+    font-size: 0.875rem;
+}
+
+.quloud-card__title {
+    margin: 0 0 0.25rem;
+    font-weight: 650;
+}
+
+.quloud-card__text {
+    margin: 0 0 0.5rem;
+}
+
+.quloud-card__link {
+    font-weight: 600;
+}

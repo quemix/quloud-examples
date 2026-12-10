@@ -1,0 +1,3 @@
+{#- 左サイドバー下の Quloud の案内（技術ノートと同一に保つ）。トップは本文末尾に出すので（quloud-card-top.html）、ここには出さない。 -#}
+{% from "quemix-macros.html" import quloud_card with context %}
+{%- if pagename != root_doc %}{{ quloud_card('sidebar-card') }}{% endif %}

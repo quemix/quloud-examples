@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'Quloud Examples'
-copyright = '2026, Quemix inc'
+copyright = '2026, Quemix Inc'
 author = 'Jun-Ichi Iwata'
 version = '2026.5.25'
 
@@ -62,18 +62,28 @@ quloud_partner_sites = {
 }
 html_static_path = ['_static']
 html_js_files = ['js/language-switcher.js']
-html_css_files = ['custom.css', 'language-switcher.css']
+html_css_files = ['quemix-brand.css', 'custom.css', 'language-switcher.css']
 html_title = 'Quloud Calculation Examples' if language == 'en' else 'Quloudの計算事例'
 html_short_title = html_title
-html_context = {'default_mode': 'light'}
+html_context = {
+    'default_mode': 'light',
+    # Quemix のロゴと Quloud 製品ページへの動線（_templates/quemix-macros.html、技術ノートと共通）のサイトごとの値。
+    'quemix_utm_source': 'quloud-examples',
+    'quemix_card_text': (
+        'The calculations on this site can be run on Quloud, a cloud computing platform.'
+        if language == 'en' else
+        'このサイトの計算は、クラウドの計算プラットフォームQuloudで実行できます。'
+    ),
+}
 html_sidebars = {'index': []}
 html_theme_options = {
     'navbar_center': ['examples-navbar'],
-    'navbar_end': ['theme-switcher', 'language-switcher'],
+    'navbar_end': ['quloud-navbar-link', 'theme-switcher', 'language-switcher'],
+    'primary_sidebar_end': ['quloud-card'],
     'article_header_start': ['breadcrumbs', 'case-links'],
-    'article_footer_items': ['case-end'],
+    'article_footer_items': ['case-end', 'quloud-card-top'],
     'footer_start': ['copyright'],
-    'footer_end': [],
+    'footer_end': ['quloud-footer'],
     'navigation_depth': 2,
     'search_bar_text': 'Search Calculation Examples' if language == 'en' else '計算事例を検索',
     'secondary_sidebar_items': {'index': [], '**': ['page-toc']},
