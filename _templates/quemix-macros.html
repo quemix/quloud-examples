@@ -10,10 +10,11 @@ https://www.quemix.com/{{ 'en/' if language == 'en' else '' }}quloud?utm_source=
 https://www.quemix.com/{{ 'en/' if language == 'en' else '' }}?utm_source={{ quemix_utm_source }}&amp;utm_medium=referral&amp;utm_content={{ place }}
 {%- endmacro %}
 
-{#- Quloud の案内カード。タイトル行が製品ページへのリンク、本文が quemix_card_text。見た目は各サイトの CSS で決める。 -#}
+{#- Quloud の案内カード。トップの一覧（.case-list・.book-list）の最後の項目（li）で、_ext/quemix_card.py が差し込む。
+    1つ目の p が製品ページへのリンク、2つ目の p が quemix_card_text。一覧のほかの項目と同じ構造で、見た目は各サイトの CSS（一覧の規則）が決める。 -#}
 {%- macro quloud_card(place) -%}
-<aside class="quloud-card" aria-label="Quloud">
-  <p class="quloud-card__title"><a class="quloud-card__link" href="{{ quloud_product_url(place) }}">{{ 'About Quloud' if language == 'en' else 'Quloudについて' }}</a></p>
-  <p class="quloud-card__text">{{ quemix_card_text | e }}</p>
-</aside>
+<li class="quloud-card">
+<p><a class="reference external quloud-card__link" href="{{ quloud_product_url(place) }}">{{ 'About Quloud' if language == 'en' else 'Quloudについて' }}</a></p>
+<p>{{ quemix_card_text | e }}</p>
+</li>
 {%- endmacro %}

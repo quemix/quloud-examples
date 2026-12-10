@@ -67,9 +67,8 @@ html[data-theme="dark"] .slide-style-table caption {
 
 /* 本文中の用語リンク（技術ノートへのリンク、:ref:、:numref:、:doc:）と数式の番号へのリンク（:eq:）は、
    技術ノートの用語リンク（solid-links.css）にならい、ホバー・フォーカス時だけ下線を出す。配布ファイルのリンクは下線を残す。
-   トップ末尾のQuloudの案内カードのタイトルのリンクも、事例のカードのタイトル（:doc:）と同じにする */
-.bd-article a.reference:is(.external, [href*="#equation-"], :has(> .std-ref, > .std-numref, > .doc)):not(:hover, :focus-visible),
-.bd-footer-article .quloud-card__link:not(:hover, :focus-visible) {
+   一覧の最後のQuloudの案内カードのタイトルのリンク（external）も、事例のカードのタイトル（:doc:）と同じになる */
+.bd-article a.reference:is(.external, [href*="#equation-"], :has(> .std-ref, > .std-numref, > .doc)):not(:hover, :focus-visible) {
     text-decoration-line: none;
 }
 
@@ -161,27 +160,19 @@ html[data-theme="dark"] .slide-style-table caption {
     margin: 0;
 }
 
-/* トップ末尾のQuloudの案内カードも、事例のカードと同じ見た目にする（最下段で幅2倍）。
-   カードの上は事例の行の間隔（--case-gap）だけあける */
-.case-list > ul > li,
-.bd-footer-article .quloud-card {
+/* Quloudの案内カード（li.quloud-card。_ext/quemix_card.py が一覧の最後に足す）も、一覧のほかの項目と同じ規則が効く */
+.case-list > ul > li {
     padding: 1rem 1.15rem;
     border: 1px solid var(--pst-color-border);
     border-radius: 0.5rem;
     background: var(--pst-color-surface);
 }
 
-.bd-footer-article .quloud-card {
-    margin-top: var(--case-gap);
-}
-
-.case-list > ul > li > p,
-.bd-footer-article .quloud-card > p {
+.case-list > ul > li > p {
     margin: 0;
 }
 
-.case-list > ul > li > p:first-child,
-.bd-footer-article .quloud-card > p:first-child {
+.case-list > ul > li > p:first-child {
     margin-bottom: 0.35rem;
     font-size: 1.075rem;
     font-weight: 650;

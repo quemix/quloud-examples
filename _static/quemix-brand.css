@@ -153,7 +153,7 @@ html[data-theme="dark"] {
     }
 }
 
-/* 製品ページ・公式サイトへのリンク（ヘッダー・フッター・カード）に、テーマの外部リンクと同じアイコンを付ける */
+/* 製品ページ・公式サイトへのリンク（ヘッダー・フッター・トップの一覧の案内カード）に、テーマの外部リンクと同じアイコンを付ける */
 .quloud-navbar-link::after,
 .quloud-footer-link::after,
 .quloud-card__link::after {
@@ -170,12 +170,4 @@ html[data-theme="dark"] {
 /* 狭い幅でも「Quemix公式サイトへ ↗」を途中で折り返さない */
 .quloud-footer-link {
     white-space: nowrap;
-}
-
-/* 案内カード（トップの本文末尾）。見た目（枠・余白・文字）は各サイトの CSS で決める。
-   本文は幅1200px以上で左に2rem（テーマの.bd-article）寄るので、本文末尾のカードも同じ左端にそろえる */
-@media (min-width: 1200px) {
-    .bd-footer-article .quloud-card {
-        margin-left: 2rem;
-    }
 }

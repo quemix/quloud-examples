@@ -22,9 +22,10 @@ sys.path.insert(0, os.path.abspath('_ext'))
 # cjk_linebreak: 日本語の文の途中で改行した原稿で、表示に空白が入らないようにする。
 # english_edition: 英語版（locales/en/published.txt のページ）と日本語版を相互にリンクし、未訳のページは原文への案内にする。
 # partner_links: 英語版で、技術ノートへのリンクを技術ノートの英語版へ向ける（英語版のあるページだけ）。
+# quemix_card: トップの一覧（case-list）の最後に Quloud の案内カードを入れる（技術ノートと共通）。
 extensions = [
     'sphinx.ext.mathjax', 'sphinx.ext.githubpages', 'cjk_linebreak', 'english_edition',
-    'partner_links',
+    'partner_links', 'quemix_card',
 ]
 
 templates_path = ['_templates']
@@ -67,7 +68,7 @@ html_title = 'Quloud Calculation Examples' if language == 'en' else 'Quloudの�
 html_short_title = html_title
 html_context = {
     'default_mode': 'light',
-    # Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html など、技術ノートと共通）のサイトごとの値。
+    # Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html・_ext/quemix_card.py など、技術ノートと共通）のサイトごとの値。
     'quemix_utm_source': 'quloud-examples',
     'quemix_card_text': (
         'The calculations on this site can be run on Quloud, a cloud computing platform.'
@@ -80,7 +81,7 @@ html_theme_options = {
     'navbar_center': ['examples-navbar', 'quloud-navbar-link'],
     'navbar_end': ['theme-switcher', 'language-switcher', 'quemix-logo'],
     'article_header_start': ['breadcrumbs', 'case-links'],
-    'article_footer_items': ['case-end', 'quloud-card-top'],
+    'article_footer_items': ['case-end'],
     'footer_start': ['copyright'],
     'footer_end': ['quloud-footer'],
     'navigation_depth': 2,

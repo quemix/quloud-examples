@@ -133,6 +133,7 @@
   "k点メッシュ": "k-Point Mesh",
   "vc-relax（格子定数最適化）": "vc-relax (Lattice Constant Optimization)",
   "β相・γ相の結晶構造": "Crystal Structures of the β and γ Phases",
+  "このサイトの計算は、クラウドの計算プラットフォームQuloudで実行できます。": "The calculations on this site can be run on Quloud, a cloud computing platform.",
   "このページでは": "On this page",
   "この数値実験から分かること": "What the Numerical Experiment Shows",
   "どの結果が「正しい」のか？": "Which Result Is “Correct”?",
