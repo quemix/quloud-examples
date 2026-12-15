@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:49+0900\n"
+"POT-Creation-Date: 2026-12-15 19:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -143,4 +143,18 @@ msgid "溶けた銅を異なる速さで冷やし、300 Kに戻った原子が�
 msgstr ""
 "Cools molten copper at different rates and studies how far the atoms "
 "recover the crystalline arrangement once back at 300 K."
+
+#: ../../index.rst:52
+msgid ":doc:`catalysis/index`"
+msgstr ":doc:`catalysis/index`"
+
+#: ../../index.rst:54
+msgid ""
+"Quantum "
+"ESPRESSOで8種の金属表面への水素原子の吸着の強さを求め、測定された交換電流密度と並べて、水素発生反応の触媒としての働きとの関係を調べます。"
+msgstr ""
+"Uses Quantum ESPRESSO to find how strongly a hydrogen atom adsorbs on the"
+" surfaces of eight metals and compares the results with measured exchange"
+" current densities to examine how adsorption relates to catalytic "
+"activity for the hydrogen evolution reaction."
 

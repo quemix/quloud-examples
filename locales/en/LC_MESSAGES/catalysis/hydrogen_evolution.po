@@ -1,0 +1,1688 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix Inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 19:53+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../catalysis/hydrogen_evolution.rst:3
+msgid "吸着が強い金属ほど、よい触媒なのか"
+msgstr "Does Stronger Adsorption Make a Metal a Better Catalyst?"
+
+#: ../../catalysis/hydrogen_evolution.rst:5
+msgid ""
+"水を電気分解すると、陰極では水素イオンが電子を受け取り、水素ガスが発生します（水素発生反応）。 この反応では、まず電極の表面に水素原子 H "
+"が吸着します。そのあと、吸着した H に別の水素イオンと電子が加わるか、吸着した H どうしが結びついて、H₂ として表面を離れます。 "
+"陰極に白金を使うと、ほかの多くの金属より小さな電圧で反応が進みます。 H "
+"を強くつかまえる金属ほど、よい触媒になるのでしょうか。それとも、つかまえた H を手放せなくなるのでしょうか。"
+msgstr ""
+"When water is electrolyzed, hydrogen ions take up electrons at the "
+"cathode and hydrogen gas evolves (the hydrogen evolution reaction). In "
+"this reaction, a hydrogen atom H first adsorbs on the electrode surface. "
+"Then either another hydrogen ion and an electron join the adsorbed H, or "
+"two adsorbed H atoms combine, and H₂ leaves the surface. With a platinum "
+"cathode, the reaction proceeds at a lower voltage than with many other "
+"metals. Does a metal become a better catalyst the more strongly it holds "
+"on to H? Or does it become unable to let go of the H it has caught?"
+
+#: ../../catalysis/hydrogen_evolution.rst:10
+msgid ""
+"この記事では、Pt、Pd、Ni、Rh、Ir、Cu、Au、Ag の8種の金属で、原子が最も密に並んだ (111) 面に H "
+"を1個置き、吸着の強さを第一原理計算で求めます。 "
+"振動の計算から零点振動の補正を求め、エントロピーの補正と合わせて、吸着エネルギーを吸着自由エネルギーに直します。 最後に、その値を Nørskov"
+" ら [11]_ が集めた交換電流密度の測定値と並べ、吸着の強さと触媒としての働きの関係を確かめます。"
+msgstr ""
+"In this article, we place one H atom on the (111) surface of each of "
+"eight metals (Pt, Pd, Ni, Rh, Ir, Cu, Au, and Ag) and calculate the "
+"adsorption strength from first principles. The (111) surface is the plane"
+" in which the atoms are most densely packed. We obtain the zero-point "
+"vibration correction from vibrational calculations and, together with the"
+" entropy correction, convert the adsorption energy into the adsorption "
+"free energy. Finally, we compare these values with the measured exchange "
+"current densities collected by Nørskov et al. [11]_ to examine how the "
+"adsorption strength relates to catalytic activity."
+
+#: ../../catalysis/hydrogen_evolution.rst:17
+msgid "表面のモデルと計算条件"
+msgstr "Surface Model and Calculation Conditions"
+
+#: ../../catalysis/hydrogen_evolution.rst:19
+msgid ""
+"各金属のバルク（結晶内部）の格子定数を求め、そこから4層の薄い板（スラブ）を切り出します。 "
+"板は面内に2×2の大きさで、1層に4原子が並びます。その片面に H を1個置くので、表面の原子4個あたり H が1個（被覆率1/4）です。 "
+"周期的に並ぶ板の間には15 Åの真空を置き、下の2層を結晶内部の位置に固定して、上の2層と H の位置を緩和します。"
+msgstr ""
+"We determine the lattice constant of each metal in the bulk (the crystal "
+"interior) and cut a thin four-layer plate (slab) from it. The slab "
+"measures 2×2 in the plane, with four atoms per layer. We place one H atom"
+" on one side, giving one H per four surface atoms (coverage 1/4). The "
+"periodically repeated slabs are separated by 15 Å of vacuum. We fix the "
+"bottom two layers at their bulk positions and relax the top two layers "
+"and H."
+
+#: ../../catalysis/hydrogen_evolution.rst:23
+msgid ""
+"H を置く場所の候補は、 :numref:`fig-her-sites` の3つです。 表面の原子1個の真上が "
+"top、表面の原子3個に囲まれたくぼみのうち、真下の第2層に原子があるものが hcp、真下に第2層の原子がなく第3層の原子があるものが fcc "
+"です。 fcc と hcp "
+"の呼び名は、その位置に次の層の原子を積むと、それぞれ面心立方（fcc）と六方最密（hcp）の積み方になることから来ています。"
+msgstr ""
+":numref:`fig-her-sites` shows the three candidate sites for H. The top "
+"site lies directly above one surface atom. Of the hollows surrounded by "
+"three surface atoms, the hcp site has a second-layer atom directly below "
+"it, and the fcc site has a third-layer atom, not a second-layer atom, "
+"directly below it. The names fcc and hcp come from the stacking: an atom "
+"of the next layer placed at an fcc site gives face-centered cubic (fcc) "
+"stacking, and one placed at an hcp site gives hexagonal close-packed "
+"(hcp) stacking."
+
+#: ../../catalysis/hydrogen_evolution.rst:27
+msgid ""
+"Pt(111) のスラブを上から見た図。最表面、第2層、第3層の原子を濃い灰色から薄い灰色で描き、fcc、hcp、top の各サイトに置いた H "
+"の緩和後の位置を色と形で示す。"
+msgstr ""
+"Top view of the Pt(111) slab. Atoms of the outermost, second, and third "
+"layers are drawn from dark to light gray, and the relaxed positions of H "
+"placed at the fcc, hcp, and top sites are shown by color and shape."
+
+#: ../../catalysis/hydrogen_evolution.rst:33
+msgid ""
+"Pt(111) の2×2のスラブを上から見た図。灰色の円は上から3層の Pt 原子で、平行四辺形が計算に使ったセル。色の付いた印は、H を "
+"fcc、hcp、top に置いた3つの別々の計算で緩和したあとの H の位置を1枚に重ねたもの。hcp の H の真下には第2層の原子、fcc の"
+" H の真下には第3層の原子がある。"
+msgstr ""
+"Top view of the 2×2 Pt(111) slab. The gray circles are Pt atoms in the "
+"top three layers, and the parallelogram is the cell used in the "
+"calculations. The colored markers show, in one figure, the relaxed H "
+"positions from three separate calculations with H placed at the fcc, hcp,"
+" and top sites. A second-layer atom lies directly below the hcp H, and a "
+"third-layer atom directly below the fcc H."
+
+#: ../../catalysis/hydrogen_evolution.rst:35
+msgid ""
+"計算条件を :numref:`tab-her-conditions` にまとめます。 密度汎関数理論の計算には Quantum ESPRESSO "
+"7.5 [1]_ [2]_ を使い、交換相関汎関数は PBE [3]_ です。 H₂ "
+"分子は、エネルギーの基準にするため、スラブと同じ条件で大きな立方体の箱に1個だけ置いて計算します。"
+msgstr ""
+":numref:`tab-her-conditions` summarizes the calculation conditions. We "
+"use Quantum ESPRESSO 7.5 [1]_ [2]_ for the density functional theory "
+"calculations, with the PBE [3]_ exchange-correlation functional. To serve"
+" as the energy reference, a single H₂ molecule is calculated in a large "
+"cubic box under the same conditions as the slabs."
+
+#: ../../catalysis/hydrogen_evolution.rst:39
+#, python-brace-format
+msgid ""
+"計算条件。すべての計算でQuantum ESPRESSO 7.5、PBE（ :numref:`{number}節 <her-"
+"functional>` の確かめを除く）、PAW擬ポテンシャル（PSlibrary 1.0.0 [4]_ ）、波動関数のカットオフ70 "
+"Ry、電荷密度のカットオフ700 Ry、Marzari–Vanderbiltのスメアリング [5]_ （幅0.02 Ry）を使用。"
+msgstr ""
+"Calculation conditions. All calculations use Quantum ESPRESSO 7.5, PBE "
+"(except for the check in :numref:`Section {number} <her-functional>`), "
+"PAW pseudopotentials (PSlibrary 1.0.0 [4]_), a wavefunction cutoff of 70 "
+"Ry, a charge-density cutoff of 700 Ry, and Marzari–Vanderbilt smearing "
+"[5]_ (width 0.02 Ry)."
+
+#: ../../catalysis/hydrogen_evolution.rst:46
+msgid "対象"
+msgstr "System"
+
+#: ../../catalysis/hydrogen_evolution.rst:47
+msgid "条件"
+msgstr "Conditions"
+
+#: ../../catalysis/hydrogen_evolution.rst:48
+msgid "バルク"
+msgstr "Bulk"
+
+#: ../../catalysis/hydrogen_evolution.rst:49
+msgid ""
+"1原子のfcc原始胞。k点16×16×16。格子を緩和（残る圧力0.1 kbar以下。NiとIrは数値の精度の限界で0.55 kbarと0.19 "
+"kbarで止まり、格子定数への影響は約0.0003 Å）。Niだけ磁性を考える（スピン分極、Niの初期スピン0.5）。"
+msgstr ""
+"One-atom fcc primitive cell. k-points 16×16×16. Lattice relaxed (residual"
+" pressure 0.1 kbar or less; for Ni and Ir, the relaxation stopped at 0.55"
+" kbar and 0.19 kbar because of the limit of numerical precision, with an "
+"effect of about 0.0003 Å on the lattice constant). Magnetism included "
+"only for Ni (spin-polarized, starting magnetization of Ni 0.5)."
+
+#: ../../catalysis/hydrogen_evolution.rst:50
+#: ../../catalysis/hydrogen_evolution.rst:331
+msgid "スラブ"
+msgstr "Slab"
+
+#: ../../catalysis/hydrogen_evolution.rst:51
+msgid ""
+"面は (111)、大きさは2×2、4層、真空15 Å。バルクで求めた格子定数から切り出す。k点8×8×1。下2層を固定し、力の各成分が0.01 "
+"eV/Å以下になるまで緩和。"
+msgstr ""
+"Surface (111), size 2×2, four layers, 15 Å vacuum. Cut using the lattice "
+"constant obtained for the bulk. k-points 8×8×1. Bottom two layers fixed; "
+"relaxed until every force component is 0.01 eV/Å or less."
+
+#: ../../catalysis/hydrogen_evolution.rst:52
+msgid "H"
+msgstr "H"
+
+#: ../../catalysis/hydrogen_evolution.rst:53
+msgid "スラブの片面に1個（被覆率1/4）。fcc、hcp、topの3サイトで別々に緩和。"
+msgstr ""
+"One atom on one side of the slab (coverage 1/4). Relaxed separately at "
+"the fcc, hcp, and top sites."
+
+#: ../../catalysis/hydrogen_evolution.rst:54
+msgid "H₂"
+msgstr "H₂"
+
+#: ../../catalysis/hydrogen_evolution.rst:55
+msgid "一辺15.9 Å（30 bohr）の立方体の箱に1分子。k点はΓ点のみ。"
+msgstr ""
+"One molecule in a cubic box 15.9 Å (30 bohr) on a side. k-points: Γ point"
+" only."
+
+#: ../../catalysis/hydrogen_evolution.rst:56
+msgid "振動"
+msgstr "Vibrations"
+
+#: ../../catalysis/hydrogen_evolution.rst:57
+msgid "最も安定なサイトに置いたHと、H₂の振動数を密度汎関数摂動論 [6]_ でΓ点について計算。スラブではHだけを動かし、金属原子は止める。"
+msgstr ""
+"Frequencies of H at the most stable site and of H₂, calculated at the Γ "
+"point with density functional perturbation theory [6]_. For the slabs, "
+"only H is displaced and the metal atoms are held fixed."
+
+#: ../../catalysis/hydrogen_evolution.rst:59
+#, python-brace-format
+msgid ""
+"バルクの格子定数を、零点振動による膨張を除いた実験値 [7]_ と比べたのが :numref:`tab-her-lattice` です。 "
+"8種とも実験値より0.3〜2.5%大きく、PBE で格子定数がやや長く出る、よく知られた傾向どおりです。 同じ文献には、同じ PBE "
+"を擬ポテンシャルを使わない全電子法で解いた値も載っています。今回の値との差は0.017 "
+"Å以内で、擬ポテンシャルとカットオフの選び方による誤差は小さいことが分かります。 カットオフ、k点、スラブの層の数と真空の厚さを変えたときの "
+":math:`\\Delta E_\\mathrm{H}` の変化は、再現ページの :numref:`{number}節 <cat-"
+"checks>` にまとめています（変化は0.004 eV 以下）。"
+msgstr ""
+":numref:`tab-her-lattice` compares the bulk lattice constants with "
+"experimental values from which the expansion due to zero-point vibration "
+"has been removed [7]_. For all eight metals, the calculated values are "
+"0.3–2.5% larger than experiment, in line with the well-known tendency of "
+"PBE to give slightly long lattice constants. The same reference also "
+"lists values for the same PBE functional obtained with an all-electron "
+"method, which uses no pseudopotentials. Our values agree with them to "
+"within 0.017 Å, which shows that the choice of pseudopotentials and "
+"cutoffs introduces only small errors. Varying the cutoff, k-points, "
+"number of slab layers, and vacuum thickness changes :math:`\\Delta "
+"E_\\mathrm{H}` by 0.004 eV or less (:numref:`Section {number} <cat-"
+"checks>` of the reproduction page)."
+
+#: ../../catalysis/hydrogen_evolution.rst:64
+msgid ""
+"fccの格子定数（Å）。実験値と全電子法のPBEは、Haoら [7]_ のTable IIIの値。実験値は、Haasら [8]_ "
+"が集めた値からHaoらが零点振動による膨張を差し引いたもの。差は計算値と実験値の差の実験値に対する割合。"
+msgstr ""
+"Lattice constants of the fcc metals (Å). The experimental and all-"
+"electron PBE values are from Table III of Hao et al. [7]_. The "
+"experimental values are those compiled by Haas et al. [8]_, from which "
+"Hao et al. subtracted the expansion due to zero-point vibration. The "
+"difference is the deviation of the calculated value from experiment, "
+"relative to the experimental value."
+
+#: ../../catalysis/hydrogen_evolution.rst:70
+#: ../../catalysis/hydrogen_evolution.rst:196
+#: ../../catalysis/hydrogen_evolution.rst:362
+msgid "金属"
+msgstr "Metal"
+
+#: ../../catalysis/hydrogen_evolution.rst:71
+msgid "計算"
+msgstr "Calculated"
+
+#: ../../catalysis/hydrogen_evolution.rst:72
+msgid "実験"
+msgstr "Experiment"
+
+#: ../../catalysis/hydrogen_evolution.rst:73
+msgid "差"
+msgstr "Difference"
+
+#: ../../catalysis/hydrogen_evolution.rst:74
+msgid "全電子法のPBE"
+msgstr "All-electron PBE"
+
+#: ../../catalysis/hydrogen_evolution.rst:75
+#: ../../catalysis/hydrogen_evolution.rst:214
+#: ../../catalysis/hydrogen_evolution.rst:380
+msgid "Ni"
+msgstr "Ni"
+
+#: ../../catalysis/hydrogen_evolution.rst:76
+#: ../../catalysis/hydrogen_evolution.rst:381
+msgid "3.521"
+msgstr "3.521"
+
+#: ../../catalysis/hydrogen_evolution.rst:77
+msgid "3.509"
+msgstr "3.509"
+
+#: ../../catalysis/hydrogen_evolution.rst:78
+msgid "+0.3%"
+msgstr "+0.3%"
+
+#: ../../catalysis/hydrogen_evolution.rst:79
+msgid "3.517"
+msgstr "3.517"
+
+#: ../../catalysis/hydrogen_evolution.rst:80
+#: ../../catalysis/hydrogen_evolution.rst:208
+msgid "Rh"
+msgstr "Rh"
+
+#: ../../catalysis/hydrogen_evolution.rst:81
+#: ../../catalysis/hydrogen_evolution.rst:84
+msgid "3.827"
+msgstr "3.827"
+
+#: ../../catalysis/hydrogen_evolution.rst:82
+msgid "3.793"
+msgstr "3.793"
+
+#: ../../catalysis/hydrogen_evolution.rst:83
+msgid "+0.9%"
+msgstr "+0.9%"
+
+#: ../../catalysis/hydrogen_evolution.rst:85
+#: ../../catalysis/hydrogen_evolution.rst:232
+#: ../../catalysis/hydrogen_evolution.rst:374
+msgid "Cu"
+msgstr "Cu"
+
+#: ../../catalysis/hydrogen_evolution.rst:86
+#: ../../catalysis/hydrogen_evolution.rst:375
+msgid "3.629"
+msgstr "3.629"
+
+#: ../../catalysis/hydrogen_evolution.rst:87
+msgid "3.595"
+msgstr "3.595"
+
+#: ../../catalysis/hydrogen_evolution.rst:88
+#: ../../catalysis/hydrogen_evolution.rst:93
+msgid "+1.0%"
+msgstr "+1.0%"
+
+#: ../../catalysis/hydrogen_evolution.rst:89
+msgid "3.630"
+msgstr "3.630"
+
+#: ../../catalysis/hydrogen_evolution.rst:90
+#: ../../catalysis/hydrogen_evolution.rst:226
+msgid "Ir"
+msgstr "Ir"
+
+#: ../../catalysis/hydrogen_evolution.rst:91
+#: ../../catalysis/hydrogen_evolution.rst:94
+msgid "3.872"
+msgstr "3.872"
+
+#: ../../catalysis/hydrogen_evolution.rst:92
+msgid "3.832"
+msgstr "3.832"
+
+#: ../../catalysis/hydrogen_evolution.rst:95
+#: ../../catalysis/hydrogen_evolution.rst:220
+#: ../../catalysis/hydrogen_evolution.rst:368
+msgid "Pt"
+msgstr "Pt"
+
+#: ../../catalysis/hydrogen_evolution.rst:96
+#: ../../catalysis/hydrogen_evolution.rst:369
+msgid "3.975"
+msgstr "3.975"
+
+#: ../../catalysis/hydrogen_evolution.rst:97
+msgid "3.913"
+msgstr "3.913"
+
+#: ../../catalysis/hydrogen_evolution.rst:98
+msgid "+1.6%"
+msgstr "+1.6%"
+
+#: ../../catalysis/hydrogen_evolution.rst:99
+msgid "3.971"
+msgstr "3.971"
+
+#: ../../catalysis/hydrogen_evolution.rst:100
+#: ../../catalysis/hydrogen_evolution.rst:202
+msgid "Pd"
+msgstr "Pd"
+
+#: ../../catalysis/hydrogen_evolution.rst:101
+msgid "3.949"
+msgstr "3.949"
+
+#: ../../catalysis/hydrogen_evolution.rst:102
+msgid "3.876"
+msgstr "3.876"
+
+#: ../../catalysis/hydrogen_evolution.rst:103
+msgid "+1.9%"
+msgstr "+1.9%"
+
+#: ../../catalysis/hydrogen_evolution.rst:104
+msgid "3.932"
+msgstr "3.932"
+
+#: ../../catalysis/hydrogen_evolution.rst:105
+#: ../../catalysis/hydrogen_evolution.rst:244
+msgid "Ag"
+msgstr "Ag"
+
+#: ../../catalysis/hydrogen_evolution.rst:106
+msgid "4.153"
+msgstr "4.153"
+
+#: ../../catalysis/hydrogen_evolution.rst:107
+msgid "4.063"
+msgstr "4.063"
+
+#: ../../catalysis/hydrogen_evolution.rst:108
+msgid "+2.2%"
+msgstr "+2.2%"
+
+#: ../../catalysis/hydrogen_evolution.rst:109
+msgid "4.150"
+msgstr "4.150"
+
+#: ../../catalysis/hydrogen_evolution.rst:110
+#: ../../catalysis/hydrogen_evolution.rst:238
+msgid "Au"
+msgstr "Au"
+
+#: ../../catalysis/hydrogen_evolution.rst:111
+msgid "4.163"
+msgstr "4.163"
+
+#: ../../catalysis/hydrogen_evolution.rst:112
+msgid "4.061"
+msgstr "4.061"
+
+#: ../../catalysis/hydrogen_evolution.rst:113
+msgid "+2.5%"
+msgstr "+2.5%"
+
+#: ../../catalysis/hydrogen_evolution.rst:114
+msgid "4.147"
+msgstr "4.147"
+
+#: ../../catalysis/hydrogen_evolution.rst:119
+msgid "吸着エネルギー"
+msgstr "Adsorption Energy"
+
+#: ../../catalysis/hydrogen_evolution.rst:121
+#, python-brace-format
+msgid ""
+"H の吸着の強さを、気体の H₂ を基準にした吸着エネルギー :math:`\\Delta E_\\mathrm{H}` で表します（式 :eq"
+":`her-de`）。"
+msgstr ""
+"We express the adsorption strength of H by the adsorption energy "
+":math:`\\Delta E_\\mathrm{H}`, referenced to gas-phase H₂ (Equation :eq"
+":`her-de`)."
+
+#: ../../catalysis/hydrogen_evolution.rst:123
+#, python-brace-format
+msgid ""
+"\\Delta E_\\mathrm{H} = E(\\text{スラブ}+\\mathrm{H}) - E(\\text{スラブ}) - "
+"\\frac{1}{2} E(\\mathrm{H_2})"
+msgstr ""
+"\\Delta E_\\mathrm{H} = E(\\text{slab}+\\mathrm{H}) - E(\\text{slab}) - "
+"\\frac{1}{2} E(\\mathrm{H_2})"
+
+#: ../../catalysis/hydrogen_evolution.rst:128
+#, python-brace-format
+msgid ""
+"右辺の3つの項は、それぞれ H を置いて緩和したスラブ、H のない清浄なスラブ、H₂ 分子の全エネルギーです。 :math:`\\Delta "
+"E_\\mathrm{H}` が負なら、H は気体の H₂ の中にいるより、表面に吸着した方がエネルギーが低くなります。 "
+":math:`\\Delta E_\\mathrm{H}` が低い（負で絶対値が大きい）ほど、吸着が強いことを表します。 "
+"基準の取り方と被覆率による違いは、技術ノートの\\ `吸着エネルギーと被覆率 <https://technical-"
+"notes.quemix.com/electronic/adsorption_energy.html#adsorption-energy-"
+"definition>`__\\ にまとめています。"
+msgstr ""
+"The three terms on the right-hand side are the total energies of the "
+"relaxed slab with H, the clean slab without H, and the H₂ molecule. A "
+"negative :math:`\\Delta E_\\mathrm{H}` means that H has a lower energy "
+"when adsorbed on the surface than in gas-phase H₂. The lower (the more "
+"negative) :math:`\\Delta E_\\mathrm{H}`, the stronger the adsorption. How"
+" the choice of reference and the coverage affect the value is discussed "
+"in \\ `Adsorption Energy and Coverage <https://technical-"
+"notes.quemix.com/electronic/adsorption_energy.html#adsorption-energy-"
+"definition>`__\\  in the Technical Notes."
+
+#: ../../catalysis/hydrogen_evolution.rst:133
+#, python-brace-format
+msgid ""
+":numref:`fig-her-de` は、8種の金属の3つのサイトで求めた :math:`\\Delta E_\\mathrm{H}` です。"
+" 緩和のあとも、24件すべてで H は置いたサイトにとどまりました。"
+msgstr ""
+":numref:`fig-her-de` shows :math:`\\Delta E_\\mathrm{H}` at the three "
+"sites for the eight metals. After relaxation, H stayed at its initial "
+"site in all 24 cases."
+
+#: ../../catalysis/hydrogen_evolution.rst:136
+msgid ""
+"8種の金属の (111) 面で、fcc、hcp、top の各サイトに置いた H の吸着エネルギー。左から "
+"Pd、Rh、Ni、Pt、Ir、Cu、Au、Ag の順で吸着が弱くなり、Au と Ag では正になる。"
+msgstr ""
+"The adsorption energy of H at the fcc, hcp, and top sites on the (111) "
+"surfaces of eight metals. From left to right, adsorption weakens in the "
+"order Pd, Rh, Ni, Pt, Ir, Cu, Au, Ag, and the adsorption energy is "
+"positive for Au and Ag."
+
+#: ../../catalysis/hydrogen_evolution.rst:142
+#, python-brace-format
+msgid ""
+"各金属の (111) 面の3サイトでの :math:`\\Delta E_\\mathrm{H}` （式 :eq:`her-de` "
+"）。金属は、最も安定なサイトの :math:`\\Delta E_\\mathrm{H}` が低い順に左から配置。0 の横線は H₂ "
+"と同じエネルギー。"
+msgstr ""
+":math:`\\Delta E_\\mathrm{H}` at the three sites on the (111) surface of "
+"each metal (Equation :eq:`her-de`). Metals are ordered from left to right"
+" by increasing :math:`\\Delta E_\\mathrm{H}` at the most stable site. The"
+" horizontal line at 0 marks the energy of H₂."
+
+#: ../../catalysis/hydrogen_evolution.rst:144
+msgid ":numref:`fig-her-de` から、次のことが読み取れます。"
+msgstr ":numref:`fig-her-de` shows the following."
+
+#: ../../catalysis/hydrogen_evolution.rst:146
+msgid "Ir を除く7種では fcc が最も安定です。fcc と hcp の差は、8種とも0.01〜0.05 eV と小さくなっています。"
+msgstr ""
+"For the seven metals other than Ir, fcc is the most stable site. The "
+"difference between fcc and hcp is small for all eight metals, 0.01–0.05 "
+"eV."
+
+#: ../../catalysis/hydrogen_evolution.rst:147
+msgid ""
+"top は、Pd、Ni、Rh、Cu、Au、Ag で fcc より0.27〜0.63 eV 高くなります。Pt では fcc との差が0.04 eV"
+" しかなく、Ir では top が fcc より0.02 eV 低く、最も安定です。"
+msgstr ""
+"The top site is 0.27–0.63 eV higher in energy than fcc for Pd, Ni, Rh, "
+"Cu, Au, and Ag. For Pt, it is only 0.04 eV above fcc, and for Ir, top is "
+"0.02 eV lower than fcc and is the most stable site."
+
+#: ../../catalysis/hydrogen_evolution.rst:148
+#, python-brace-format
+msgid ""
+"最も安定なサイトの :math:`\\Delta E_\\mathrm{H}` は、Pd（−0.573 eV）、Rh、Ni "
+"が最も低く、Pt（−0.471 eV）、Ir、Cu（−0.232 eV）の順に高くなります。Au と Ag では正で、H は H₂ "
+"でいる方が安定です。"
+msgstr ""
+":math:`\\Delta E_\\mathrm{H}` at the most stable site is lowest for Pd "
+"(−0.573 eV), Rh, and Ni, and rises in the order Pt (−0.471 eV), Ir, Cu "
+"(−0.232 eV). For Au and Ag, it is positive: H is more stable as H₂."
+
+#: ../../catalysis/hydrogen_evolution.rst:150
+#, python-brace-format
+msgid ""
+"H の吸着の強さは、金属によって0.7 eV 以上も違います。 では、この強さと触媒としての働きはどう結びつくのでしょうか。 その前に、 "
+":math:`\\Delta E_\\mathrm{H}` を、室温での反応を議論できる自由エネルギーに直します。"
+msgstr ""
+"The adsorption strength of H differs by more than 0.7 eV among the "
+"metals. How, then, is this strength related to catalytic activity? Before"
+" answering that, we convert :math:`\\Delta E_\\mathrm{H}` into a free "
+"energy, which lets us discuss reactions at room temperature."
+
+#: ../../catalysis/hydrogen_evolution.rst:157
+msgid "吸着自由エネルギー"
+msgstr "Adsorption Free Energy"
+
+#: ../../catalysis/hydrogen_evolution.rst:159
+#, python-brace-format
+msgid ""
+"式 :eq:`her-de` は、原子が止まっているとした全エネルギーの差です。 室温で気体の H₂ と表面の H "
+"のどちらが安定かを比べるには、原子の振動と気体の乱雑さ（エントロピー）を含めた自由エネルギーの差、吸着自由エネルギー :math:`\\Delta"
+" G_\\mathrm{H}` を使います（式 :eq:`her-dg`）。"
+msgstr ""
+"Equation :eq:`her-de` is a difference of total energies with the atoms "
+"held still. To judge which is more stable at room temperature, gas-phase "
+"H₂ or H on the surface, we use the difference in free energy that "
+"includes atomic vibrations and the disorder (entropy) of the gas: the "
+"adsorption free energy :math:`\\Delta G_\\mathrm{H}` (Equation :eq:`her-"
+"dg`)."
+
+#: ../../catalysis/hydrogen_evolution.rst:162
+#, python-brace-format
+msgid ""
+"\\Delta G_\\mathrm{H} = \\Delta E_\\mathrm{H} + \\Delta E_\\mathrm{ZPE} -"
+" T \\Delta S"
+msgstr ""
+"\\Delta G_\\mathrm{H} = \\Delta E_\\mathrm{H} + \\Delta E_\\mathrm{ZPE} -"
+" T \\Delta S"
+
+#: ../../catalysis/hydrogen_evolution.rst:167
+#, python-brace-format
+msgid ""
+":math:`\\Delta E_\\mathrm{ZPE}` は零点振動のエネルギーの差です。 量子力学では、振動数 "
+":math:`\\tilde{\\nu}` （波数）の振動子は最低の状態でも :math:`\\frac{1}{2} "
+"hc\\tilde{\\nu}` のエネルギーを持ちます。 吸着した H の3つの振動の零点エネルギーの和から、H₂ "
+"の伸縮振動の零点エネルギーの半分を引いたものが :math:`\\Delta E_\\mathrm{ZPE}` です（式 :eq:`her-"
+"dzpe`）。"
+msgstr ""
+":math:`\\Delta E_\\mathrm{ZPE}` is the difference in zero-point "
+"vibrational energy. In quantum mechanics, an oscillator with frequency "
+":math:`\\tilde{\\nu}` (in wavenumbers) has an energy of "
+":math:`\\frac{1}{2} hc\\tilde{\\nu}` even in its lowest state. "
+":math:`\\Delta E_\\mathrm{ZPE}` is the sum of the zero-point energies of "
+"the three vibrations of adsorbed H minus half the zero-point energy of "
+"the H₂ stretching vibration (Equation :eq:`her-dzpe`)."
+
+#: ../../catalysis/hydrogen_evolution.rst:171
+msgid ""
+"\\Delta E_\\mathrm{ZPE} = \\sum_{i=1}^{3} \\frac{1}{2} hc\\tilde{\\nu}_i "
+"- \\frac{1}{2} \\cdot \\frac{1}{2} hc\\tilde{\\nu}_{\\mathrm{H_2}}"
+msgstr ""
+"\\Delta E_\\mathrm{ZPE} = \\sum_{i=1}^{3} \\frac{1}{2} hc\\tilde{\\nu}_i "
+"- \\frac{1}{2} \\cdot \\frac{1}{2} hc\\tilde{\\nu}_{\\mathrm{H_2}}"
+
+#: ../../catalysis/hydrogen_evolution.rst:176
+msgid ""
+"振動数は、密度汎関数摂動論で原子間の力の定数を求めて計算します。 金属原子は H の58〜195倍重いので、H "
+"が振動する間、金属原子はほとんど動きません。そこで、金属原子を止めて H だけを動かした振動を求めます。 この近似が成り立つかは、あとで Pt "
+"で確かめます。 調和振動の振動数の意味と、実測の振動数との違いは、技術ノートの\\ `調和振動数と実測の基本振動数 <https"
+"://technical-notes.quemix.com/electronic/harmonic_frequencies.html"
+"#harmonic-vs-anharmonic>`__\\ にまとめています。"
+msgstr ""
+"We obtain the frequencies from the interatomic force constants calculated"
+" with density functional perturbation theory. The metal atoms are 58–195 "
+"times heavier than H, so they barely move while H vibrates. We therefore "
+"calculate the vibrations with the metal atoms held fixed and only H "
+"displaced. We check this approximation later for Pt. The meaning of "
+"harmonic frequencies and how they differ from measured frequencies are "
+"explained in \\ `Harmonic Frequencies and Observed Fundamental "
+"Frequencies <https://technical-"
+"notes.quemix.com/electronic/harmonic_frequencies.html#harmonic-vs-"
+"anharmonic>`__\\  in the Technical Notes."
+
+#: ../../catalysis/hydrogen_evolution.rst:181
+#, python-brace-format
+msgid ""
+":math:`-T\\Delta S` は、エントロピーの変化による項です。 気体の H₂ は空間を自由に飛び回るので、表面に固定された H "
+"よりはるかにエントロピーが大きく、吸着すると H₂ の半分のエントロピーが失われます。 吸着した H のエントロピーは小さいとして無視すると、 "
+":math:`-T\\Delta S = \\frac{1}{2} T S^\\circ(\\mathrm{H_2})` です。 H₂ "
+"の標準エントロピー :math:`S^\\circ(\\mathrm{H_2}) = 130.680` J K⁻¹ mol⁻¹（298.15 "
+"K、1 bar） [9]_ から、298.15 K で :math:`-T\\Delta S = +0.202` eV になります。"
+msgstr ""
+":math:`-T\\Delta S` is the term arising from the change in entropy. Gas-"
+"phase H₂ moves freely through space, so its entropy is far larger than "
+"that of H fixed on the surface, and each H atom that adsorbs loses the "
+"entropy of half an H₂ molecule. Neglecting the small entropy of adsorbed "
+"H gives :math:`-T\\Delta S = \\frac{1}{2} T S^\\circ(\\mathrm{H_2})`. "
+"From the standard entropy of H₂, :math:`S^\\circ(\\mathrm{H_2}) = "
+"130.680` J K⁻¹ mol⁻¹ (298.15 K, 1 bar) [9]_, we obtain :math:`-T\\Delta S"
+" = +0.202` eV at 298.15 K."
+
+#: ../../catalysis/hydrogen_evolution.rst:186
+msgid ""
+"最も安定なサイトで求めた H の振動数と、式 :eq:`her-dg` の各項を :numref:`tab-her-dg` に示します。 H₂ "
+"の伸縮振動の振動数は4312.5 cm⁻¹ で、分光測定から求めた調和振動数4401.2 cm⁻¹ [10]_ より2.0%小さくなっています。 "
+"式 :eq:`her-dzpe` で引く、H₂ の零点エネルギーの半分は0.134 eV です。"
+msgstr ""
+":numref:`tab-her-dg` lists the H frequencies at the most stable site and "
+"each term of Equation :eq:`her-dg`. The calculated stretching frequency "
+"of H₂ is 4312.5 cm⁻¹, 2.0% lower than the harmonic frequency of 4401.2 "
+"cm⁻¹ derived from spectroscopic measurements [10]_. Half the zero-point "
+"energy of H₂, which is subtracted in Equation :eq:`her-dzpe`, is 0.134 "
+"eV."
+
+#: ../../catalysis/hydrogen_evolution.rst:190
+msgid ""
+"最も安定なサイトでのHの振動数と、式 :eq:`her-dg` の各項（eV）。振動数は低い順で、3つ目が面に垂直な振動。−TΔSは全金属で "
+"+0.202 eV。値は小数3桁に丸めた表示値で、和は丸めの分だけずれる場合あり。"
+msgstr ""
+"H frequencies at the most stable site and the terms of Equation :eq:`her-"
+"dg` (eV). Frequencies are listed in increasing order; the third is the "
+"vibration perpendicular to the surface. −TΔS is +0.202 eV for all metals."
+" Values are rounded to three decimal places, so a total may not exactly "
+"equal the sum of the displayed terms."
+
+#: ../../catalysis/hydrogen_evolution.rst:197
+msgid "サイト"
+msgstr "Site"
+
+#: ../../catalysis/hydrogen_evolution.rst:198
+msgid "Hの振動数（cm⁻¹）"
+msgstr "H frequencies (cm⁻¹)"
+
+#: ../../catalysis/hydrogen_evolution.rst:199
+msgid "ΔE\\ :sub:`H`"
+msgstr "ΔE\\ :sub:`H`"
+
+#: ../../catalysis/hydrogen_evolution.rst:200
+msgid "ΔE\\ :sub:`ZPE`"
+msgstr "ΔE\\ :sub:`ZPE`"
+
+#: ../../catalysis/hydrogen_evolution.rst:201
+msgid "ΔG\\ :sub:`H`"
+msgstr "ΔG\\ :sub:`H`"
+
+#: ../../catalysis/hydrogen_evolution.rst:203
+#: ../../catalysis/hydrogen_evolution.rst:209
+#: ../../catalysis/hydrogen_evolution.rst:215
+#: ../../catalysis/hydrogen_evolution.rst:221
+#: ../../catalysis/hydrogen_evolution.rst:233
+#: ../../catalysis/hydrogen_evolution.rst:239
+#: ../../catalysis/hydrogen_evolution.rst:245
+#: ../../catalysis/hydrogen_evolution.rst:347
+msgid "fcc"
+msgstr "fcc"
+
+#: ../../catalysis/hydrogen_evolution.rst:204
+msgid "839、839、973"
+msgstr "839, 839, 973"
+
+#: ../../catalysis/hydrogen_evolution.rst:205
+msgid "−0.573"
+msgstr "−0.573"
+
+#: ../../catalysis/hydrogen_evolution.rst:206
+msgid "+0.031"
+msgstr "+0.031"
+
+#: ../../catalysis/hydrogen_evolution.rst:207
+msgid "−0.340"
+msgstr "−0.340"
+
+#: ../../catalysis/hydrogen_evolution.rst:210
+msgid "773、773、1098"
+msgstr "773, 773, 1098"
+
+#: ../../catalysis/hydrogen_evolution.rst:211
+msgid "−0.569"
+msgstr "−0.569"
+
+#: ../../catalysis/hydrogen_evolution.rst:212
+msgid "+0.030"
+msgstr "+0.030"
+
+#: ../../catalysis/hydrogen_evolution.rst:213
+msgid "−0.337"
+msgstr "−0.337"
+
+#: ../../catalysis/hydrogen_evolution.rst:216
+msgid "877、878、1137"
+msgstr "877, 878, 1137"
+
+#: ../../catalysis/hydrogen_evolution.rst:217
+#: ../../catalysis/hydrogen_evolution.rst:383
+msgid "−0.557"
+msgstr "−0.557"
+
+#: ../../catalysis/hydrogen_evolution.rst:218
+msgid "+0.046"
+msgstr "+0.046"
+
+#: ../../catalysis/hydrogen_evolution.rst:219
+msgid "−0.310"
+msgstr "−0.310"
+
+#: ../../catalysis/hydrogen_evolution.rst:222
+msgid "661、661、1050"
+msgstr "661, 661, 1050"
+
+#: ../../catalysis/hydrogen_evolution.rst:223
+#: ../../catalysis/hydrogen_evolution.rst:371
+msgid "−0.471"
+msgstr "−0.471"
+
+#: ../../catalysis/hydrogen_evolution.rst:224
+msgid "+0.013"
+msgstr "+0.013"
+
+#: ../../catalysis/hydrogen_evolution.rst:225
+msgid "−0.256"
+msgstr "−0.256"
+
+#: ../../catalysis/hydrogen_evolution.rst:227
+msgid "top"
+msgstr "top"
+
+#: ../../catalysis/hydrogen_evolution.rst:228
+msgid "408、408、2141"
+msgstr "408, 408, 2141"
+
+#: ../../catalysis/hydrogen_evolution.rst:229
+msgid "−0.419"
+msgstr "−0.419"
+
+#: ../../catalysis/hydrogen_evolution.rst:230
+msgid "+0.050"
+msgstr "+0.050"
+
+#: ../../catalysis/hydrogen_evolution.rst:231
+msgid "−0.167"
+msgstr "−0.167"
+
+#: ../../catalysis/hydrogen_evolution.rst:234
+msgid "873、873、1042"
+msgstr "873, 873, 1042"
+
+#: ../../catalysis/hydrogen_evolution.rst:235
+#: ../../catalysis/hydrogen_evolution.rst:377
+msgid "−0.232"
+msgstr "−0.232"
+
+#: ../../catalysis/hydrogen_evolution.rst:236
+msgid "+0.039"
+msgstr "+0.039"
+
+#: ../../catalysis/hydrogen_evolution.rst:237
+msgid "+0.009"
+msgstr "+0.009"
+
+#: ../../catalysis/hydrogen_evolution.rst:240
+msgid "718、718、826"
+msgstr "718, 718, 826"
+
+#: ../../catalysis/hydrogen_evolution.rst:241
+msgid "+0.133"
+msgstr "+0.133"
+
+#: ../../catalysis/hydrogen_evolution.rst:242
+msgid "+0.007"
+msgstr "+0.007"
+
+#: ../../catalysis/hydrogen_evolution.rst:243
+msgid "+0.341"
+msgstr "+0.341"
+
+#: ../../catalysis/hydrogen_evolution.rst:246
+msgid "765、772、802"
+msgstr "765, 772, 802"
+
+#: ../../catalysis/hydrogen_evolution.rst:247
+msgid "+0.166"
+msgstr "+0.166"
+
+#: ../../catalysis/hydrogen_evolution.rst:248
+msgid "+0.011"
+msgstr "+0.011"
+
+#: ../../catalysis/hydrogen_evolution.rst:249
+msgid "+0.380"
+msgstr "+0.380"
+
+#: ../../catalysis/hydrogen_evolution.rst:251
+msgid ":numref:`tab-her-dg` から、次のことが読み取れます。"
+msgstr ":numref:`tab-her-dg` shows the following."
+
+#: ../../catalysis/hydrogen_evolution.rst:253
+#, python-brace-format
+msgid ""
+"くぼみのサイト（fcc）の H "
+"の3つの振動のうち、値が等しいか近い2つは面に平行な振動、最も高い3つ目は面に垂直な振動です。垂直な振動は802〜1137 cm⁻¹ です。Ni "
+"と Ag で平行な2つの値がわずかに違うのは、計算で結晶の対称性を使えなかったためです（再現ページの :numref:`{number}節 "
+"<cat-phonon>` ）。"
+msgstr ""
+"Of the three vibrations of H at the hollow (fcc) site, the two with equal"
+" or nearly equal values are parallel to the surface, and the third, "
+"highest one is perpendicular to it. The perpendicular vibration lies at "
+"802–1137 cm⁻¹. The two parallel values differ slightly for Ni and Ag "
+"because crystal symmetry could not be used in these calculations "
+"(:numref:`Section {number} <cat-phonon>` of the reproduction page)."
+
+#: ../../catalysis/hydrogen_evolution.rst:254
+msgid ""
+"Ir の top の H は、真下の Ir 原子1個とだけ結合するので、垂直な振動が2141 cm⁻¹ と高く、平行な振動は408 cm⁻¹ "
+"と低くなります。"
+msgstr ""
+"H at the Ir top site binds to only the single Ir atom below it, so its "
+"perpendicular vibration is high, at 2141 cm⁻¹, and its parallel "
+"vibrations are low, at 408 cm⁻¹."
+
+#: ../../catalysis/hydrogen_evolution.rst:255
+#, python-brace-format
+msgid ""
+":math:`\\Delta E_\\mathrm{ZPE}` は +0.007〜+0.050 eV で、 :math:`-T\\Delta S`"
+" の +0.202 eV よりずっと小さい値です。2つを合わせた補正は +0.21〜+0.25 eV の範囲にあります。"
+msgstr ""
+":math:`\\Delta E_\\mathrm{ZPE}` is +0.007 to +0.050 eV, much smaller than"
+" :math:`-T\\Delta S` of +0.202 eV. The two corrections together fall in "
+"the range +0.21 to +0.25 eV."
+
+#: ../../catalysis/hydrogen_evolution.rst:256
+#, python-brace-format
+msgid ""
+"補正がどの金属でもほぼ同じなので、 :math:`\\Delta G_\\mathrm{H}` の金属による違いは、 :math:`\\Delta"
+" E_\\mathrm{H}` の違いでほとんど決まります。"
+msgstr ""
+"Because the correction is nearly the same for every metal, the "
+"differences in :math:`\\Delta G_\\mathrm{H}` among the metals are "
+"determined almost entirely by the differences in :math:`\\Delta "
+"E_\\mathrm{H}`."
+
+#: ../../catalysis/hydrogen_evolution.rst:258
+#, python-brace-format
+msgid ""
+"金属原子を止める近似を確かめるため、Pt の fcc では、スラブの全17原子を動かした振動も計算しました。 金属原子の振動は179 cm⁻¹ "
+"以下で、H の振動とははっきり分かれています。 この計算で主に H が動く3つの振動は662.6、662.6、1053.4 cm⁻¹ で、 "
+":math:`\\Delta E_\\mathrm{ZPE}` は +0.0138 eV でした。H だけを動かした値（+0.0134 "
+"eV）との差は0.0004 eV で、Pt では金属原子を止める近似による誤差は無視できます。 ただし、Pt は H "
+"の約194倍重く、8種の中で最も軽い Ni（約58倍）では確かめていません。"
+msgstr ""
+"To check the approximation of fixed metal atoms, we also calculated the "
+"vibrations for H at the fcc site of Pt with all 17 atoms of the slab free"
+" to move. The metal-atom vibrations lie at 179 cm⁻¹ or below, clearly "
+"separated from those of H. The three vibrations dominated by H motion are"
+" at 662.6, 662.6, and 1053.4 cm⁻¹, giving :math:`\\Delta E_\\mathrm{ZPE}`"
+" = +0.0138 eV. The difference from the H-only value (+0.0134 eV) is "
+"0.0004 eV, so for Pt the error from fixing the metal atoms is negligible."
+" However, Pt is about 194 times heavier than H, and we have not checked "
+"Ni (about 58 times), the lightest of the eight metals."
+
+#: ../../catalysis/hydrogen_evolution.rst:266
+msgid "交換電流との比較"
+msgstr "Comparison with Exchange Currents"
+
+#: ../../catalysis/hydrogen_evolution.rst:268
+msgid ""
+"水素発生反応の触媒としての働きは、交換電流密度 :math:`i_0` で比べます。 :math:`i_0` は、反応が平衡にある電位で、H₂ "
+"ができる向きとその逆向きにそれぞれ流れている電流の大きさ（電極の面積あたり）です。 :math:`i_0` "
+"が大きい金属ほど、平衡から電位を少しずらすだけで大きな電流が流れるので、よい触媒です。"
+msgstr ""
+"We compare catalytic activity for the hydrogen evolution reaction using "
+"the exchange current density :math:`i_0`. :math:`i_0` is the magnitude of"
+" the current (per unit electrode area) that flows in each direction, "
+"toward forming H₂ and the reverse, at the potential where the reaction is"
+" in equilibrium. A metal with a larger :math:`i_0` passes a large current"
+" when the potential is shifted only slightly from equilibrium, so it is a"
+" better catalyst."
+
+#: ../../catalysis/hydrogen_evolution.rst:272
+#, python-brace-format
+msgid ""
+"Nørskov ら [11]_ は、文献で測定された :math:`i_0` を集め、自分たちが密度汎関数理論で計算した H "
+"の吸着エネルギーに対して並べると、山の形（火山型）になることを示しました。 論文は :math:`\\Delta G_\\mathrm{H} = "
+"\\Delta E_\\mathrm{H} + 0.24` eV としているので、 :math:`\\Delta G_\\mathrm{H}` "
+"に対して並べても山の形は同じです。 論文の計算は、交換相関汎関数に、今回の PBE ではなく RPBE [12]_ を使っています。RPBE "
+"は、PBE が分子や原子の表面への吸着を強く見積もりすぎる傾向を直すために作られた汎関数です。"
+msgstr ""
+"Nørskov et al. [11]_ collected measured values of :math:`i_0` from the "
+"literature and showed that, plotted against the H adsorption energy they "
+"calculated with density functional theory, the values form a peak (a "
+"volcano). Because the paper takes :math:`\\Delta G_\\mathrm{H} = \\Delta "
+"E_\\mathrm{H} + 0.24` eV, the peak has the same shape when plotted "
+"against :math:`\\Delta G_\\mathrm{H}`. The paper's calculations use the "
+"RPBE [12]_ exchange-correlation functional rather than PBE, which we use."
+" RPBE was developed to correct the tendency of PBE to overestimate how "
+"strongly molecules and atoms adsorb on surfaces."
+
+#: ../../catalysis/hydrogen_evolution.rst:276
+#, python-brace-format
+msgid ""
+"Nørskov らは、山の形を次のように説明しています [11]_。 H を強く吸着する金属では、表面が H で埋まって空いた場所が少なくなり、H"
+" どうしが結びついて H₂ として離れる段階が遅くなります。 H の吸着が弱い金属では、H が表面につく最初の段階が上り坂になり、遅くなります。 "
+":math:`\\Delta G_\\mathrm{H}` が0に近い金属では、どちらの段階も大きな上り坂になりません。"
+msgstr ""
+"Nørskov et al. explain the peak as follows [11]_. On a metal that adsorbs"
+" H strongly, the surface fills with H, leaving few vacant sites, and the "
+"step in which H atoms combine and leave as H₂ becomes slow. On a metal "
+"that adsorbs H weakly, the first step, in which H attaches to the "
+"surface, is uphill and becomes slow. On a metal with :math:`\\Delta "
+"G_\\mathrm{H}` close to 0, neither step is strongly uphill."
+
+#: ../../catalysis/hydrogen_evolution.rst:281
+msgid ""
+":numref:`fig-her-volcano` は、同じ論文の表にある :math:`i_0` "
+"の測定値を、論文の計算値（左）と今回の計算値（右）に対して並べたものです。"
+msgstr ""
+":numref:`fig-her-volcano` plots the measured :math:`i_0` values listed in"
+" the same paper against the paper's calculated values (left) and against "
+"our calculated values (right)."
+
+#: ../../catalysis/hydrogen_evolution.rst:283
+msgid ""
+"測定された交換電流密度の対数を、左は Nørskov らの計算した ΔG_H、右は今回の ΔG_H に対して並べた2枚の図。どちらも "
+"Pt、Pd、Rh、Ir が上に集まり、Cu、Au、Ag が右下に並ぶ。右の図では全体が左に0.04〜0.24 eV ずれ、Ni が Pd、Rh "
+"とほぼ同じ横の位置に来る。"
+msgstr ""
+"Two plots of the logarithm of the measured exchange current density, "
+"against ΔG_H calculated by Nørskov et al. (left) and against our ΔG_H "
+"(right). In both, Pt, Pd, Rh, and Ir cluster at the top and Cu, Au, and "
+"Ag lie at the lower right. In the right plot, the points are shifted to "
+"the left by 0.04–0.24 eV, and Ni falls at nearly the same horizontal "
+"position as Pd and Rh."
+
+#: ../../catalysis/hydrogen_evolution.rst:289
+#, python-brace-format
+msgid ""
+"測定された交換電流密度 :math:`i_0` （縦軸は A cm⁻² で表した値の常用対数）と :math:`\\Delta "
+"G_\\mathrm{H}` の関係。 :math:`i_0` は Nørskov ら [11]_ の Table I "
+"に集められた測定値で、同じ金属に複数の測定があるときはすべて表示し、青い縦の線で結んで金属名を1つ付けた。左の図の Pt と Rh は "
+":math:`\\Delta G_\\mathrm{H}` が0.01 eV しか違わず測定値が入り組むので、点ごとに金属名を付けた。Pd と "
+"Ni の2件の測定は、ほぼ同じ値で重なる。塗りつぶしは多結晶、白抜きは (111) 単結晶の測定。左の :math:`\\Delta "
+"G_\\mathrm{H}` は同じ論文の RPBE の計算値（ :math:`\\Delta E_\\mathrm{H}` ＋0.24 "
+"eV）、右は今回の PBE の値（ :numref:`tab-her-dg` 。Ir は top、ほかは fcc）。灰色の縦の線は "
+":math:`\\Delta G_\\mathrm{H} = 0`。"
+msgstr ""
+"Measured exchange current density :math:`i_0` (vertical axis: common "
+"logarithm of the value in A cm⁻²) versus :math:`\\Delta G_\\mathrm{H}`. "
+"The :math:`i_0` values are the measurements compiled in Table I of "
+"Nørskov et al. [11]_. When a metal has several measurements, all are "
+"shown, joined by a blue vertical line and labeled once with the metal "
+"name. In the left plot, the :math:`\\Delta G_\\mathrm{H}` values of Pt "
+"and Rh differ by only 0.01 eV and their measurements interleave, so each "
+"of their points is labeled with the metal name. The two measurements each"
+" for Pd and for Ni nearly coincide. Filled markers are polycrystalline "
+"and open markers (111) single-crystal measurements. On the left, "
+":math:`\\Delta G_\\mathrm{H}` is the paper's RPBE value (:math:`\\Delta "
+"E_\\mathrm{H}` + 0.24 eV); on the right, it is our PBE value (:numref"
+":`tab-her-dg`; top for Ir, fcc for the others). The gray vertical line "
+"marks :math:`\\Delta G_\\mathrm{H} = 0`."
+
+#: ../../catalysis/hydrogen_evolution.rst:291
+msgid ":numref:`fig-her-volcano` から、次のことが読み取れます。"
+msgstr ":numref:`fig-her-volcano` shows the following."
+
+#: ../../catalysis/hydrogen_evolution.rst:293
+#, python-brace-format
+msgid ""
+"左（論文の値）では、 :math:`i_0` が大きい Pt、Pd、Rh、Ir が :math:`\\Delta G_\\mathrm{H}` ="
+" −0.14〜+0.03 eV に集まっています。吸着が強い Ni（−0.27 eV）と、吸着が弱い Cu、Au、Ag（+0.19〜+0.51 "
+"eV）では、 :math:`i_0` がこの4種より1桁半から5桁小さくなります。"
+msgstr ""
+"On the left (the paper's values), Pt, Pd, Rh, and Ir, which have large "
+":math:`i_0`, cluster at :math:`\\Delta G_\\mathrm{H}` = −0.14 to +0.03 "
+"eV. For Ni (−0.27 eV), which adsorbs H strongly, and for Cu, Au, and Ag "
+"(+0.19 to +0.51 eV), which adsorb H weakly, :math:`i_0` is 1.5 to 5 "
+"orders of magnitude smaller than for these four metals."
+
+#: ../../catalysis/hydrogen_evolution.rst:294
+#, python-brace-format
+msgid ""
+"右（今回の値）でも、吸着が弱い Cu、Au、Ag で :math:`i_0` が小さいことは同じです。ただし、 :math:`\\Delta "
+"G_\\mathrm{H}` は全体に左にずれ（Ni は0.04 eV、ほかの7種は0.11〜0.24 eV）、 :math:`i_0` "
+"が大きい4種は −0.34〜−0.17 eV に来ます。 :math:`\\Delta G_\\mathrm{H}` が0に最も近い "
+"Cu（+0.009 eV）は、 :math:`i_0` が Pt より2桁以上小さい金属です。"
+msgstr ""
+"On the right (our values), :math:`i_0` is likewise small for Cu, Au, and "
+"Ag, which adsorb H weakly. However, :math:`\\Delta G_\\mathrm{H}` is "
+"shifted to the left overall (by 0.04 eV for Ni and by 0.11–0.24 eV for "
+"the other seven metals), and the four metals with large :math:`i_0` lie "
+"at −0.34 to −0.17 eV. Cu (+0.009 eV), whose :math:`\\Delta G_\\mathrm{H}`"
+" is closest to 0, has an :math:`i_0` more than two orders of magnitude "
+"smaller than that of Pt."
+
+#: ../../catalysis/hydrogen_evolution.rst:295
+#, python-brace-format
+msgid ""
+"右の図では、Ni（−0.31 eV）が Pd、Rh（−0.34 eV）とほぼ同じ :math:`\\Delta G_\\mathrm{H}` "
+"に来ます。左の図では Ni は Pd より0.13 eV 左にあり、 :math:`i_0` が小さいことと合っています。左右で Ni "
+"の位置が違う理由は、 :numref:`{number}節 <her-functional>` で調べます。"
+msgstr ""
+"In the right plot, Ni (−0.31 eV) lies at nearly the same :math:`\\Delta "
+"G_\\mathrm{H}` as Pd and Rh (−0.34 eV). In the left plot, Ni lies 0.13 eV"
+" to the left of Pd, consistent with its small :math:`i_0`. In "
+":numref:`Section {number} <her-functional>`, we examine why Ni lies at "
+"different positions in the two plots."
+
+#: ../../catalysis/hydrogen_evolution.rst:296
+msgid ""
+"同じ金属でも、測定によって :math:`i_0` が1桁以上違うことがあります。Ag の "
+":math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` は、(111) 単結晶で −5.0、多結晶で "
+"−7.85 です。"
+msgstr ""
+"Even for the same metal, :math:`i_0` can differ by more than an order of "
+"magnitude between measurements. For Ag, "
+":math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` is −5.0 for the (111) "
+"single crystal and −7.85 for the polycrystal."
+
+#: ../../catalysis/hydrogen_evolution.rst:298
+#, python-brace-format
+msgid ""
+"題の問いに戻ると、吸着が強い金属ほどよい触媒、とは言えません。 今回の値でも、Ni は Pt や Ir より H を強く吸着しますが、 "
+":math:`i_0` は1桁半以上小さくなっています。 一方、吸着が弱すぎる Cu、Au、Ag で :math:`i_0` "
+"が小さいことは、左右どちらの図でも同じです。 Nørskov らは、吸着が強すぎる金属でも :math:`i_0` "
+"が下がり、強すぎも弱すぎもしない金属がよい触媒になると結論しています [11]_。 ただし、この「強すぎる側」で :math:`i_0` "
+"が下がる様子は、論文の値では Ni に見えますが、今回の値では確かめられませんでした。今回の値では、Ni が :math:`i_0` の大きい "
+"Pd、Rh とほぼ同じ :math:`\\Delta G_\\mathrm{H}` に来るためです。"
+msgstr ""
+"Returning to the question in the title, we cannot say that the more "
+"strongly a metal adsorbs H, the better a catalyst it is. In our values "
+"too, Ni adsorbs H more strongly than Pt and Ir, but its :math:`i_0` is "
+"more than 1.5 orders of magnitude smaller. On the other hand, both plots "
+"show that :math:`i_0` is small for Cu, Au, and Ag, which adsorb H too "
+"weakly. Nørskov et al. conclude that :math:`i_0` also drops for metals "
+"that adsorb H too strongly, and that metals whose adsorption is neither "
+"too strong nor too weak are good catalysts [11]_. However, this drop in "
+":math:`i_0` on the “too strong” side, which appears for Ni in the paper's"
+" values, could not be confirmed with our values. This is because, in our "
+"values, Ni lies at nearly the same :math:`\\Delta G_\\mathrm{H}` as Pd "
+"and Rh, whose :math:`i_0` is large."
+
+#: ../../catalysis/hydrogen_evolution.rst:307
+msgid "汎関数とスピン分極による吸着エネルギーの違い"
+msgstr "Effect of the Functional and Spin Polarization on the Adsorption Energy"
+
+#: ../../catalysis/hydrogen_evolution.rst:309
+#, python-brace-format
+msgid ""
+":numref:`fig-her-volcano` の左右で :math:`\\Delta G_\\mathrm{H}` "
+"がずれるのは、Nørskov らの計算と今回の計算で条件が違うためと考えられます。 主な違いを :numref:`tab-her-norskov`"
+" に並べます。"
+msgstr ""
+"The shift in :math:`\\Delta G_\\mathrm{H}` between the left and right "
+"plots of :numref:`fig-her-volcano` is likely due to differences in the "
+"calculation conditions between Nørskov et al. and this work. :numref"
+":`tab-her-norskov` lists the main differences."
+
+#: ../../catalysis/hydrogen_evolution.rst:312
+msgid "Nørskov らの計算 [11]_ と今回の計算の条件。"
+msgstr "Calculation conditions of Nørskov et al. [11]_ and of this work."
+
+#: ../../catalysis/hydrogen_evolution.rst:319
+msgid "項目"
+msgstr "Item"
+
+#: ../../catalysis/hydrogen_evolution.rst:320
+msgid "Nørskov ら"
+msgstr "Nørskov et al."
+
+#: ../../catalysis/hydrogen_evolution.rst:321
+msgid "今回"
+msgstr "This work"
+
+#: ../../catalysis/hydrogen_evolution.rst:322
+msgid "交換相関汎関数"
+msgstr "Exchange-correlation functional"
+
+#: ../../catalysis/hydrogen_evolution.rst:323
+msgid "RPBE"
+msgstr "RPBE"
+
+#: ../../catalysis/hydrogen_evolution.rst:324
+msgid "PBE"
+msgstr "PBE"
+
+#: ../../catalysis/hydrogen_evolution.rst:325
+msgid "擬ポテンシャル、カットオフ"
+msgstr "Pseudopotential, cutoff"
+
+#: ../../catalysis/hydrogen_evolution.rst:326
+msgid "Vanderbilt のウルトラソフト擬ポテンシャル、350 eV"
+msgstr "Vanderbilt ultrasoft pseudopotentials, 350 eV"
+
+#: ../../catalysis/hydrogen_evolution.rst:327
+msgid "PAW（PSlibrary 1.0.0）、70 Ry（952 eV）"
+msgstr "PAW (PSlibrary 1.0.0), 70 Ry (952 eV)"
+
+#: ../../catalysis/hydrogen_evolution.rst:328
+msgid "格子定数"
+msgstr "Lattice constant"
+
+#: ../../catalysis/hydrogen_evolution.rst:329
+msgid "RPBE で求めた値"
+msgstr "Obtained with RPBE"
+
+#: ../../catalysis/hydrogen_evolution.rst:330
+msgid "PBE で求めた値"
+msgstr "Obtained with PBE"
+
+#: ../../catalysis/hydrogen_evolution.rst:332
+msgid "(111)、2×2、3層、真空は5層分"
+msgstr "(111), 2×2, three layers, vacuum equal to five layers"
+
+#: ../../catalysis/hydrogen_evolution.rst:333
+msgid "(111)、2×2、4層、真空15 Å"
+msgstr "(111), 2×2, four layers, 15 Å vacuum"
+
+#: ../../catalysis/hydrogen_evolution.rst:334
+msgid "緩和する層"
+msgstr "Relaxed layers"
+
+#: ../../catalysis/hydrogen_evolution.rst:335
+msgid "最上層だけ"
+msgstr "Top layer only"
+
+#: ../../catalysis/hydrogen_evolution.rst:336
+msgid "上の2層"
+msgstr "Top two layers"
+
+#: ../../catalysis/hydrogen_evolution.rst:337
+msgid "k点"
+msgstr "k-points"
+
+#: ../../catalysis/hydrogen_evolution.rst:338
+msgid "4×4×1"
+msgstr "4×4×1"
+
+#: ../../catalysis/hydrogen_evolution.rst:339
+msgid "8×8×1"
+msgstr "8×8×1"
+
+#: ../../catalysis/hydrogen_evolution.rst:340
+msgid "スピン分極"
+msgstr "Spin polarization"
+
+#: ../../catalysis/hydrogen_evolution.rst:341
+#: ../../catalysis/hydrogen_evolution.rst:345
+msgid "なし"
+msgstr "None"
+
+#: ../../catalysis/hydrogen_evolution.rst:342
+msgid "Ni だけあり"
+msgstr "Ni only"
+
+#: ../../catalysis/hydrogen_evolution.rst:343
+msgid "双極子補正"
+msgstr "Dipole correction"
+
+#: ../../catalysis/hydrogen_evolution.rst:344
+msgid "あり"
+msgstr "Applied"
+
+#: ../../catalysis/hydrogen_evolution.rst:346
+msgid "H のサイト"
+msgstr "H site"
+
+#: ../../catalysis/hydrogen_evolution.rst:348
+msgid "最も安定なサイト（Ir は top、ほかは fcc）"
+msgstr "Most stable site (top for Ir, fcc for the others)"
+
+#: ../../catalysis/hydrogen_evolution.rst:349
+msgid "ΔG\\ :sub:`H`\\ への補正"
+msgstr "Correction to ΔG\\ :sub:`H`"
+
+#: ../../catalysis/hydrogen_evolution.rst:350
+msgid "全金属で +0.24 eV（300 K）"
+msgstr "+0.24 eV for all metals (300 K)"
+
+#: ../../catalysis/hydrogen_evolution.rst:351
+msgid "金属ごとに計算（+0.21〜+0.25 eV、298.15 K）"
+msgstr "Calculated for each metal (+0.21 to +0.25 eV, 298.15 K)"
+
+#: ../../catalysis/hydrogen_evolution.rst:353
+#, python-brace-format
+msgid ""
+"このうち、層の数、真空の厚さ、双極子補正を変えたときの :math:`\\Delta E_\\mathrm{H}` "
+"の変化は、今回の確かめでは0.004 eV 以下でした（再現ページの :numref:`{number}節 <cat-checks>` "
+"）。Nørskov らも、4層にすると Pt(111) の H の結合が0.01 eV 変わると書いています [11]_。 そこで、まず汎関数を "
+"RPBE に替えて、Pt、Cu、Ni を計算し直しました（ :numref:`tab-her-rpbe` ）。 格子定数も RPBE "
+"で求め直し、ほかの条件は今回と同じにしています。擬ポテンシャルは PBE で作られたもののままです。"
+msgstr ""
+"Of these, changing the number of layers, the vacuum thickness, or the "
+"dipole correction changed :math:`\\Delta E_\\mathrm{H}` by 0.004 eV or "
+"less in our checks (:numref:`Section {number} <cat-checks>` of the "
+"reproduction page). Nørskov et al. also report that using four layers "
+"changes the H binding on Pt(111) by 0.01 eV [11]_. We therefore first "
+"switched the functional to RPBE and recalculated Pt, Cu, and Ni (:numref"
+":`tab-her-rpbe`). We also redetermined the lattice constants with RPBE "
+"and kept all other conditions the same as in our PBE calculations. The "
+"pseudopotentials remain those generated with PBE."
+
+#: ../../catalysis/hydrogen_evolution.rst:357
+#, python-brace-format
+msgid ""
+"汎関数による違い。H は fcc サイト、被覆率1/4。格子定数は fcc の立方晶の辺の長さ（Å）、 :math:`\\Delta "
+"E_\\mathrm{H}` の単位は eV。今回の Ni はスピン分極あり、論文の値はスピン分極なし。"
+msgstr ""
+"Effect of the functional. H at the fcc site, coverage 1/4. The lattice "
+"constant is the edge length of the cubic fcc cell (Å), and :math:`\\Delta"
+" E_\\mathrm{H}` is in eV. Our Ni values include spin polarization; the "
+"paper's values do not."
+
+#: ../../catalysis/hydrogen_evolution.rst:363
+msgid "格子定数（PBE）"
+msgstr "Lattice constant (PBE)"
+
+#: ../../catalysis/hydrogen_evolution.rst:364
+msgid "格子定数（RPBE）"
+msgstr "Lattice constant (RPBE)"
+
+#: ../../catalysis/hydrogen_evolution.rst:365
+msgid "ΔE\\ :sub:`H`\\ （PBE）"
+msgstr "ΔE\\ :sub:`H`\\  (PBE)"
+
+#: ../../catalysis/hydrogen_evolution.rst:366
+msgid "ΔE\\ :sub:`H`\\ （RPBE）"
+msgstr "ΔE\\ :sub:`H`\\  (RPBE)"
+
+#: ../../catalysis/hydrogen_evolution.rst:367
+msgid "ΔE\\ :sub:`H`\\ （論文、RPBE）"
+msgstr "ΔE\\ :sub:`H`\\  (paper, RPBE)"
+
+#: ../../catalysis/hydrogen_evolution.rst:370
+msgid "3.998"
+msgstr "3.998"
+
+#: ../../catalysis/hydrogen_evolution.rst:372
+msgid "−0.318"
+msgstr "−0.318"
+
+#: ../../catalysis/hydrogen_evolution.rst:373
+msgid "−0.33"
+msgstr "−0.33"
+
+#: ../../catalysis/hydrogen_evolution.rst:376
+msgid "3.672"
+msgstr "3.672"
+
+#: ../../catalysis/hydrogen_evolution.rst:378
+msgid "−0.081"
+msgstr "−0.081"
+
+#: ../../catalysis/hydrogen_evolution.rst:379
+msgid "−0.05"
+msgstr "−0.05"
+
+#: ../../catalysis/hydrogen_evolution.rst:382
+msgid "3.554"
+msgstr "3.554"
+
+#: ../../catalysis/hydrogen_evolution.rst:384
+msgid "−0.395"
+msgstr "−0.395"
+
+#: ../../catalysis/hydrogen_evolution.rst:385
+msgid "−0.51"
+msgstr "−0.51"
+
+#: ../../catalysis/hydrogen_evolution.rst:387
+#, python-brace-format
+msgid ""
+"汎関数を替えると、3種とも :math:`\\Delta E_\\mathrm{H}` は0.15〜0.16 eV 上がりました。 一方、Pt と"
+" Cu の :math:`\\Delta E_\\mathrm{H}` の差は、PBE でも RPBE でも0.24 eV "
+"で変わりませんでした。汎関数を替えると、金属どうしの差はほぼ保たれたまま、値が全体に動きます。 論文の値との差は Pt で0.01 eV、Cu "
+"で0.03 eV になり、この2種では、論文とのずれをほぼ汎関数の違いで説明できます。 Pd、Rh、Ir、Au、Ag は RPBE "
+"で計算し直していません。この5種の論文との :math:`\\Delta E_\\mathrm{H}` の差（fcc サイト）は0.08〜0.23"
+" eV で、汎関数を替えたときの0.15〜0.16 eV より大きいものも小さいものもあります。汎関数の違いだけで説明できるかは確かめていません。"
+msgstr ""
+"Switching the functional raised :math:`\\Delta E_\\mathrm{H}` by "
+"0.15–0.16 eV for all three metals. On the other hand, the difference in "
+":math:`\\Delta E_\\mathrm{H}` between Pt and Cu remained 0.24 eV with "
+"both PBE and RPBE. Changing the functional shifts the values as a whole "
+"while nearly preserving the differences between metals. The differences "
+"from the paper's values became 0.01 eV for Pt and 0.03 eV for Cu, so for "
+"these two metals the discrepancy with the paper can be explained almost "
+"entirely by the difference in functional. We did not recalculate Pd, Rh, "
+"Ir, Au, and Ag with RPBE. For these five metals, our :math:`\\Delta "
+"E_\\mathrm{H}` (fcc site) differs from the paper's value by 0.08–0.23 eV;"
+" for some metals this is larger and for others smaller than the 0.15–0.16"
+" eV shift caused by changing the functional. We have not checked whether "
+"the difference in functional alone explains these discrepancies."
+
+#: ../../catalysis/hydrogen_evolution.rst:392
+#, python-brace-format
+msgid ""
+"Ni だけは、RPBE にしても論文の値と0.12 eV 違いました。 "
+"論文は、スピン分極（電子のスピンの向きによる偏り）を入れずに計算しています。 Ni をスピン分極なしの RPBE で計算し直すと "
+":math:`\\Delta E_\\mathrm{H}` は −0.508 eV になり、論文の値（−0.51 eV）と一致しました。 Ni "
+"は磁石になる金属（強磁性体）なので、スピン分極を入れて計算するのが本来の扱いです。 RPBE どうしで比べると、スピン分極を入れた方が Ni "
+"の吸着は0.11 eV 弱くなります。"
+msgstr ""
+"Only for Ni did our RPBE value still differ from the paper's, by 0.12 eV."
+" The paper's calculations do not include spin polarization (an imbalance "
+"between the two electron spin directions). Recalculating Ni with RPBE "
+"without spin polarization gives :math:`\\Delta E_\\mathrm{H}` = −0.508 "
+"eV, in agreement with the paper's value (−0.51 eV). Because Ni is a metal"
+" that can become a magnet (it is ferromagnetic), the proper treatment "
+"includes spin polarization. Comparing the two RPBE results, H adsorption "
+"on Ni is 0.11 eV weaker with spin polarization."
+
+#: ../../catalysis/hydrogen_evolution.rst:398
+#, python-brace-format
+msgid ""
+"記事の PBE の値もスピン分極を入れたもので、Ni の :math:`\\Delta G_\\mathrm{H}` （−0.31 eV）は "
+"Pd、Rh（−0.34 eV）とほぼ同じです。 そのため、Ni の :math:`i_0` が Pd、Rh より1桁半以上小さいことは、 "
+":math:`\\Delta G_\\mathrm{H}` だけでは説明できません。 この記事の計算からは、その理由は分かりません。"
+msgstr ""
+"The PBE values in this article also include spin polarization, and the "
+":math:`\\Delta G_\\mathrm{H}` of Ni (−0.31 eV) is nearly the same as that"
+" of Pd and Rh (−0.34 eV). Therefore, :math:`\\Delta G_\\mathrm{H}` alone "
+"cannot explain why the :math:`i_0` of Ni is more than 1.5 orders of "
+"magnitude smaller than that of Pd and Rh. The calculations in this "
+"article do not reveal the reason."
+
+#: ../../catalysis/hydrogen_evolution.rst:402
+#, python-brace-format
+msgid ""
+"どちらの汎関数が実際の吸着の強さに近いかは、この比較だけでは決まりません。 分かるのは、 :math:`\\Delta "
+"G_\\mathrm{H}` の値そのものが、よく使われる2つの汎関数のあいだで0.15 eV ほど違い、Ni のようにスピン分極の扱いでも0.1"
+" eV ほど変わる金属があることです。 値が全体にずれると、 :math:`\\Delta G_\\mathrm{H}` "
+"が0に最も近い金属は入れ替わることがあります。 たとえば、RPBE の :math:`\\Delta E_\\mathrm{H}` に今回の補正（"
+" :numref:`tab-her-dg` の :math:`\\Delta E_\\mathrm{ZPE} - T\\Delta S` "
+"）を足すと、 :math:`\\Delta G_\\mathrm{H}` は Pt で −0.10 eV、Cu で +0.16 eV "
+"になり、PBE では0に最も近かった Cu より、Pt の方が0に近くなります。 「 :math:`\\Delta G_\\mathrm{H}` "
+"が0に近い金属がよい触媒」という目安で金属を比べるときは、すべての値を同じ汎関数と同じ条件で計算してそろえる必要があります。そろえても、0に最も近い金属がどれかは、汎関数の選び方で変わることがあります。"
+msgstr ""
+"This comparison alone does not determine which functional is closer to "
+"the actual adsorption strength. What it does show is that the values of "
+":math:`\\Delta G_\\mathrm{H}` themselves differ by about 0.15 eV between "
+"two commonly used functionals, and that for some metals, such as Ni, they"
+" also change by about 0.1 eV with the treatment of spin polarization. "
+"When the values shift as a whole, the metal with :math:`\\Delta "
+"G_\\mathrm{H}` closest to 0 can change. For example, adding our "
+"correction (:math:`\\Delta E_\\mathrm{ZPE} - T\\Delta S` in :numref:`tab-"
+"her-dg`) to the RPBE :math:`\\Delta E_\\mathrm{H}` gives :math:`\\Delta "
+"G_\\mathrm{H}` of −0.10 eV for Pt and +0.16 eV for Cu, so Pt now lies "
+"closer to 0 than Cu, which was the closest with PBE. When comparing "
+"metals using the rule of thumb that “a metal with :math:`\\Delta "
+"G_\\mathrm{H}` close to 0 is a good catalyst,” all values must be "
+"calculated with the same functional under the same conditions. Even then,"
+" which metal is closest to 0 can depend on the choice of functional."
+
+#: ../../catalysis/hydrogen_evolution.rst:411
+msgid "この計算の適用範囲"
+msgstr "Applicability of These Calculations"
+
+#: ../../catalysis/hydrogen_evolution.rst:413
+msgid "この記事の数値は、次の条件で求めたものです。"
+msgstr "The values in this article were obtained under the following conditions."
+
+#: ../../catalysis/hydrogen_evolution.rst:415
+#, python-brace-format
+msgid ""
+"**被覆率は1/4だけです。** 表面の H が増えると H どうしの反発で吸着は弱くなり、 :math:`\\Delta "
+"G_\\mathrm{H}` は被覆率によって変わります。実際の電極で反応が進むときの被覆率は、金属と電位によって異なります（技術ノートの\\ "
+"`被覆率、平均吸着エネルギー、微分吸着エネルギー <https://technical-"
+"notes.quemix.com/electronic/adsorption_energy.html#adsorption-"
+"coverage>`__\\ ）。"
+msgstr ""
+"**Coverage of 1/4 only.** As the amount of H on the surface increases, "
+"repulsion between H atoms weakens the adsorption, so :math:`\\Delta "
+"G_\\mathrm{H}` depends on the coverage. The coverage while the reaction "
+"proceeds on an actual electrode depends on the metal and the potential "
+"(see \\ `Coverage, Average Adsorption Energy, and Differential Adsorption"
+" Energy <https://technical-"
+"notes.quemix.com/electronic/adsorption_energy.html#adsorption-"
+"coverage>`__\\  in the Technical Notes)."
+
+#: ../../catalysis/hydrogen_evolution.rst:416
+msgid "**電位、水、電解質を含みません。** 真空中の金属表面と気体の H₂ を比べています。"
+msgstr ""
+"**No potential, water, or electrolyte.** We compare a metal surface in "
+"vacuum with gas-phase H₂."
+
+#: ../../catalysis/hydrogen_evolution.rst:417
+#, python-brace-format
+msgid ""
+"**反応の速さ（障壁）は求めていません。** :math:`\\Delta G_\\mathrm{H}` は始めと終わりの安定さの差で、H "
+"が表面に来るときや離れるときに越える障壁の高さは、別に計算する必要があります。"
+msgstr ""
+"**No reaction rates (barriers).** :math:`\\Delta G_\\mathrm{H}` is the "
+"difference in stability between the initial and final states; the heights"
+" of the barriers that H crosses as it arrives at or leaves the surface "
+"must be calculated separately."
+
+#: ../../catalysis/hydrogen_evolution.rst:418
+msgid ""
+"振動は調和振動として扱い、吸着した H のエントロピーは無視しました。温度は298.15 K、H₂ は1 barです。金属原子を止めて H "
+"だけを動かす近似は、Pt でだけ確かめました。"
+msgstr ""
+"Vibrations are treated as harmonic, and the entropy of adsorbed H is "
+"neglected. The temperature is 298.15 K, and H₂ is at 1 bar. The "
+"approximation of fixing the metal atoms and displacing only H was checked"
+" only for Pt."
+
+#: ../../catalysis/hydrogen_evolution.rst:419
+#, python-brace-format
+msgid ""
+"電子の占有には幅0.02 Ryのスメアリングを使いました。Pt で幅を小さくしていくと :math:`\\Delta E_\\mathrm{H}`"
+" は下がり、幅0の極限との差は0.01 eV 程度と見積もられます。多くの金属どうしの差（0.1 eV 以上）より小さい一方、Pd、Rh、Ni "
+"の差（0.02 eV 以内）や、Ir の top と fcc の差（0.02 eV）とは同じ程度です。"
+msgstr ""
+"Electron occupations use smearing with a width of 0.02 Ry. For Pt, "
+":math:`\\Delta E_\\mathrm{H}` decreases as the width is reduced, and the "
+"difference from the zero-width limit is estimated at about 0.01 eV. This "
+"is smaller than the differences between many pairs of metals (0.1 eV or "
+"more), but comparable to the differences among Pd, Rh, and Ni (within "
+"0.02 eV) and to the difference between the Ir top and fcc sites (0.02 "
+"eV)."
+
+#: ../../catalysis/hydrogen_evolution.rst:420
+msgid ""
+"表面は欠陥のない (111) 面だけです。比べた :math:`i_0` の測定には多結晶の電極（ :numref:`fig-her-"
+"volcano` の塗りつぶしの点）も含まれ、その表面には (111) 以外の面や欠陥もあります。"
+msgstr ""
+"Only defect-free (111) surfaces are considered. The :math:`i_0` "
+"measurements we compare with include polycrystalline electrodes (filled "
+"markers in :numref:`fig-her-volcano`), whose surfaces also contain facets"
+" other than (111) and defects."
+
+#: ../../catalysis/hydrogen_evolution.rst:421
+#, python-brace-format
+msgid ""
+"交換相関汎関数は PBE です。RPBE に替えると :math:`\\Delta E_\\mathrm{H}` は0.15〜0.16 eV "
+"上がります（Pt、Cu、Ni で確認。 :numref:`{number}節 <her-functional>` ）。"
+msgstr ""
+"The exchange-correlation functional is PBE. Switching to RPBE raises "
+":math:`\\Delta E_\\mathrm{H}` by 0.15–0.16 eV (checked for Pt, Cu, and "
+"Ni; :numref:`Section {number} <her-functional>`)."
+
+#: ../../catalysis/hydrogen_evolution.rst:423
+msgid "計算の入力、出力、解析スクリプトと、Quloud での再現の手順は :doc:`reproduction` にまとめています。"
+msgstr ""
+"The calculation inputs, outputs, analysis script, and the procedure for "
+"reproducing the calculations in Quloud are given in :doc:`reproduction`."
+
+#: ../../catalysis/hydrogen_evolution.rst:426
+msgid "まとめ"
+msgstr "Summary"
+
+#: ../../catalysis/hydrogen_evolution.rst:428
+#, python-brace-format
+msgid ""
+"8種の金属の (111) 面で、H の吸着エネルギー :math:`\\Delta E_\\mathrm{H}` は0.7 eV "
+"以上違いました。Ir では top が、ほかの7種では fcc が最も安定です。"
+msgstr ""
+"On the (111) surfaces of the eight metals, the H adsorption energy "
+":math:`\\Delta E_\\mathrm{H}` varied by more than 0.7 eV. The top site is"
+" the most stable for Ir, and fcc for the other seven metals."
+
+#: ../../catalysis/hydrogen_evolution.rst:429
+#, python-brace-format
+msgid ""
+"零点振動とエントロピーによる補正は +0.21〜+0.25 eV で、金属によらずほぼ同じです。そのため、 :math:`\\Delta "
+"G_\\mathrm{H}` の金属による違いは :math:`\\Delta E_\\mathrm{H}` の違いでほとんど決まります。"
+msgstr ""
+"The correction for zero-point vibration and entropy is +0.21 to +0.25 eV "
+"and nearly the same for all metals. Therefore, the differences in "
+":math:`\\Delta G_\\mathrm{H}` among the metals are determined almost "
+"entirely by the differences in :math:`\\Delta E_\\mathrm{H}`."
+
+#: ../../catalysis/hydrogen_evolution.rst:430
+msgid ""
+"測定された交換電流密度と並べると、吸着が強い金属ほどよい触媒とは言えません。Ni は Pt や Ir より H を強く吸着しますが、 "
+":math:`i_0` は1桁半以上小さくなっています。吸着が弱い Cu、Au、Ag では :math:`i_0` が小さくなります。"
+msgstr ""
+"Comparison with the measured exchange current densities shows that we "
+"cannot say that the more strongly a metal adsorbs H, the better a "
+"catalyst it is. Ni adsorbs H more strongly than Pt and Ir, but its "
+":math:`i_0` is more than 1.5 orders of magnitude smaller. For Cu, Au, and"
+" Ag, which adsorb H weakly, :math:`i_0` is small."
+
+#: ../../catalysis/hydrogen_evolution.rst:431
+#, python-brace-format
+msgid ""
+"吸着が強すぎる側で :math:`i_0` が下がる様子は、Nørskov らの値では見えますが、今回の値では確かめられませんでした。Ni の "
+":math:`i_0` が、 :math:`\\Delta G_\\mathrm{H}` のほぼ同じ Pd、Rh "
+"より1桁半以上小さい理由は、この記事の計算からは分かりません。"
+msgstr ""
+"The drop in :math:`i_0` on the side of too-strong adsorption is visible "
+"in the values of Nørskov et al. but could not be confirmed with our "
+"values. The calculations in this article do not reveal why the "
+":math:`i_0` of Ni is more than 1.5 orders of magnitude smaller than that "
+"of Pd and Rh, whose :math:`\\Delta G_\\mathrm{H}` is nearly the same."
+
+#: ../../catalysis/hydrogen_evolution.rst:432
+#, python-brace-format
+msgid ""
+":math:`\\Delta G_\\mathrm{H}` の値は、汎関数を PBE から RPBE に替えると0.15 eV "
+"ほど動き、0に最も近い金属も入れ替わります。金属を比べるときは、すべての値を同じ汎関数と同じ条件でそろえる必要があります。"
+msgstr ""
+"Changing the functional from PBE to RPBE shifts :math:`\\Delta "
+"G_\\mathrm{H}` by about 0.15 eV, and the metal closest to 0 also changes."
+" When comparing metals, all values must be calculated with the same "
+"functional under the same conditions."
+
+#: ../../catalysis/hydrogen_evolution.rst:435
+msgid "参考文献"
+msgstr "References"
+
+#: ../../catalysis/hydrogen_evolution.rst:437
+msgid ""
+"P\\. Giannozzi *et al.*, \"QUANTUM ESPRESSO: a modular and open-source "
+"software project for quantum simulations of materials,\" *Journal of "
+"Physics: Condensed Matter* **21**, 395502 (2009). "
+"https://doi.org/10.1088/0953-8984/21/39/395502"
+msgstr ""
+"P\\. Giannozzi *et al.*, \"QUANTUM ESPRESSO: a modular and open-source "
+"software project for quantum simulations of materials,\" *Journal of "
+"Physics: Condensed Matter* **21**, 395502 (2009). "
+"https://doi.org/10.1088/0953-8984/21/39/395502"
+
+#: ../../catalysis/hydrogen_evolution.rst:438
+msgid ""
+"P\\. Giannozzi *et al.*, \"Advanced capabilities for materials modelling "
+"with Quantum ESPRESSO,\" *Journal of Physics: Condensed Matter* **29**, "
+"465901 (2017). https://doi.org/10.1088/1361-648X/aa8f79"
+msgstr ""
+"P\\. Giannozzi *et al.*, \"Advanced capabilities for materials modelling "
+"with Quantum ESPRESSO,\" *Journal of Physics: Condensed Matter* **29**, "
+"465901 (2017). https://doi.org/10.1088/1361-648X/aa8f79"
+
+#: ../../catalysis/hydrogen_evolution.rst:439
+msgid ""
+"J\\. P. Perdew, K. Burke, and M. Ernzerhof, \"Generalized Gradient "
+"Approximation Made Simple,\" *Physical Review Letters* **77**, 3865 "
+"(1996). https://doi.org/10.1103/PhysRevLett.77.3865"
+msgstr ""
+"J\\. P. Perdew, K. Burke, and M. Ernzerhof, \"Generalized Gradient "
+"Approximation Made Simple,\" *Physical Review Letters* **77**, 3865 "
+"(1996). https://doi.org/10.1103/PhysRevLett.77.3865"
+
+#: ../../catalysis/hydrogen_evolution.rst:440
+msgid ""
+"A\\. Dal Corso, \"Pseudopotentials periodic table: From H to Pu,\" "
+"*Computational Materials Science* **95**, 337–350 (2014). "
+"https://doi.org/10.1016/j.commatsci.2014.07.043"
+msgstr ""
+"A\\. Dal Corso, \"Pseudopotentials periodic table: From H to Pu,\" "
+"*Computational Materials Science* **95**, 337–350 (2014). "
+"https://doi.org/10.1016/j.commatsci.2014.07.043"
+
+#: ../../catalysis/hydrogen_evolution.rst:441
+msgid ""
+"N\\. Marzari, D. Vanderbilt, A. De Vita, and M. C. Payne, \"Thermal "
+"Contraction and Disordering of the Al(110) Surface,\" *Physical Review "
+"Letters* **82**, 3296 (1999). https://doi.org/10.1103/PhysRevLett.82.3296"
+msgstr ""
+"N\\. Marzari, D. Vanderbilt, A. De Vita, and M. C. Payne, \"Thermal "
+"Contraction and Disordering of the Al(110) Surface,\" *Physical Review "
+"Letters* **82**, 3296 (1999). https://doi.org/10.1103/PhysRevLett.82.3296"
+
+#: ../../catalysis/hydrogen_evolution.rst:442
+msgid ""
+"S\\. Baroni, S. de Gironcoli, A. Dal Corso, and P. Giannozzi, \"Phonons "
+"and related crystal properties from density-functional perturbation "
+"theory,\" *Reviews of Modern Physics* **73**, 515 (2001). "
+"https://doi.org/10.1103/RevModPhys.73.515"
+msgstr ""
+"S\\. Baroni, S. de Gironcoli, A. Dal Corso, and P. Giannozzi, \"Phonons "
+"and related crystal properties from density-functional perturbation "
+"theory,\" *Reviews of Modern Physics* **73**, 515 (2001). "
+"https://doi.org/10.1103/RevModPhys.73.515"
+
+#: ../../catalysis/hydrogen_evolution.rst:443
+msgid ""
+"P\\. Hao, Y. Fang, J. Sun, G. I. Csonka, P. H. T. Philipsen, and J. P. "
+"Perdew, \"Lattice constants from semilocal density functionals with zero-"
+"point phonon correction,\" *Physical Review B* **85**, 014111 (2012), "
+"Table III; Erratum, *Physical Review B* **85**, 099903 (2012). "
+"https://doi.org/10.1103/PhysRevB.85.014111"
+msgstr ""
+"P\\. Hao, Y. Fang, J. Sun, G. I. Csonka, P. H. T. Philipsen, and J. P. "
+"Perdew, \"Lattice constants from semilocal density functionals with zero-"
+"point phonon correction,\" *Physical Review B* **85**, 014111 (2012), "
+"Table III; Erratum, *Physical Review B* **85**, 099903 (2012). "
+"https://doi.org/10.1103/PhysRevB.85.014111"
+
+#: ../../catalysis/hydrogen_evolution.rst:444
+msgid ""
+"P\\. Haas, F. Tran, and P. Blaha, \"Calculation of the lattice constant "
+"of solids with semilocal functionals,\" *Physical Review B* **79**, "
+"085104 (2009); Erratum, *Physical Review B* **79**, 209902 (2009). "
+"https://doi.org/10.1103/PhysRevB.79.085104"
+msgstr ""
+"P\\. Haas, F. Tran, and P. Blaha, \"Calculation of the lattice constant "
+"of solids with semilocal functionals,\" *Physical Review B* **79**, "
+"085104 (2009); Erratum, *Physical Review B* **79**, 209902 (2009). "
+"https://doi.org/10.1103/PhysRevB.79.085104"
+
+#: ../../catalysis/hydrogen_evolution.rst:445
+msgid ""
+"J\\. D. Cox, D. D. Wagman, and V. A. Medvedev, *CODATA Key Values for "
+"Thermodynamics* (Hemisphere, New York, 1989). `CODATAの表 "
+"<https://www.codata.info/resources/databases/key1.html>`__ 。"
+msgstr ""
+"J\\. D. Cox, D. D. Wagman, and V. A. Medvedev, *CODATA Key Values for "
+"Thermodynamics* (Hemisphere, New York, 1989). `CODATA table "
+"<https://www.codata.info/resources/databases/key1.html>`__."
+
+#: ../../catalysis/hydrogen_evolution.rst:446
+msgid ""
+"K\\. P. Huber and G. Herzberg による二原子分子の定数（NIST Chemistry WebBook, SRD "
+"69）。 `H₂の定数 "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000>`__ 。"
+msgstr ""
+"K\\. P. Huber and G. Herzberg, constants of diatomic molecules (NIST "
+"Chemistry WebBook, SRD 69). `Constants of H₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000>`__."
+
+#: ../../catalysis/hydrogen_evolution.rst:447
+msgid ""
+"J\\. K. Nørskov, T. Bligaard, A. Logadottir, J. R. Kitchin, J. G. Chen, "
+"S. Pandelov, and U. Stimming, \"Trends in the Exchange Current for "
+"Hydrogen Evolution,\" *Journal of The Electrochemical Society* **152**, "
+"J23 (2005), Table I. https://doi.org/10.1149/1.1856988 。著者の所属機関のリポジトリで\\ "
+"`公開されている版 <https://orbit.dtu.dk/en/publications/0da1c248-5712-41c7-abec-"
+"16db068acf0c>`__\\ 。"
+msgstr ""
+"J\\. K. Nørskov, T. Bligaard, A. Logadottir, J. R. Kitchin, J. G. Chen, "
+"S. Pandelov, and U. Stimming, \"Trends in the Exchange Current for "
+"Hydrogen Evolution,\" *Journal of The Electrochemical Society* **152**, "
+"J23 (2005), Table I. https://doi.org/10.1149/1.1856988. A version is "
+"available in the \\ `repository of the authors' institution "
+"<https://orbit.dtu.dk/en/publications/0da1c248-5712-41c7-abec-"
+"16db068acf0c>`__\\ ."
+
+#: ../../catalysis/hydrogen_evolution.rst:448
+msgid ""
+"B\\. Hammer, L. B. Hansen, and J. K. Nørskov, \"Improved adsorption "
+"energetics within density-functional theory using revised Perdew-Burke-"
+"Ernzerhof functionals,\" *Physical Review B* **59**, 7413 (1999). "
+"https://doi.org/10.1103/PhysRevB.59.7413"
+msgstr ""
+"B\\. Hammer, L. B. Hansen, and J. K. Nørskov, \"Improved adsorption "
+"energetics within density-functional theory using revised Perdew-Burke-"
+"Ernzerhof functionals,\" *Physical Review B* **59**, 7413 (1999). "
+"https://doi.org/10.1103/PhysRevB.59.7413"
+
+#~ msgid ""
+#~ "吸着が強すぎる側で :math:`i_0` が下がる様子は、Nørskov "
+#~ "らの値では見えますが、今回の値では確かめられませんでした。Ni が Pd、Rh と同じ "
+#~ ":math:`\\Delta G_\\mathrm{H}` に来る理由は、この記事の計算からは分かりません。"
+#~ msgstr ""
+

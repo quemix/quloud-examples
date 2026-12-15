@@ -1,0 +1,46 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix Inc
+# This file is distributed under the same license as the Quloud Examples
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Examples 2026.5.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 19:31+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../catalysis/index.rst:3
+msgid "金属表面の水素と触媒"
+msgstr "Hydrogen on Metal Surfaces and Catalysis"
+
+#: ../../catalysis/index.rst:5
+msgid ""
+"水を電気分解して水素を作るとき、電極の金属によって反応の進みやすさが大きく変わります。 8種の金属の (111) "
+"面に水素原子を1個置いて第一原理計算で吸着の強さを求め、測定された交換電流密度と並べて、触媒としての働きとの関係を調べます。"
+msgstr ""
+"When hydrogen is produced by electrolyzing water, how readily the "
+"reaction proceeds depends strongly on the electrode metal. We place one "
+"hydrogen atom on the (111) surface of each of eight metals, calculate the"
+" adsorption strength from first principles, and compare it with measured "
+"exchange current densities to examine how adsorption relates to catalytic"
+" activity."
+
+#: ../../catalysis/index.rst:10
+msgid ":doc:`hydrogen_evolution`"
+msgstr ":doc:`hydrogen_evolution`"
+
+#: ../../catalysis/index.rst:11
+msgid ":doc:`reproduction`"
+msgstr ":doc:`reproduction`"
+
