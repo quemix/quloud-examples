@@ -19,6 +19,9 @@ RY_EV = 13.605693122994
 BOHR_A = 0.529177210903
 MAX_P_KBAR = 1.0  # vc-relax: largest final |pressure| accepted when BFGS stops without converging
 SITE_TOL_A = 0.6  # lateral distance below which H counts as "above" an atom
+# QE prints PBE taken from the pseudopotential by its parts ('SLA PW PBX PBC') and an input_dft by its name, so the
+# functional is recognised by QE's index set (XClib/qe_dft_list.f90): RPBE = sla+pw+hhnx+pbc (Hammer, Hansen, Norskov).
+XC_NAMES = {(1, 4, 3, 4, 0, 0, 0): 'PBE', (1, 4, 44, 4, 0, 0, 0): 'RPBE'}
 
 
 @dataclass
@@ -35,6 +38,11 @@ class Job:
     source: str
     note: str = ''          # how a relaxation that QE did not mark 'bfgs converged' was accepted
     phonon: 'Phonon | None' = None   # set for Quloud phonon workflows (output has QuloudJob.dyn1)
+    xc: str = 'PBE'         # functional, from QE's 'Exchange-correlation=' indices (XC_NAMES)
+
+    @property
+    def spin_polarized(self):
+        return self.magnetization is not None   # pw.x prints 'total magnetization' only for nspin = 2
 
 
 @dataclass
@@ -113,8 +121,10 @@ def read_job(read, source=''):
         phonon = read_dyn(read('QuloudJob.dyn1').decode(), len(species))
     except (KeyError, FileNotFoundError):
         phonon = None
+    xc_ids = tuple(int(x) for x in re.search(r'Exchange-correlation\s*=.*\n\s*\(([\d\s]+)\)', text)[1].split())
+    xc = XC_NAMES.get(xc_ids, ' '.join(map(str, xc_ids)))
     return Job(kind, metal, n_h, float(energies[-1]) * RY_EV, cell, species, frac, a_fcc,
-               float(m[-1]) if m else None, source, note, phonon)
+               float(m[-1]) if m else None, source, note, phonon, xc)
 
 
 def read_dyn(text, nat):
@@ -271,24 +281,26 @@ def delta_e_h(e_slab_h, e_slab, e_h2):
     return e_slab_h - e_slab - 0.5 * e_h2
 
 
-def her_table(all_jobs):
-    """One row per slab with one H: metal, relaxed site, Delta E_H (eV)."""
-    all_jobs = list(all_jobs)
-    all_jobs = [j for j in all_jobs if j.phonon is None]
+def her_table(all_jobs, xc='PBE'):
+    """One row per slab with one H: metal, relaxed site, Delta E_H (eV). Only jobs of the functional xc; a slab with H
+    is paired with the clean slab of the same metal and the same spin treatment (spin_polarized in the row)."""
+    all_jobs = [j for j in all_jobs if j.phonon is None and j.xc == xc]
     h2 = [j for j in all_jobs if j.kind == 'h2']
     if len(h2) != 1:
         raise ValueError(f'expected one H2 job, found {len(h2)}')
     clean = {}
     for j in all_jobs:
         if j.kind == 'slab' and j.n_h == 0:
-            if j.metal in clean:
-                raise ValueError(f'two clean slabs of {j.metal}: {clean[j.metal].source}, {j.source}')
-            clean[j.metal] = j
+            key = (j.metal, j.spin_polarized)
+            if key in clean:
+                raise ValueError(f'two clean slabs of {j.metal}: {clean[key].source}, {j.source}')
+            clean[key] = j
     rows = []
     for j in all_jobs:
         if j.kind == 'slab' and j.n_h == 1:
-            rows.append({'metal': j.metal, 'site': classify_site(j),
-                         'delta_e_h_eV': delta_e_h(j.energy_eV, clean[j.metal].energy_eV, h2[0].energy_eV),
+            rows.append({'metal': j.metal, 'site': classify_site(j), 'spin_polarized': j.spin_polarized,
+                         'delta_e_h_eV': delta_e_h(j.energy_eV, clean[(j.metal, j.spin_polarized)].energy_eV,
+                                                   h2[0].energy_eV),
                          'source': j.source})
     return rows
 
@@ -299,11 +311,11 @@ def displaces_h_only(job):
     return not np.any(job.phonon.fc[np.ix_(metal, metal)])
 
 
-def her_free_energy_table(all_jobs):
+def her_free_energy_table(all_jobs, xc='PBE'):
     """One row per phonon run of a slab with one H: Delta E_H from the relaxations, ZPE from the phonon run,
     and Delta G_H = Delta E_H + Delta E_ZPE - T Delta S. 'displaced' is 'H' (metal held fixed) or 'all'."""
-    all_jobs = list(all_jobs)
-    de = {(r['metal'], r['site']): r['delta_e_h_eV'] for r in her_table(all_jobs)}
+    all_jobs = [j for j in all_jobs if j.xc == xc]
+    de = {(r['metal'], r['site']): r['delta_e_h_eV'] for r in her_table(all_jobs, xc)}
     h2 = [j for j in all_jobs if j.kind == 'h2' and j.phonon is not None]
     if len(h2) != 1:
         raise ValueError(f'expected one H2 phonon run, found {len(h2)}')
@@ -372,15 +384,96 @@ LATTICE_REF = {
 }
 
 
-def lattice_table(all_jobs):
+def lattice_table(all_jobs, xc='PBE'):
     """One row per bulk vc-relax: computed a, the corrected experiment and the all-electron PBE value."""
     rows = []
     for j in all_jobs:
-        if j.kind == 'bulk':
+        if j.kind == 'bulk' and j.xc == xc:
             expt, ae = LATTICE_REF[j.metal]
             rows.append({'metal': j.metal, 'a_A': j.a_fcc, 'a_expt_A': expt, 'rel_err_pct': 100 * (j.a_fcc / expt - 1),
                          'a_pbe_all_electron_A': ae, 'source': j.source})
     return rows
+
+
+# Norskov et al., J. Electrochem. Soc. 152, J23 (2005), Table I, for the eight metals of this article.
+# NORSKOV_DE_H: RPBE, H at fcc on a 2x2 fcc(111) 3-layer slab, coverage 1/4 (eV); their Delta G_H = Delta E_H + 0.24 eV.
+# EXCHANGE_CURRENTS: (metal, measured log10(i0 / A cm^-2), single crystal (111)?, reference number in their Table I).
+# References: 1 Trasatti 1972; 7 Perez et al. 1998; 8 Pandelov et al., unpublished; 9 Bockris and Reddy 1970;
+# 10 Eberhardt et al. 1999; 11 Savadogo and Piron 1990; 12 Markovic and Ross 1999.
+NORSKOV_DE_H = {'Au': 0.21, 'Ag': 0.27, 'Pd': -0.38, 'Pt': -0.33, 'Rh': -0.34, 'Ir': -0.21, 'Ni': -0.51, 'Cu': -0.05}
+NORSKOV_CORRECTION_EV = 0.24
+EXCHANGE_CURRENTS = [
+    ('Au', -6.6, True, 7), ('Au', -6.8, True, 8), ('Au', -5.4, False, 9),
+    ('Ag', -5.0, True, 10), ('Ag', -7.85, False, 1),
+    ('Pd', -3.0, False, 9), ('Pd', -3.0, False, 11),
+    ('Pt', -3.1, False, 9), ('Pt', -2.63, False, 1), ('Pt', -3.34, True, 12),
+    ('Rh', -3.6, False, 9), ('Rh', -3.22, False, 1),
+    ('Ir', -3.7, False, 9), ('Ir', -3.46, False, 1),
+    ('Ni', -5.2, False, 9), ('Ni', -5.21, False, 1),
+    ('Cu', -5.37, False, 1),
+]
+VOLCANO_COLOR = '#257de0'   # one series per panel: slot 1 of the validated default palette
+# Metal labels sit right of the metal's highest point; Pd and Rh share x with Pt or each other, so they go left
+# (Rh at its lowest point). Tuned on the rendered figure.
+LABEL_POS = {'Pd': ('left', 'top'), 'Rh': ('left', 'bottom')}
+
+
+def functional_table(all_jobs):
+    """PBE against RPBE for every metal computed with RPBE (clean slab and H at fcc): lattice constant and
+    Delta E_H at fcc, with Norskov et al.'s RPBE value (their slab: 3 layers, top layer relaxed, no spin).
+    The RPBE value uses the same spin treatment as the PBE run of that metal (Ni spin-polarised); a run with the
+    other treatment (Ni without spin, as Norskov et al.) goes to delta_e_h_rpbe_nospin_eV ('' if absent)."""
+    all_jobs = list(all_jobs)
+    lat = {xc: {r['metal']: r['a_A'] for r in lattice_table(all_jobs, xc)} for xc in ('PBE', 'RPBE')}
+    de = {xc: {(r['metal'], r['spin_polarized']): r['delta_e_h_eV'] for r in her_table(all_jobs, xc)
+               if r['site'] == 'fcc'} for xc in ('PBE', 'RPBE')}
+    rows = []
+    for (m, spin), v in sorted(de['PBE'].items()):
+        if (m, spin) in de['RPBE']:
+            nospin = de['RPBE'].get((m, False), '') if spin else ''
+            rows.append({'metal': m, 'a_pbe_A': lat['PBE'][m], 'a_rpbe_A': lat['RPBE'][m],
+                         'delta_e_h_pbe_eV': v, 'delta_e_h_rpbe_eV': de['RPBE'][(m, spin)],
+                         'delta_e_h_rpbe_nospin_eV': nospin, 'delta_e_h_norskov_eV': NORSKOV_DE_H[m]})
+    return rows
+
+
+def volcano_plot(panels, path):
+    """Measured exchange currents against Delta G_H, one panel per (title, {metal: Delta G_H in eV}), sharing the
+    y axis. Filled: polycrystalline; open: single crystal (111). The 0 line is thermoneutral adsorption."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.patheffects as pe
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 4.4), sharey=True, squeeze=False)
+    for ax, (title, dg) in zip(axes[0], panels):
+        ax.axvline(0, color='0.6', lw=1, zorder=0)
+        for metal, x in dg.items():
+            pts = [(y, sc) for m, y, sc, _ in EXCHANGE_CURRENTS if m == metal]
+            for y, sc in pts:
+                ax.plot(x, y, 'o', ms=8, mec=VOLCANO_COLOR, mew=2, mfc='white' if sc else VOLCANO_COLOR, zorder=3,
+                        path_effects=[pe.withStroke(linewidth=4.5, foreground='white')])   # ring between overlaps
+            side, end = LABEL_POS.get(metal, ('right', 'top'))
+            y = (max if end == 'top' else min)(y for y, _ in pts)
+            ax.annotate(metal, (x, y), xytext=(8 if side == 'right' else -8, 0), textcoords='offset points',
+                        ha='left' if side == 'right' else 'right', va='center', fontsize=10, color='0.15')
+        ax.set_title(title, fontsize=10.5, color='0.15')
+        ax.set_xlabel(r'$\Delta G_\mathrm{H}$ (eV)')
+        ax.grid(axis='y', color='0.9', lw=0.8)
+        ax.set_axisbelow(True)
+        for s in ('top', 'right'):
+            ax.spines[s].set_visible(False)
+        ax.set_xlim(-0.65, 0.65)
+    axes[0][0].set_ylabel(r'$\log_{10}\,(i_0\ /\ \mathrm{A\,cm^{-2}})$')
+    handles = [Line2D([], [], ls='', marker='o', ms=8, mec=VOLCANO_COLOR, mew=2, mfc=VOLCANO_COLOR,
+                      label='polycrystalline'),
+               Line2D([], [], ls='', marker='o', ms=8, mec=VOLCANO_COLOR, mew=2, mfc='white',
+                      label='single crystal (111)')]
+    fig.legend(handles=handles, loc='upper center', ncol=2, frameon=False, fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(path, dpi=190)
+    plt.close(fig)
 
 
 def site_map(all_jobs, metal, path):
@@ -453,6 +546,19 @@ def main(folder, out='her_results'):
     lat = sorted(lattice_table(all_jobs), key=lambda r: r['rel_err_pct'])
     write_csv(lat, out / 'lattice_constants.csv', ['metal', 'a_A', 'a_expt_A', 'rel_err_pct', 'a_pbe_all_electron_A',
                                                    'source'])
+    best = {r['metal']: r['delta_g_h_eV'] for r in dg if r['displaced'] == 'H'}
+    volcano_plot([('Nørskov et al. 2005 (RPBE)', {m: v + NORSKOV_CORRECTION_EV for m, v in NORSKOV_DE_H.items()}),
+                  ('this work (PBE)', best)], out / 'volcano.png')
+    if any(j.xc == 'RPBE' for j in all_jobs):
+        fx = functional_table(all_jobs)
+        write_csv(fx, out / 'functional_comparison.csv', ['metal', 'a_pbe_A', 'a_rpbe_A', 'delta_e_h_pbe_eV',
+                                                          'delta_e_h_rpbe_eV', 'delta_e_h_rpbe_nospin_eV',
+                                                          'delta_e_h_norskov_eV'])
+        for r in fx:
+            nospin = r['delta_e_h_rpbe_nospin_eV']
+            print(f"{r['metal']:2s} fcc  dE_H PBE {r['delta_e_h_pbe_eV']:+.3f}  RPBE {r['delta_e_h_rpbe_eV']:+.3f}"
+                  + (f"  RPBE without spin {nospin:+.3f}" if nospin != '' else '')
+                  + f"  Norskov et al. {r['delta_e_h_norskov_eV']:+.2f} eV")
     for r in dg:
         print(f"{r['metal']:2s} {r['site']:3s} {r['displaced']:3s}  dE_H {r['delta_e_h_eV']:+.3f}  "
               f"dZPE {r['delta_zpe_eV']:+.3f}  -TdS {r['minus_t_delta_s_eV']:+.3f}  dG_H {r['delta_g_h_eV']:+.3f} eV")

@@ -255,10 +255,90 @@ H₂ の伸縮振動は4312.5 cm⁻¹ で、 :math:`\frac{1}{2}` の零点エネ
 金属原子の振動は179 cm⁻¹ 以下で、H の振動とははっきり分かれています。
 金属原子も一緒に動くとした H の振動数は662.6、662.6、1053.4 cm⁻¹ で、 :math:`\Delta E_\mathrm{ZPE}` は +0.0138 eV でした。H だけを動かした値（+0.0134 eV）との差は0.0004 eV です。
 
-..
-   火山型プロットと文献との比較（Task 6）の節をここに入れる。Nørskov ら（J. Electrochem. Soc. 152, J23, 2005）の本文で、
-   交換電流密度の値と元の出典、被覆率・サイト・補正の条件を確かめてから書く。ΔG_H の最も 0 に近い金属が Cu で、Pt が −0.26 eV
-   になった理由（被覆率 1/4 の 1 種類しか計算していないこと）も、文献の条件と並べて調べてから書く。
+.. _her-volcano:
+
+交換電流との比較
+================
+
+水素発生反応の触媒としての効きは、交換電流密度 :math:`i_0` で比べます。
+:math:`i_0` は、反応が平衡にある電位で、H₂ ができる向きとその逆向きにそれぞれ流れている電流の大きさ（電極の面積あたり）です。
+:math:`i_0` が大きい金属ほど、平衡から電位を少しずらすだけで大きな電流が流れるので、よい触媒です。
+
+Nørskov ら [11]_ は、文献で測定された :math:`i_0` を集め、密度汎関数理論で計算した :math:`\Delta G_\mathrm{H}` に対して並べると、山の形（火山型）になることを示しました。
+:numref:`fig-her-volcano` は、同じ論文の表にある測定値を、論文の計算値（左）と今回の計算値（右）に対して並べたものです。
+
+.. figure:: figures/volcano.png
+   :name: fig-her-volcano
+   :alt: 測定された交換電流密度の対数を、左は Nørskov らの計算した ΔG_H、右は今回の ΔG_H に対して並べた2枚の図。どちらも Pt、Pd、Rh、Ir が上に集まり、Cu、Au、Ag が右下に並ぶ。右の図では全体が左に約0.15 eV ずれている。
+   :width: 95%
+   :align: center
+
+   測定された交換電流密度 :math:`i_0` と :math:`\Delta G_\mathrm{H}` の関係。 :math:`i_0` は Nørskov ら [11]_ の Table I に集められた測定値で、同じ金属に複数の測定があるときはすべて表示。塗りつぶしは多結晶、白抜きは (111) 単結晶の測定。左の :math:`\Delta G_\mathrm{H}` は同じ論文の RPBE の計算値（ :math:`\Delta E_\mathrm{H}` ＋0.24 eV）、右は今回の PBE の値（ :numref:`tab-her-dg` 。Ir は top、ほかは fcc）。縦の線は :math:`\Delta G_\mathrm{H} = 0`。
+
+:numref:`fig-her-volcano` から、次のことが読み取れます。
+
+* 左（論文の値）では、 :math:`i_0` が大きい Pt、Pd、Rh、Ir が :math:`\Delta G_\mathrm{H}` = −0.14〜+0.03 eV に集まっています。H を強くつかむ Ni（−0.27 eV）と、つかむ力の弱い Cu、Au、Ag（+0.19〜+0.51 eV）では、 :math:`i_0` が1桁半から5桁小さくなります。
+* 右（今回の値）でも、金属の並び方はほぼ同じで、山の形が見えます。ただし全体が左に約0.15 eV ずれ、山の頂上は −0.34〜−0.17 eV に来ます。 :math:`\Delta G_\mathrm{H}` が0に最も近い Cu は、 :math:`i_0` が Pt より2桁以上小さい金属です。
+* 同じ金属でも、測定によって :math:`i_0` が1桁以上違うことがあります（Ag は −5.0 と −7.85）。
+
+* 右の図では、Ni（−0.31 eV）が Pd、Rh（−0.34 eV）と同じ位置に来ます。左の図では Ni は Pd より0.13 eV 左にあり、 :math:`i_0` が小さいことと合っています。
+
+H を強くつかむ金属では、表面が H で埋まって空いた場所が少なくなり、H どうしが結びついて H₂ として離れる段階が遅くなります。
+H をつかむ力が弱い金属では、H が表面につく最初の段階が上り坂になり、遅くなります。
+:math:`\Delta G_\mathrm{H}` が0に近い金属では、どちらの段階も大きな上り坂になりません。
+吸着が強い金属ほどよい触媒なのではなく、強すぎも弱すぎもしない金属がよい触媒です [11]_。
+
+山の頂上の位置が左右の図で違うのは、計算の条件が違うためです。
+Nørskov らの計算と今回の計算では、交換相関汎関数（論文は RPBE [12]_、今回は PBE）、スラブの層の数（3層と4層）、緩和する層（最上層だけと上の2層）、スピン分極の有無などが違います。
+そこで、汎関数だけを RPBE に替え、ほかの条件は今回と同じにして、Pt、Cu、Ni を計算し直しました（ :numref:`tab-her-rpbe` ）。格子定数も RPBE で求め直しています。
+
+.. list-table:: 汎関数による違い。H は fcc サイト、被覆率1/4。格子定数は fcc の立方晶の辺の長さ（Å）、 :math:`\Delta E_\mathrm{H}` の単位は eV。今回の Ni はスピン分極あり。
+   :name: tab-her-rpbe
+   :align: center
+   :header-rows: 1
+
+   * - 金属
+     - 格子定数（PBE）
+     - 格子定数（RPBE）
+     - ΔE\ :sub:`H`\ （PBE）
+     - ΔE\ :sub:`H`\ （RPBE）
+     - ΔE\ :sub:`H`\ （論文、RPBE）
+   * - Pt
+     - 3.975
+     - 3.998
+     - −0.471
+     - −0.318
+     - −0.33
+   * - Cu
+     - 3.629
+     - 3.672
+     - −0.232
+     - −0.081
+     - −0.05
+   * - Ni
+     - 3.521
+     - 3.554
+     - −0.557
+     - −0.395
+     - −0.51
+
+汎関数を替えるだけで、3種とも :math:`\Delta E_\mathrm{H}` は0.15〜0.16 eV 上がりました。Pt と Cu では、論文の値との差が0.03 eV 以内になりました。
+Pt と Cu の論文とのずれは、ほぼ汎関数の違いで説明できます。
+RPBE は、PBE が分子や原子の表面への吸着を強く見積もりすぎる傾向を直すために作られた汎関数です [12]_。
+一方、Pt と Cu の :math:`\Delta E_\mathrm{H}` の差は、PBE でも RPBE でも0.24 eV で変わりませんでした。
+
+Ni だけは、RPBE にしても論文の値と0.12 eV 違いました。
+論文は、スピン分極（電子のスピンの向きによる偏り）を入れずに計算しています。
+Ni をスピン分極なしの RPBE で計算し直すと :math:`\Delta E_\mathrm{H}` は −0.508 eV になり、論文の値（−0.51 eV）と一致しました。
+Ni は磁石になる金属（強磁性体）なので、スピン分極を入れて計算するのが本来の扱いです。
+スピン分極を入れると、Ni の H の吸着は0.11 eV 弱くなり、PBE では Ni は Pd、Rh とほぼ同じ強さで H をつかみます。
+その場合、 :math:`\Delta G_\mathrm{H}` だけでは、Ni の :math:`i_0` が Pt などより1桁半以上小さいことを説明できません。
+この記事の計算からは、その理由は分かりません。
+
+どちらの汎関数が実際の吸着の強さに近いかは、この比較だけでは決まりません。
+分かるのは、 :math:`\Delta G_\mathrm{H}` の値そのものが、よく使われる2つの汎関数のあいだで0.15 eV ほど違い、Ni のようにスピン分極の扱いでも0.1 eV ほど変わる金属があることです。
+「 :math:`\Delta G_\mathrm{H}` が0に近い金属がよい触媒」という目安で金属を比べるときは、すべての値を同じ汎関数と同じ条件で計算してそろえる必要があります。
+0からの差だけで、0.15 eV より小さい違いの順位を決めることはできません。
 
 .. _her-limits:
 
@@ -272,7 +352,7 @@ H₂ の伸縮振動は4312.5 cm⁻¹ で、 :math:`\frac{1}{2}` の零点エネ
 * **反応の速さ（障壁）は求めていません。** :math:`\Delta G_\mathrm{H}` は始めと終わりの安定さの差で、H が表面に来るときや離れるときに越える山の高さは別に計算する必要があります。
 * 振動は調和振動として扱い、吸着した H のエントロピーは無視しました。温度は298.15 K、H₂ は1 barです。
 * 電子の占有には幅0.02 Ryのスメアリングを使いました。Pt で幅を小さくしていくと :math:`\Delta E_\mathrm{H}` は下がり、幅0の極限との差は0.01 eV 程度と見積もられます。金属による :math:`\Delta E_\mathrm{H}` の違い（0.1 eV 以上）に比べると小さい値です。
-* 表面は欠陥のない (111) 面だけで、交換相関汎関数は PBE だけです。
+* 表面は欠陥のない (111) 面だけです。交換相関汎関数は PBE で、RPBE に替えると :math:`\Delta E_\mathrm{H}` は0.15〜0.16 eV 上がります（Pt、Cu、Ni で確認。 :numref:`{number}節 <her-volcano>` ）。
 
 計算の入力、出力、解析スクリプトと、Quloud での再現の手順は :doc:`reproduction` にまとめています。
 
@@ -289,3 +369,5 @@ H₂ の伸縮振動は4312.5 cm⁻¹ で、 :math:`\frac{1}{2}` の零点エネ
 .. [8] P\. Haas, F. Tran, and P. Blaha, "Calculation of the lattice constant of solids with semilocal functionals," *Physical Review B* **79**, 085104 (2009); Erratum, *Physical Review B* **79**, 209902 (2009). https://doi.org/10.1103/PhysRevB.79.085104
 .. [9] J\. D. Cox, D. D. Wagman, and V. A. Medvedev, *CODATA Key Values for Thermodynamics* (Hemisphere, New York, 1989). `CODATAの表 <https://www.codata.info/resources/databases/key1.html>`__ 。
 .. [10] K\. P. Huber and G. Herzberg による二原子分子の定数（NIST Chemistry WebBook, SRD 69）。 `H₂の定数 <https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000>`__ 。
+.. [11] J\. K. Nørskov, T. Bligaard, A. Logadottir, J. R. Kitchin, J. G. Chen, S. Pandelov, and U. Stimming, "Trends in the Exchange Current for Hydrogen Evolution," *Journal of The Electrochemical Society* **152**, J23 (2005), Table I. https://doi.org/10.1149/1.1856988 。著者の所属機関のリポジトリで\ `公開されている版 <https://orbit.dtu.dk/en/publications/0da1c248-5712-41c7-abec-16db068acf0c>`__\ 。
+.. [12] B\. Hammer, L. B. Hansen, and J. K. Nørskov, "Improved adsorption energetics within density-functional theory using revised Perdew-Burke-Ernzerhof functionals," *Physical Review B* **59**, 7413 (1999). https://doi.org/10.1103/PhysRevB.59.7413

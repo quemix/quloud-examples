@@ -3,7 +3,7 @@
 ========================
 
 :doc:`hydrogen_evolution` の表と図を再現できます。配布出力から始める場合は、 :numref:`{number}節 <cat-downloads>` のZIPと解析スクリプトをダウンロードし、 :numref:`{number}節 <cat-analysis>` へ進んでください。
-Quloudで計算する場合は、金属ごとにバルク1件、清浄なスラブ1件、Hを置いたスラブ3件と、最も安定なサイトのフォノン1件を用意し、H₂の2件（構造最適化とフォノン）を全金属で共有します。
+Quloudで計算する場合は、金属ごとにバルク1件、清浄なスラブ1件、Hを置いたスラブ3件と、最も安定なサイトのフォノン1件を用意し、H₂の2件（構造最適化とフォノン）を全金属で共有します。汎関数を替えた確かめ（ :numref:`{number}節 <cat-rpbe>` ）は、Pt、Cu、Niの3種で、別に計12件です。
 
 記事の数値はすべて、AWS EC2のc7a.16xlarge（AMD EPYC 9R14）上のDockerで、Quloudと同じQuantum ESPRESSO 7.5のイメージを使って計算しました。入力ファイルはQuloudの入力生成器で作り、一部の行を :numref:`{number}節 <cat-edits>` のとおりに書き足しています。
 Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。
@@ -13,8 +13,9 @@ Quloudの実画面での再実行と、本番環境との出力の照合は未�
 配布出力と解析スクリプト
 ========================
 
-* :download:`構造ファイル <structures/her_structures.zip>` は、アップロード用のCIF 41個です。バルク8個（ ``<金属>_bulk.cif`` ）、H₂（ ``H2.cif`` ）、清浄なスラブ8個（ ``<金属>111_clean.cif`` ）、Hを置いたスラブ24個（ ``<金属>111_H_fcc.cif`` など）を収めています。
+* :download:`構造ファイル <structures/her_structures.zip>` は、アップロード用のCIF 50個です。バルク8個（ ``<金属>_bulk.cif`` ）、H₂（ ``H2.cif`` ）、清浄なスラブ8個（ ``<金属>111_clean.cif`` ）、Hを置いたスラブ24個（ ``<金属>111_H_fcc.cif`` など）と、汎関数を替えた確かめ用の9個（名前の末尾が ``_RPBE`` ）を収めています。
 * :download:`バルクとH₂の出力 <data/her_bulk_h2.zip>` は9件、 :download:`スラブの出力 <data/her_slabs.zip>` は32件、 :download:`フォノンの出力 <data/her_phonons.zip>` は10件です。各フォルダに入力のコピー ``QuloudJob.scf.in`` 、pw.xの出力 ``QuloudJob.scf.out`` 、終了状態 ``QuloudJob.exit_status.json`` を収めています。フォノンのフォルダには、さらにph.xの入力 ``QuloudJob.ph.in`` と出力 ``ph.out`` 、力の定数を含む ``QuloudJob.dyn1`` があります。
+* :download:`汎関数を替えた確かめの出力 <data/her_rpbe.zip>` は12件です（ :numref:`{number}節 <cat-rpbe>` ）。
 * :download:`her_analysis.py <scripts/her_analysis.py>` は、出力から記事の表と図を作り直します。
 
 .. _cat-structures:
@@ -142,6 +143,28 @@ SCFが最大反復回数までに収束しないと、pw.xは計算を止めま�
 記事の計算では、AgとNiのフォノンのジョブで、Quantum ESPRESSOが構造の対称性を見つけられませんでした。最終構造をCIFにして読み直すときに、座標の一部だけが丸められて、最大で約0.002 Åずれたためと見られます。
 対称性を使えないと計算は数倍長くなります。結果への影響は、面に平行な2つの振動が最大で7.7 cm⁻¹ずれる程度で、 :math:`\Delta E_\mathrm{ZPE}` は0.0005 eV未満しか変わりません。
 
+.. _cat-rpbe:
+
+汎関数を替えた確かめ
+====================
+
+:doc:`hydrogen_evolution` の表「汎関数による違い」の RPBE の値は、Pt、Cu、Ni について、バルク、清浄なスラブ、H を fcc に置いたスラブを、汎関数だけを替えて計算し直したものです。H₂ も RPBE で計算し直します。
+使うCIFは、構造ファイルのZIPの ``<金属>_bulk_RPBE.cif`` 、 ``<金属>111_clean_RPBE.cif`` 、 ``<金属>111_H_fcc_RPBE.cif`` と ``H2.cif`` です。バルクのCIFの格子定数は PBE で求めた値で、そこから RPBE で最適化し直します。スラブのCIFは、RPBE で求めた格子定数から切り出しています。
+
+Quloudの画面で選べる交換相関汎関数に RPBE はありません。画面では :numref:`tab-cat-job` と同じ値（GGA-PBE）でジョブを登録し、実行する前に入力ファイル ``QuloudJob.scf.in`` の ``&system`` の中に次の1行を足します。
+Ni のスラブには、 :numref:`{number}節 <cat-edits>` の ``mixing_beta = 0.2`` も足します。
+
+.. code-block:: text
+
+   input_dft = 'RPBE'
+
+Ni のスピン分極なしの2件（ :doc:`hydrogen_evolution` で論文の値と比べたもの）は、「スピン」を非磁性にして、スピン分極ありと同じ ``Ni111_clean_RPBE.cif`` と ``Ni111_H_fcc_RPBE.cif`` で登録します。 ``mixing_beta = 0.2`` はこちらにも足します。
+
+擬ポテンシャルは PBE で作られたもののままです。Quantum ESPRESSO は、入力の汎関数を優先する旨を出力に書いて計算を続けます。
+出力の ``Exchange-correlation=`` の行が ``RPBE`` 、次の行の番号の組が ``( 1 4 44 4 0 0 0)`` になっていれば、RPBE で計算されています。名前の似た revPBE は別の汎関数です。
+
+解析スクリプトは、この番号の組から汎関数を見分けます。PBE の出力と RPBE の出力を同じフォルダに置いても、記事の PBE の表は PBE の出力だけから作られます。
+
 .. _cat-time:
 
 計算時間
@@ -176,6 +199,18 @@ SCFが最大反復回数までに収束しないと、pw.xは計算を止めま�
    * - 全原子を動かすフォノン（Pt＋H(fcc)）
      - 48
      - 4時間49分
+   * - RPBE のバルク、H₂
+     - 8
+     - 各1分以内
+   * - RPBE のスラブ（Pt、Cu）
+     - 16
+     - 34〜76分
+   * - RPBE のスラブ（Ni、スピン分極あり）
+     - 16
+     - 67分と129分
+   * - RPBE のスラブ（Ni、スピン分極なし）
+     - 32
+     - 21分と43分
 
 .. _cat-checks:
 
@@ -222,6 +257,10 @@ ZIP（または展開したフォルダ）を1つのフォルダに集め、次�
      - :doc:`hydrogen_evolution` の3サイトの :math:`\Delta E_\mathrm{H}` の図
    * - ``pt111_sites.png``
      - :doc:`hydrogen_evolution` のPt(111) のサイトの図
+   * - ``volcano.png``
+     - :doc:`hydrogen_evolution` の交換電流と :math:`\Delta G_\mathrm{H}` の図。交換電流と論文の計算値は、スクリプトに書き写した Nørskov らの Table I の値
+   * - ``functional_comparison.csv``
+     - RPBE の出力があるときだけ書きます。金属ごとの格子定数と fcc の :math:`\Delta E_\mathrm{H}` を、PBE、RPBE、Nørskov らの値で並べた表。Ni のスピン分極なしの値は ``delta_e_h_rpbe_nospin_eV`` 列
 
 スクリプトは、ファイル名ではなく出力の中身でジョブを見分けます。
 格子を緩和した1原子の金属がバルク、金属を含まないものがH₂、それ以外がスラブです。サイトは、緩和後のHの真下にある金属原子の層から判定します。
