@@ -13,7 +13,7 @@ Quloudの実画面での再実行と、本番環境との出力の照合は未�
 配布出力と解析スクリプト
 ========================
 
-* :download:`構造ファイル <structures/her_structures.zip>` は、アップロード用のCIF 50個です。バルク8個（ ``<金属>_bulk.cif`` ）、H₂（ ``H2.cif`` ）、清浄なスラブ8個（ ``<金属>111_clean.cif`` ）、Hを置いたスラブ24個（ ``<金属>111_H_fcc.cif`` など）と、汎関数を替えた確かめ用の9個（名前の末尾が ``_RPBE`` ）を収めています。
+* :download:`構造ファイル <structures/her_structures.zip>` は、アップロード用のCIF 50個です。バルク8個（ ``Pt_bulk.cif`` など）、H₂（ ``H2.cif`` ）、清浄なスラブ8個（ ``Pt111_clean.cif`` など）、Hを置いたスラブ24個（ ``Pt111_H_fcc.cif`` など）と、汎関数を替えた確かめ用の9個（名前の末尾が ``_RPBE`` ）を収めています。
 * :download:`バルクとH₂の出力 <data/her_bulk_h2.zip>` は9件、 :download:`スラブの出力 <data/her_slabs.zip>` は32件、 :download:`フォノンの出力 <data/her_phonons.zip>` は10件です。各フォルダに入力のコピー ``QuloudJob.scf.in`` 、pw.xの出力 ``QuloudJob.scf.out`` 、終了状態 ``QuloudJob.exit_status.json`` を収めています。フォノンのフォルダには、さらにph.xの入力 ``QuloudJob.ph.in`` と出力 ``ph.out`` 、力の定数を含む ``QuloudJob.dyn1`` があります。
 * :download:`汎関数を替えた確かめの出力 <data/her_rpbe.zip>` は12件です（ :numref:`{number}節 <cat-rpbe>` ）。
 * :download:`her_analysis.py <scripts/her_analysis.py>` は、出力から記事の表と図を作り直します。
@@ -112,7 +112,7 @@ SCFが最大反復回数までに収束しないと、pw.xは計算を止めま�
 ================
 
 最も安定なサイト（Irはtop、ほかの7種はfcc）のHと、H₂の振動数を求めます。
-構造最適化のジョブの結果にある「最終構造」のカードで「マテリアルとして保存」を選び、保存した構造でワークフロー「フォノン状態密度」のジョブを登録します。
+構造最適化のジョブの結果にある「最終構造」のカードで「Materialとして保存」を選び、保存した構造でワークフロー「フォノン状態密度」のジョブを登録します。
 このワークフローは、構造最適化、ph.x、q2r.x、matdyn.xの順に実行します。最初の構造最適化は、最終構造から始めるのでほとんど動きません。
 
 構造最適化の欄は :numref:`tab-cat-job` と同じにし、「原子ごとの拘束条件」もスラブと同じく下の2層を固定します。
@@ -149,7 +149,7 @@ SCFが最大反復回数までに収束しないと、pw.xは計算を止めま�
 ====================
 
 :numref:`tab-her-rpbe` の RPBE の値は、Pt、Cu、Ni について、バルク、清浄なスラブ、H を fcc に置いたスラブを、汎関数だけを替えて計算し直したものです。H₂ も RPBE で計算し直します。
-使うCIFは、構造ファイルのZIPの ``<金属>_bulk_RPBE.cif`` 、 ``<金属>111_clean_RPBE.cif`` 、 ``<金属>111_H_fcc_RPBE.cif`` と ``H2.cif`` です。バルクのCIFの格子定数は PBE で求めた値で、そこから RPBE で最適化し直します。スラブのCIFは、RPBE で求めた格子定数から切り出しています。
+使うCIFは、構造ファイルのZIPにある金属ごとの3個（Ptでは ``Pt_bulk_RPBE.cif`` 、 ``Pt111_clean_RPBE.cif`` 、 ``Pt111_H_fcc_RPBE.cif`` ）と ``H2.cif`` です。バルクのCIFの格子定数は PBE で求めた値で、そこから RPBE で最適化し直します。スラブのCIFは、RPBE で求めた格子定数から切り出しています。
 
 Quloudの画面で選べる交換相関汎関数に RPBE はありません。画面では :numref:`tab-cat-job` と同じ値（GGA-PBE）でジョブを登録し、実行する前に入力ファイル ``QuloudJob.scf.in`` の ``&system`` の中に次の1行を足します。
 Ni のスラブには、 :numref:`{number}節 <cat-edits>` の ``mixing_beta = 0.2`` も足します。
@@ -158,7 +158,7 @@ Ni のスラブには、 :numref:`{number}節 <cat-edits>` の ``mixing_beta = 0
 
    input_dft = 'RPBE'
 
-Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` で論文の値と比べたもの）は、「スピン」を非磁性にして、スピン分極ありと同じ ``Ni111_clean_RPBE.cif`` と ``Ni111_H_fcc_RPBE.cif`` で登録します。 ``mixing_beta = 0.2`` はこちらにも足します。
+Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` で論文の値と比べたもの）は、「スピン」を「非磁性」にして、スピン分極ありと同じ ``Ni111_clean_RPBE.cif`` と ``Ni111_H_fcc_RPBE.cif`` で登録します。 ``mixing_beta = 0.2`` はこちらにも足します。
 
 擬ポテンシャルは PBE で作られたもののままです。Quantum ESPRESSO は、入力の汎関数を優先する旨を出力に書いて計算を続けます。
 出力の ``Exchange-correlation=`` の行が ``RPBE`` 、次の行の番号の組が ``( 1 4 44 4 0 0 0)`` になっていれば、RPBE で計算されています。名前の似た revPBE は別の汎関数です。
@@ -220,8 +220,8 @@ Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` で
 記事の条件は、Pt(111)＋H(fcc) の :math:`\Delta E_\mathrm{H}` などで事前に確かめて決めました。これらの計算の出力は配布物に含めていません。
 
 * カットオフを50〜80 Ryで変えたとき、 :math:`\Delta E_\mathrm{H}` の変化は0.0006 eV以内でした。バルクの格子定数は、70 Ryと90 Ryの差が8種とも0.002 Å以下でした。
-* k点を6×6×1〜12×12×1で変えたとき、8×8×1との差は0.003 eV以下でした。
-* 層の数を3、5にしたときの4層との差は0.004 eV以下、真空を10 Å、20 Åにしたときの15 Åとの差は0.0001 eV未満でした。
+* k点を6×6×1〜12×12×1で変えたとき、8×8×1との :math:`\Delta E_\mathrm{H}` の差は0.003 eV以下でした。
+* 層の数を3、5にしたときの4層との :math:`\Delta E_\mathrm{H}` の差は0.004 eV以下、真空を10 Å、20 Åにしたときの15 Åとの差は0.0001 eV未満でした。
 * 片面だけにHを置くと板の上下で電位がずれます。この効果を打ち消す補正（双極子補正）を入れても、 :math:`\Delta E_\mathrm{H}` は0.00004 eVしか変わりませんでした。
 * Ptの擬ポテンシャルを、内殻に近い電子も価電子として扱うものに替えても、 :math:`\Delta E_\mathrm{H}` の差は0.0005 eV以下でした。
 
@@ -231,13 +231,13 @@ Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` で
 ==============
 
 Quloudで計算した場合は、各ジョブの詳細画面の「ファイル」で「出力ファイル」に切り替え、「一括ダウンロード」でZIPを取得します。
-ZIP（または展開したフォルダ）を1つのフォルダに集め、次のように実行します。ZIPの名前とジョブ名は任意です。
+ZIP（または展開したフォルダ）を1つのフォルダ（例： ``downloads`` ）に集め、次のように実行します。ZIPの名前とジョブ名は任意です。
 
 .. code-block:: bash
 
-   python3 her_analysis.py <ZIPを集めたフォルダ> her_results
+   python3 her_analysis.py downloads her_results
 
-スクリプトはPython 3、NumPy、Matplotlibで動作します。出力先のフォルダに次のファイルを書きます。
+スクリプトはPython 3、NumPy、Matplotlibで動作します。2つ目の引数の出力先のフォルダ（例： ``her_results`` ）に、次のファイルを書きます。
 
 .. list-table:: 解析スクリプトの出力
    :name: tab-cat-outputs

@@ -50,3 +50,6 @@ cu_surface/reproduction
 cu_quench/index
 cu_quench/quench
 cu_quench/reproduction
+catalysis/index
+catalysis/hydrogen_evolution
+catalysis/reproduction
