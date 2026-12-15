@@ -3,9 +3,9 @@
 ========================
 
 :doc:`hydrogen_evolution` の表と図を再現できます。配布出力から始める場合は、 :numref:`{number}節 <cat-downloads>` のZIPと解析スクリプトをダウンロードし、 :numref:`{number}節 <cat-analysis>` へ進んでください。
-Quloudで計算する場合は、金属ごとにバルク1件、清浄なスラブ1件、Hを置いたスラブ3件と、最も安定なサイトのフォノン1件を用意し、H₂の2件（構造最適化とフォノン）を全金属で共有します。汎関数を替えた確かめ（ :numref:`{number}節 <cat-rpbe>` ）は、Pt、Cu、Niの3種で、別に計12件です。
+Quloudで計算する場合は、金属ごとにバルク1件、清浄なスラブ1件、Hを置いたスラブ3件と、最も安定なサイトのフォノン1件を用意し、H₂の2件（構造最適化とフォノン）を全金属で共有します。Ptでは、近似の確かめに金属原子も動かすフォノンを1件足します（合わせて51件）。汎関数を替えた確かめ（ :numref:`{number}節 <cat-rpbe>` ）は、Pt、Cu、Niの3種で、別に計12件です。
 
-記事の数値はすべて、AWS EC2のc7a.16xlarge（AMD EPYC 9R14）上のDockerで、Quloudと同じQuantum ESPRESSO 7.5のイメージを使って計算しました。入力ファイルはQuloudの入力生成器で作り、一部の行を :numref:`{number}節 <cat-edits>` のとおりに書き足しています。
+記事の数値はすべて、AWS EC2のc7a.16xlarge（AMD EPYC 9R14）上のDockerで、Quloudと同じQuantum ESPRESSO 7.5のイメージを使って計算しました。入力ファイルはQuloudの入力生成器で作り、一部の行を書き足しています（ :numref:`{number}節 <cat-edits>` 、 :numref:`{number}節 <cat-phonon>` 、 :numref:`{number}節 <cat-rpbe>` ）。
 Quloudの実画面での再実行と、本番環境との出力の照合は未確認です。
 
 .. _cat-downloads:
@@ -25,9 +25,9 @@ Quloudの実画面での再実行と、本番環境との出力の照合は未�
 
 構造ファイルのZIPを展開し、使うCIFを「ファイルアップロード」でMaterialとして登録します。
 バルクのCIFは1原子のfcc原始胞で、格子定数は最適化の出発値（Pt 3.92、Pd 3.89、Ni 3.52、Rh 3.80、Ir 3.84、Cu 3.61、Au 4.08、Ag 4.09 Å）です。
-スラブのCIFは、記事で求めた格子定数（ :doc:`hydrogen_evolution` の表「fccの格子定数」の計算値）から切り出した2×2・4層・真空15 Åの板で、Hを置いたものは置いた直後の位置です。
+スラブのCIFは、記事で求めた格子定数（ :numref:`tab-her-lattice` の計算値）から切り出した2×2・4層・真空15 Åの板で、Hを置いたものは置いた直後の位置です。
 
-CIFの原子の並びは、QuloudがMaterialを保存するときの順番（元素ごとにまとめ、電気陰性度の小さい元素から）にそろえています。そのため、CIFの原子の順番が、モデラーの原子の一覧の番号と、Quantum ESPRESSOの入力ファイルの原子の順番になります。
+CIFの原子の並びは、QuloudがMaterialを保存するときの順番（元素ごとにまとめ、電気陰性度の小さい元素から）にそろえています。そのため、CIFの原子の順番は、モデラーの原子の一覧の番号とも、Quantum ESPRESSOの入力ファイルの原子の順番とも一致します。この番号は、フォノンで動かすHの指定に使います（ :numref:`{number}節 <cat-phonon>` ）。
 Hの番号は、Pt、Pd、Rh、Ir、Auのスラブでは1、Ni、Cu、Agのスラブでは17です。
 登録の操作はマニュアルの\ `原子構造の登録 <https://manual.quloud-platform.quemix.com/source/jobs_and_models_atom.html>`__\ を参照してください。
 
@@ -56,7 +56,7 @@ Hの番号は、Pt、Pd、Rh、Ir、Auのスラブでは1、Ni、Cu、Agのス�
      - 構造最適化
      - 構造最適化
    * - スピン／荷電状態／交換相関汎関数
-     - 非磁性／0／GGA-PBE。Niはスピン偏極で「Niの初期スピン（starting_magnetization）」0.5
+     - 非磁性／0／GGA-PBE。Niは「コリニア磁性」で「Niの初期スピン（starting_magnetization）」0.5
      - 非磁性／0／GGA-PBE
      - バルクと同じ。Niのスラブでは「Hの初期スピン」0
    * - 平面波／密度・ポテンシャルカットオフエネルギー (Ry)
@@ -104,7 +104,7 @@ NiとRhの一部のスラブは、既定の設定ではSCFが収束しません�
    mixing_beta = 0.2
 
 SCFが最大反復回数までに収束しないと、pw.xは計算を止めますが、ジョブの終了状態は成功と記録されます（記事のRhの清浄なスラブで、既定の設定のときがそうでした）。
-:numref:`{number}節 <cat-analysis>` の解析スクリプトは、出力に ``convergence NOT achieved`` があるジョブを読み込まずに止まるので、自分の計算を解析するときにも気づけます。
+:numref:`{number}節 <cat-analysis>` の解析スクリプトは、出力に ``convergence NOT achieved`` があるジョブを見つけると、理由を表示して止まります。自分の計算でも、収束しなかったジョブに気づけます。
 
 .. _cat-phonon:
 
@@ -141,14 +141,14 @@ SCFが最大反復回数までに収束しないと、pw.xは計算を止めま�
 * H₂では ``QuloudJob.ph.in`` を編集しません。全原子を動かす確かめの計算（Pt＋H(fcc)）では ``alpha_mix(1) = 0.1`` だけを足します。
 
 記事の計算では、AgとNiのフォノンのジョブで、Quantum ESPRESSOが構造の対称性を見つけられませんでした。最終構造をCIFにして読み直すときに、座標の一部だけが丸められて、最大で約0.002 Åずれたためと見られます。
-対称性を使えないと計算は数倍長くなります。結果への影響は、面に平行な2つの振動が最大で7.7 cm⁻¹ずれる程度で、 :math:`\Delta E_\mathrm{ZPE}` は0.0005 eV未満しか変わりません。
+対称性を使えないと計算は数倍長くなります。結果への影響は、本来は等しい面に平行な2つの振動数が、最大で7.7 cm⁻¹（Ag。Niは1 cm⁻¹）食い違う程度で、 :math:`\Delta E_\mathrm{ZPE}` は0.0005 eV未満しか変わりません。
 
 .. _cat-rpbe:
 
 汎関数を替えた確かめ
 ====================
 
-:doc:`hydrogen_evolution` の表「汎関数による違い」の RPBE の値は、Pt、Cu、Ni について、バルク、清浄なスラブ、H を fcc に置いたスラブを、汎関数だけを替えて計算し直したものです。H₂ も RPBE で計算し直します。
+:numref:`tab-her-rpbe` の RPBE の値は、Pt、Cu、Ni について、バルク、清浄なスラブ、H を fcc に置いたスラブを、汎関数だけを替えて計算し直したものです。H₂ も RPBE で計算し直します。
 使うCIFは、構造ファイルのZIPの ``<金属>_bulk_RPBE.cif`` 、 ``<金属>111_clean_RPBE.cif`` 、 ``<金属>111_H_fcc_RPBE.cif`` と ``H2.cif`` です。バルクのCIFの格子定数は PBE で求めた値で、そこから RPBE で最適化し直します。スラブのCIFは、RPBE で求めた格子定数から切り出しています。
 
 Quloudの画面で選べる交換相関汎関数に RPBE はありません。画面では :numref:`tab-cat-job` と同じ値（GGA-PBE）でジョブを登録し、実行する前に入力ファイル ``QuloudJob.scf.in`` の ``&system`` の中に次の1行を足します。
@@ -158,7 +158,7 @@ Ni のスラブには、 :numref:`{number}節 <cat-edits>` の ``mixing_beta = 0
 
    input_dft = 'RPBE'
 
-Ni のスピン分極なしの2件（ :doc:`hydrogen_evolution` で論文の値と比べたもの）は、「スピン」を非磁性にして、スピン分極ありと同じ ``Ni111_clean_RPBE.cif`` と ``Ni111_H_fcc_RPBE.cif`` で登録します。 ``mixing_beta = 0.2`` はこちらにも足します。
+Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` で論文の値と比べたもの）は、「スピン」を非磁性にして、スピン分極ありと同じ ``Ni111_clean_RPBE.cif`` と ``Ni111_H_fcc_RPBE.cif`` で登録します。 ``mixing_beta = 0.2`` はこちらにも足します。
 
 擬ポテンシャルは PBE で作られたもののままです。Quantum ESPRESSO は、入力の汎関数を優先する旨を出力に書いて計算を続けます。
 出力の ``Exchange-correlation=`` の行が ``RPBE`` 、次の行の番号の組が ``( 1 4 44 4 0 0 0)`` になっていれば、RPBE で計算されています。名前の似た revPBE は別の汎関数です。
@@ -248,19 +248,19 @@ ZIP（または展開したフォルダ）を1つのフォルダに集め、次�
    * - ファイル
      - 内容
    * - ``delta_e_h.csv``
-     - Hを置いたスラブごとの金属、緩和後のサイト、 :math:`\Delta E_\mathrm{H}` （eV）
+     - Hを置いたスラブごとの金属、緩和後のサイト、 :math:`\Delta E_\mathrm{H}` （eV）。 :numref:`fig-her-de` の値
    * - ``delta_g_h.csv``
-     - フォノンのジョブごとのHの振動数、 :math:`\Delta E_\mathrm{H}` 、 :math:`\Delta E_\mathrm{ZPE}` 、 :math:`-T\Delta S` 、 :math:`\Delta G_\mathrm{H}` （eV）。 ``displaced`` 列は、Hだけを動かした計算が ``H`` 、全原子を動かした計算が ``all``
+     - フォノンのジョブごとのHの振動数、 :math:`\Delta E_\mathrm{H}` 、 :math:`\Delta E_\mathrm{ZPE}` 、 :math:`-T\Delta S` 、 :math:`\Delta G_\mathrm{H}` （eV）。 ``displaced`` 列は、Hだけを動かした計算が ``H`` 、全原子を動かした計算が ``all`` 。 :numref:`tab-her-dg` の値
    * - ``lattice_constants.csv``
-     - バルクの格子定数と、比較に使った実験値と全電子法のPBEの値
+     - バルクの格子定数と、比較に使った実験値と全電子法のPBEの値（ :numref:`tab-her-lattice` ）
    * - ``delta_e_h_sites.png``
-     - :doc:`hydrogen_evolution` の3サイトの :math:`\Delta E_\mathrm{H}` の図
+     - :numref:`fig-her-de`
    * - ``pt111_sites.png``
-     - :doc:`hydrogen_evolution` のPt(111) のサイトの図
+     - :numref:`fig-her-sites`
    * - ``volcano.png``
-     - :doc:`hydrogen_evolution` の交換電流と :math:`\Delta G_\mathrm{H}` の図。交換電流と論文の計算値は、スクリプトに書き写した Nørskov らの Table I の値
+     - :numref:`fig-her-volcano` 。交換電流と論文の計算値は、スクリプトに書き写した Nørskov らの Table I の値
    * - ``functional_comparison.csv``
-     - RPBE の出力があるときだけ書きます。金属ごとの格子定数と fcc の :math:`\Delta E_\mathrm{H}` を、PBE、RPBE、Nørskov らの値で並べた表。Ni のスピン分極なしの値は ``delta_e_h_rpbe_nospin_eV`` 列
+     - RPBE の出力があるときだけ書きます。金属ごとの格子定数と fcc の :math:`\Delta E_\mathrm{H}` を、PBE、RPBE、Nørskov らの値で並べた表（ :numref:`tab-her-rpbe` ）。Ni のスピン分極なしの値は ``delta_e_h_rpbe_nospin_eV`` 列
 
 スクリプトは、ファイル名ではなく出力の中身でジョブを見分けます。
 格子を緩和した1原子の金属がバルク、金属を含まないものがH₂、それ以外がスラブです。サイトは、緩和後のHの真下にある金属原子の層から判定します。

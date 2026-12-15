@@ -413,9 +413,22 @@ EXCHANGE_CURRENTS = [
     ('Cu', -5.37, False, 1),
 ]
 VOLCANO_COLOR = '#257de0'   # one series per panel: slot 1 of the validated default palette
-# Metal labels sit right of the metal's highest point; Pd and Rh share x with Pt or each other, so they go left
-# (Rh at its lowest point). Tuned on the rendered figure.
-LABEL_POS = {'Pd': ('left', 'top'), 'Rh': ('left', 'bottom')}
+# Side of the metal label. Pd and Rh share x with Pt or each other, and Au sits next to Ag, so they go left.
+# Tuned on the rendered figure.
+LABEL_LEFT = {'Pd', 'Rh', 'Au'}
+
+
+def _interleaved(metal, dg):
+    """True if another metal sits at nearly the same Delta G_H (within 0.03 eV) with measurements between this
+    metal's: a line joining this metal's points would then pass the other metal's points."""
+    ys = [y for m, y, _, _ in EXCHANGE_CURRENTS if m == metal]
+    for other, x in dg.items():
+        if other == metal or abs(x - dg[metal]) >= 0.03:
+            continue
+        oys = [y for m, y, _, _ in EXCHANGE_CURRENTS if m == other]
+        if max(min(ys), min(oys)) < min(max(ys), max(oys)):
+            return True
+    return False
 
 
 def functional_table(all_jobs):
@@ -439,7 +452,9 @@ def functional_table(all_jobs):
 
 def volcano_plot(panels, path):
     """Measured exchange currents against Delta G_H, one panel per (title, {metal: Delta G_H in eV}), sharing the
-    y axis. Filled: polycrystalline; open: single crystal (111). The 0 line is thermoneutral adsorption."""
+    y axis. Filled: polycrystalline; open: single crystal (111). The 0 line is thermoneutral adsorption.
+    Measurements of one metal are joined by a vertical line and named once, beside the middle of the line; where
+    another metal's measurements fall between them at nearly the same x (_interleaved), each point is named."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.patheffects as pe
@@ -454,10 +469,17 @@ def volcano_plot(panels, path):
             for y, sc in pts:
                 ax.plot(x, y, 'o', ms=8, mec=VOLCANO_COLOR, mew=2, mfc='white' if sc else VOLCANO_COLOR, zorder=3,
                         path_effects=[pe.withStroke(linewidth=4.5, foreground='white')])   # ring between overlaps
-            side, end = LABEL_POS.get(metal, ('right', 'top'))
-            y = (max if end == 'top' else min)(y for y, _ in pts)
-            ax.annotate(metal, (x, y), xytext=(8 if side == 'right' else -8, 0), textcoords='offset points',
-                        ha='left' if side == 'right' else 'right', va='center', fontsize=10, color='0.15')
+            ys = [y for y, _ in pts]
+            if _interleaved(metal, dg):
+                label_ys = sorted(set(ys))
+            else:
+                if max(ys) - min(ys) > 0.05:
+                    ax.plot([x, x], [min(ys), max(ys)], color=VOLCANO_COLOR, lw=1.2, zorder=2)
+                label_ys = [(max(ys) + min(ys)) / 2]
+            left = metal in LABEL_LEFT
+            for y in label_ys:
+                ax.annotate(metal, (x, y), xytext=(-8 if left else 8, 0), textcoords='offset points',
+                            ha='right' if left else 'left', va='center', fontsize=10, color='0.15')
         ax.set_title(title, fontsize=10.5, color='0.15')
         ax.set_xlabel(r'$\Delta G_\mathrm{H}$ (eV)')
         ax.grid(axis='y', color='0.9', lw=0.8)

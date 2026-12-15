@@ -51,7 +51,7 @@ Quloudの計算事例
 
    * :doc:`catalysis/index`
 
-     Quantum ESPRESSOで8種の金属表面への水素原子の吸着の強さを求め、水素発生反応の触媒としての効き方との関係を調べます。
+     Quantum ESPRESSOで8種の金属表面への水素原子の吸着の強さを求め、測定された交換電流密度と並べて、水素発生反応の触媒としての働きとの関係を調べます。
 
 .. toctree::
    :maxdepth: 2
