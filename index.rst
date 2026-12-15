@@ -49,6 +49,10 @@ Quloudの計算事例
 
      溶けた銅を異なる速さで冷やし、300 Kに戻った原子がどこまで結晶の配列を取り戻すかを調べます。
 
+   * :doc:`catalysis/index`
+
+     Quantum ESPRESSOで8種の金属表面への水素原子の吸着の強さを求め、水素発生反応の触媒としての効き方との関係を調べます。
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -65,3 +69,4 @@ Quloudの計算事例
    fe_magnetism/index
    cu_surface/index
    cu_quench/index
+   catalysis/index
