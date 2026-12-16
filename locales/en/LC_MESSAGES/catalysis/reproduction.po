@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Examples 2026.5.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 19:51+0900\n"
+"POT-Creation-Date: 2026-12-16 10:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -349,23 +349,27 @@ msgstr "mixing_beta = 0.2"
 #: ../../catalysis/reproduction.rst:106
 #, python-brace-format
 msgid ""
-"SCFが最大反復回数までに収束しないと、pw.xは計算を止めますが、ジョブの終了状態は成功と記録されます（記事のRhの清浄なスラブで、既定の設定のときがそうでした）。"
-" :numref:`{number}節 <cat-analysis>` の解析スクリプトは、出力に ``convergence NOT "
-"achieved`` があるジョブを見つけると、理由を表示して止まります。自分の計算でも、収束しなかったジョブに気づけます。"
+"SCFが最大反復回数までに収束しないと、pw.xは計算を止めますが、終了コードは0のままです。 Quloud "
+"v7.0.3の実行スクリプトは、出力に ``convergence NOT achieved`` があるとジョブを失敗にします。 "
+"記事の計算に使った実行環境にはこの判定が無く、Rhの清浄なスラブを既定の設定で計算したときは、終了状態が成功と記録されました。 "
+":numref:`{number}節 <cat-analysis>` の解析スクリプトも、出力に ``convergence NOT "
+"achieved`` があるジョブを見つけると、理由を表示して止まります。"
 msgstr ""
 "If SCF does not converge within the maximum number of iterations, pw.x "
-"stops the calculation, but the Job's exit status is recorded as "
-"successful (this happened with the clean Rh slab in the article under the"
-" default settings). When the analysis script in :numref:`Section {number}"
-" <cat-analysis>` finds a Job whose output contains ``convergence NOT "
-"achieved``, it prints the reason and stops. This lets you notice "
-"unconverged Jobs in your own calculations as well."
+"stops the calculation but still exits with code 0. The Quloud v7.0.3 run "
+"scripts mark the Job as failed when the output contains ``convergence NOT"
+" achieved``. The environment we used for the article's calculations does "
+"not have this check, and when we calculated the clean Rh slab with the "
+"default settings, the exit status was recorded as successful. The "
+"analysis script in :numref:`Section {number} <cat-analysis>` also prints "
+"the reason and stops when it finds a Job whose output contains "
+"``convergence NOT achieved``."
 
-#: ../../catalysis/reproduction.rst:112
+#: ../../catalysis/reproduction.rst:114
 msgid "フォノンのジョブ"
 msgstr "Phonon Jobs"
 
-#: ../../catalysis/reproduction.rst:114
+#: ../../catalysis/reproduction.rst:116
 msgid ""
 "最も安定なサイト（Irはtop、ほかの7種はfcc）のHと、H₂の振動数を求めます。 "
 "構造最適化のジョブの結果にある「最終構造」のカードで「Materialとして保存」を選び、保存した構造でワークフロー「フォノン状態密度」のジョブを登録します。"
@@ -381,11 +385,11 @@ msgstr ""
 "geometry optimization starts from the final structure, so the atoms "
 "barely move."
 
-#: ../../catalysis/reproduction.rst:118
+#: ../../catalysis/reproduction.rst:120
 msgid "構造最適化の欄は :numref:`tab-cat-job` の各系（スラブまたはH₂）と同じにします。スラブの場合だけ、「原子ごとの拘束条件」で下の2層を固定します。 フォノンの「q点グリッド（a方向）」から「q点グリッド（c方向）」はすべて1、「フォノン収束閾値」は既定の1.0e-14、matdynの「q点グリッド」もすべて1にします。"
 msgstr "Set the geometry optimization fields for each system (slab or H₂) as in :numref:`tab-cat-job`. Only for slabs, fix the bottom two layers under \"Per-Atom Constraints\". For the phonons, set all of \"q-point Grid (a)\" through \"q-point Grid (c)\" to 1, keep \"Phonon Convergence Threshold\" at its default of 1.0e-14, and set all matdyn \"q-point Grid\" fields to 1 as well."
 
-#: ../../catalysis/reproduction.rst:121
+#: ../../catalysis/reproduction.rst:123
 msgid ""
 "画面にない設定として、ジョブを登録したあと、実行する前に入力ファイル ``QuloudJob.ph.in`` "
 "を次のように編集します。Pt＋H(fcc) の例です。"
@@ -394,7 +398,7 @@ msgstr ""
 "and before running it, edit the input file ``QuloudJob.ph.in`` as "
 "follows. This example is for Pt + H(fcc)."
 
-#: ../../catalysis/reproduction.rst:123
+#: ../../catalysis/reproduction.rst:125
 msgid ""
 "&inputph\n"
 " alpha_mix(1) = 0.1\n"
@@ -422,7 +426,7 @@ msgstr ""
 "/\n"
 "1"
 
-#: ../../catalysis/reproduction.rst:138
+#: ../../catalysis/reproduction.rst:140
 #, python-brace-format
 msgid ""
 "``alpha_mix(1) = 0.1`` "
@@ -437,7 +441,7 @@ msgstr ""
 "difference in :math:`\\Delta E_\\mathrm{ZPE}` between 0.1 and 0.3 was "
 "0.00014 eV."
 
-#: ../../catalysis/reproduction.rst:139
+#: ../../catalysis/reproduction.rst:141
 #, python-brace-format
 msgid ""
 "``nat_todo = 1`` と、 ``/`` の次の行の番号で、動かす原子をHの1個だけにします。番号は "
@@ -452,7 +456,7 @@ msgstr ""
 "depending on the metal. Before you write the number, check in the input "
 "file that the atom order has not changed in the saved final structure."
 
-#: ../../catalysis/reproduction.rst:140
+#: ../../catalysis/reproduction.rst:142
 msgid ""
 "Niのフォノンでは、 ``QuloudJob.scf.in`` の ``&electrons`` にも ``mixing_beta = 0.2``"
 " を足します。"
@@ -460,7 +464,7 @@ msgstr ""
 "For the Ni phonons, also add ``mixing_beta = 0.2`` to ``&electrons`` in "
 "``QuloudJob.scf.in``."
 
-#: ../../catalysis/reproduction.rst:141
+#: ../../catalysis/reproduction.rst:143
 msgid ""
 "H₂では ``QuloudJob.ph.in`` を編集しません。全原子を動かす確かめの計算（Pt＋H(fcc)）では "
 "``alpha_mix(1) = 0.1`` だけを足します。"
@@ -468,7 +472,7 @@ msgstr ""
 "For H₂, do not edit ``QuloudJob.ph.in``. For the check calculation in "
 "which all atoms move (Pt + H(fcc)), add only ``alpha_mix(1) = 0.1``."
 
-#: ../../catalysis/reproduction.rst:143
+#: ../../catalysis/reproduction.rst:145
 #, python-brace-format
 msgid ""
 "記事の計算では、AgとNiのフォノンのジョブで、Quantum "
@@ -486,11 +490,11 @@ msgstr ""
 "which should be equal, differ by at most 7.7 cm⁻¹ (Ag; 1 cm⁻¹ for Ni), "
 "and :math:`\\Delta E_\\mathrm{ZPE}` changes by less than 0.0005 eV."
 
-#: ../../catalysis/reproduction.rst:149
+#: ../../catalysis/reproduction.rst:151
 msgid "汎関数を替えた確かめ"
 msgstr "Check with a Different Functional"
 
-#: ../../catalysis/reproduction.rst:151
+#: ../../catalysis/reproduction.rst:153
 msgid ""
 ":numref:`tab-her-rpbe` の RPBE の値は、Pt、Cu、Ni について、バルク、清浄なスラブ、H を fcc "
 "に置いたスラブを、汎関数だけを替えて計算し直したものです。H₂ も RPBE で計算し直します。 "
@@ -509,7 +513,7 @@ msgstr ""
 "with RPBE. The slab CIF files are cut using the lattice constants "
 "obtained with RPBE."
 
-#: ../../catalysis/reproduction.rst:154
+#: ../../catalysis/reproduction.rst:156
 #, python-brace-format
 msgid ""
 "Quloudの画面で選べる交換相関汎関数に RPBE はありません。画面では :numref:`tab-cat-job` と同じ値（GGA-"
@@ -524,11 +528,11 @@ msgstr ""
 " For the Ni slabs, also add ``mixing_beta = 0.2`` from :numref:`Section "
 "{number} <cat-edits>`."
 
-#: ../../catalysis/reproduction.rst:157
+#: ../../catalysis/reproduction.rst:159
 msgid "input_dft = 'RPBE'"
 msgstr "input_dft = 'RPBE'"
 
-#: ../../catalysis/reproduction.rst:161
+#: ../../catalysis/reproduction.rst:163
 #, python-brace-format
 msgid ""
 "Ni のスピン分極なしの2件（ :numref:`{number}節 <her-functional>` "
@@ -541,7 +545,7 @@ msgstr ""
 " and ``Ni111_H_fcc_RPBE.cif`` as the spin-polarized Jobs. Add "
 "``mixing_beta = 0.2`` to these Jobs as well."
 
-#: ../../catalysis/reproduction.rst:163
+#: ../../catalysis/reproduction.rst:165
 msgid ""
 "擬ポテンシャルは PBE で作られたもののままです。Quantum ESPRESSO は、入力の汎関数を優先する旨を出力に書いて計算を続けます。 "
 "出力の ``Exchange-correlation=`` の行が ``RPBE`` 、次の行の番号の組が ``( 1 4 44 4 0 0 "
@@ -554,7 +558,7 @@ msgstr ""
 " next line is ``( 1 4 44 4 0 0 0)``, the calculation used RPBE. Note that"
 " revPBE, despite its similar name, is a different functional."
 
-#: ../../catalysis/reproduction.rst:166
+#: ../../catalysis/reproduction.rst:168
 msgid ""
 "解析スクリプトは、この番号の組から汎関数を見分けます。PBE の出力と RPBE の出力を同じフォルダに置いても、記事の PBE の表は PBE "
 "の出力だけから作られます。"
@@ -563,11 +567,11 @@ msgstr ""
 "if the PBE and RPBE output are in the same folder, the article's PBE "
 "tables are made from the PBE output only."
 
-#: ../../catalysis/reproduction.rst:171
+#: ../../catalysis/reproduction.rst:173
 msgid "計算時間"
 msgstr "Run Times"
 
-#: ../../catalysis/reproduction.rst:173
+#: ../../catalysis/reproduction.rst:175
 msgid ""
 "各ジョブは :numref:`tab-cat-time` "
 "のMPIプロセス数で、ほかのジョブと並行して実行しました。並行して動かした他のジョブの負荷も時間に含まれます。"
@@ -576,124 +580,124 @@ msgstr ""
 "in parallel with other Jobs, so the times are affected by the load from "
 "the other Jobs running at the same time."
 
-#: ../../catalysis/reproduction.rst:175
+#: ../../catalysis/reproduction.rst:177
 msgid "EC2での計算時間。スラブとフォノンは2〜4件を同時に実行。"
 msgstr "Run times on EC2. Two to four slab and phonon Jobs ran at the same time."
 
-#: ../../catalysis/reproduction.rst:181
+#: ../../catalysis/reproduction.rst:183
 msgid "ジョブ"
 msgstr "Job"
 
-#: ../../catalysis/reproduction.rst:182
+#: ../../catalysis/reproduction.rst:184
 msgid "MPI"
 msgstr "MPI"
 
-#: ../../catalysis/reproduction.rst:183
+#: ../../catalysis/reproduction.rst:185
 msgid "時間"
 msgstr "Time"
 
-#: ../../catalysis/reproduction.rst:184
+#: ../../catalysis/reproduction.rst:186
 msgid "バルク、H₂の構造最適化"
 msgstr "Bulk and H₂ geometry optimization"
 
-#: ../../catalysis/reproduction.rst:185 ../../catalysis/reproduction.rst:194
-#: ../../catalysis/reproduction.rst:203
+#: ../../catalysis/reproduction.rst:187 ../../catalysis/reproduction.rst:196
+#: ../../catalysis/reproduction.rst:205
 msgid "8"
 msgstr "8"
 
-#: ../../catalysis/reproduction.rst:186 ../../catalysis/reproduction.rst:204
+#: ../../catalysis/reproduction.rst:188 ../../catalysis/reproduction.rst:206
 msgid "各1分以内"
 msgstr "1 min or less each"
 
-#: ../../catalysis/reproduction.rst:187
+#: ../../catalysis/reproduction.rst:189
 msgid "清浄なスラブ"
 msgstr "Clean slab"
 
-#: ../../catalysis/reproduction.rst:188 ../../catalysis/reproduction.rst:191
-#: ../../catalysis/reproduction.rst:197 ../../catalysis/reproduction.rst:206
-#: ../../catalysis/reproduction.rst:209
+#: ../../catalysis/reproduction.rst:190 ../../catalysis/reproduction.rst:193
+#: ../../catalysis/reproduction.rst:199 ../../catalysis/reproduction.rst:208
+#: ../../catalysis/reproduction.rst:211
 msgid "16"
 msgstr "16"
 
-#: ../../catalysis/reproduction.rst:189
+#: ../../catalysis/reproduction.rst:191
 msgid "38〜85分（mixing_betaを変えたNiとRhは149分と106分）"
 msgstr "38–85 min (149 min and 106 min for Ni and Rh with modified mixing_beta)"
 
-#: ../../catalysis/reproduction.rst:190
+#: ../../catalysis/reproduction.rst:192
 msgid "Hを置いたスラブ"
 msgstr "Slab with H"
 
-#: ../../catalysis/reproduction.rst:192
+#: ../../catalysis/reproduction.rst:194
 msgid "27〜86分"
 msgstr "27–86 min"
 
-#: ../../catalysis/reproduction.rst:193
+#: ../../catalysis/reproduction.rst:195
 msgid "H₂のフォノン"
 msgstr "H₂ phonons"
 
-#: ../../catalysis/reproduction.rst:195
+#: ../../catalysis/reproduction.rst:197
 msgid "7分"
 msgstr "7 min"
 
-#: ../../catalysis/reproduction.rst:196
+#: ../../catalysis/reproduction.rst:198
 msgid "Hだけを動かすフォノン"
 msgstr "Phonons with only H displaced"
 
-#: ../../catalysis/reproduction.rst:198
+#: ../../catalysis/reproduction.rst:200
 msgid "21〜51分（対称性を使えなかったAgは145分、Niは8時間42分）"
 msgstr ""
 "21–51 min (Ag and Ni, which could not use symmetry, took 145 min and 8 h "
 "42 min)"
 
-#: ../../catalysis/reproduction.rst:199
+#: ../../catalysis/reproduction.rst:201
 msgid "全原子を動かすフォノン（Pt＋H(fcc)）"
 msgstr "Phonons with all atoms displaced (Pt + H(fcc))"
 
-#: ../../catalysis/reproduction.rst:200
+#: ../../catalysis/reproduction.rst:202
 msgid "48"
 msgstr "48"
 
-#: ../../catalysis/reproduction.rst:201
+#: ../../catalysis/reproduction.rst:203
 msgid "4時間49分"
 msgstr "4 h 49 min"
 
-#: ../../catalysis/reproduction.rst:202
+#: ../../catalysis/reproduction.rst:204
 msgid "RPBE のバルク、H₂"
 msgstr "RPBE bulk and H₂"
 
-#: ../../catalysis/reproduction.rst:205
+#: ../../catalysis/reproduction.rst:207
 msgid "RPBE のスラブ（Pt、Cu）"
 msgstr "RPBE slabs (Pt, Cu)"
 
-#: ../../catalysis/reproduction.rst:207
+#: ../../catalysis/reproduction.rst:209
 msgid "34〜76分"
 msgstr "34–76 min"
 
-#: ../../catalysis/reproduction.rst:208
+#: ../../catalysis/reproduction.rst:210
 msgid "RPBE のスラブ（Ni、スピン分極あり）"
 msgstr "RPBE slabs (Ni, spin-polarized)"
 
-#: ../../catalysis/reproduction.rst:210
+#: ../../catalysis/reproduction.rst:212
 msgid "67分と129分"
 msgstr "67 min and 129 min"
 
-#: ../../catalysis/reproduction.rst:211
+#: ../../catalysis/reproduction.rst:213
 msgid "RPBE のスラブ（Ni、スピン分極なし）"
 msgstr "RPBE slabs (Ni, without spin polarization)"
 
-#: ../../catalysis/reproduction.rst:212
+#: ../../catalysis/reproduction.rst:214
 msgid "32"
 msgstr "32"
 
-#: ../../catalysis/reproduction.rst:213
+#: ../../catalysis/reproduction.rst:215
 msgid "21分と43分"
 msgstr "21 min and 43 min"
 
-#: ../../catalysis/reproduction.rst:218
+#: ../../catalysis/reproduction.rst:220
 msgid "計算条件の確かめ"
 msgstr "Checks of the Calculation Conditions"
 
-#: ../../catalysis/reproduction.rst:220
+#: ../../catalysis/reproduction.rst:222
 #, python-brace-format
 msgid ""
 "記事の条件は、Pt(111)＋H(fcc) の :math:`\\Delta E_\\mathrm{H}` "
@@ -703,7 +707,7 @@ msgstr ""
 "on :math:`\\Delta E_\\mathrm{H}` for Pt(111) + H(fcc). The output of "
 "these calculations is not included in the downloads."
 
-#: ../../catalysis/reproduction.rst:222
+#: ../../catalysis/reproduction.rst:224
 #, python-brace-format
 msgid ""
 "カットオフを50〜80 Ryで変えたとき、 :math:`\\Delta E_\\mathrm{H}` の変化は0.0006 "
@@ -713,7 +717,7 @@ msgstr ""
 " by 0.0006 eV or less. The bulk lattice constants at 70 Ry and 90 Ry "
 "differed by 0.002 Å or less for all eight metals."
 
-#: ../../catalysis/reproduction.rst:223
+#: ../../catalysis/reproduction.rst:225
 #, python-brace-format
 msgid ""
 "k点を6×6×1〜12×12×1で変えたとき、8×8×1との :math:`\\Delta E_\\mathrm{H}` の差は0.003 "
@@ -722,7 +726,7 @@ msgstr ""
 "Varying the k-points from 6×6×1 to 12×12×1 changed :math:`\\Delta "
 "E_\\mathrm{H}` by 0.003 eV or less relative to 8×8×1."
 
-#: ../../catalysis/reproduction.rst:224
+#: ../../catalysis/reproduction.rst:226
 #, python-brace-format
 msgid ""
 "層の数を3、5にしたときの4層との :math:`\\Delta E_\\mathrm{H}` の差は0.004 eV以下、真空を10 Å、20 "
@@ -732,7 +736,7 @@ msgstr ""
 " eV or less relative to four layers, and using 10 Å or 20 Å of vacuum "
 "changed it by less than 0.0001 eV relative to 15 Å."
 
-#: ../../catalysis/reproduction.rst:225
+#: ../../catalysis/reproduction.rst:227
 #, python-brace-format
 msgid ""
 "片面だけにHを置くと板の上下で電位がずれます。この効果を打ち消す補正（双極子補正）を入れても、 :math:`\\Delta "
@@ -742,7 +746,7 @@ msgstr ""
 "the slab. Adding the correction that cancels this effect (the dipole "
 "correction) changed :math:`\\Delta E_\\mathrm{H}` by only 0.00004 eV."
 
-#: ../../catalysis/reproduction.rst:226
+#: ../../catalysis/reproduction.rst:228
 #, python-brace-format
 msgid ""
 "Ptの擬ポテンシャルを、内殻に近い電子も価電子として扱うものに替えても、 :math:`\\Delta E_\\mathrm{H}` "
@@ -752,11 +756,11 @@ msgstr ""
 "close to the core as valence electrons changed :math:`\\Delta "
 "E_\\mathrm{H}` by 0.0005 eV or less."
 
-#: ../../catalysis/reproduction.rst:231
+#: ../../catalysis/reproduction.rst:233
 msgid "解析スクリプト"
 msgstr "Analysis Script"
 
-#: ../../catalysis/reproduction.rst:233
+#: ../../catalysis/reproduction.rst:235
 msgid ""
 "Quloudで計算した場合は、各ジョブの詳細画面の「ファイル」で「出力ファイル」に切り替え、「一括ダウンロード」でZIPを取得します。 "
 "ZIP（または展開したフォルダ）を1つのフォルダ（例： ``downloads`` "
@@ -768,11 +772,11 @@ msgstr ""
 "folder (such as ``downloads``) and run the script as follows. You can "
 "choose any ZIP and Job names."
 
-#: ../../catalysis/reproduction.rst:236
+#: ../../catalysis/reproduction.rst:238
 msgid "python3 her_analysis.py downloads her_results"
 msgstr "python3 her_analysis.py downloads her_results"
 
-#: ../../catalysis/reproduction.rst:240
+#: ../../catalysis/reproduction.rst:242
 msgid ""
 "スクリプトはPython 3、NumPy、Matplotlibで動作します。2つ目の引数の出力先のフォルダ（例： ``her_results`` "
 "）に、次のファイルを書きます。"
@@ -781,23 +785,23 @@ msgstr ""
 "following files to the output folder given as the second argument "
 "(``her_results`` in the example)."
 
-#: ../../catalysis/reproduction.rst:242
+#: ../../catalysis/reproduction.rst:244
 msgid "解析スクリプトの出力"
 msgstr "Output of the analysis script"
 
-#: ../../catalysis/reproduction.rst:248
+#: ../../catalysis/reproduction.rst:250
 msgid "ファイル"
 msgstr "File"
 
-#: ../../catalysis/reproduction.rst:249
+#: ../../catalysis/reproduction.rst:251
 msgid "内容"
 msgstr "Contents"
 
-#: ../../catalysis/reproduction.rst:250
+#: ../../catalysis/reproduction.rst:252
 msgid "``delta_e_h.csv``"
 msgstr "``delta_e_h.csv``"
 
-#: ../../catalysis/reproduction.rst:251
+#: ../../catalysis/reproduction.rst:253
 #, python-brace-format
 msgid ""
 "Hを置いたスラブごとの金属、緩和後のサイト、 :math:`\\Delta E_\\mathrm{H}` （eV）。 :numref:`fig-"
@@ -806,11 +810,11 @@ msgstr ""
 "Metal, site after relaxation, and :math:`\\Delta E_\\mathrm{H}` (eV) for "
 "each slab with H. Values for :numref:`fig-her-de`"
 
-#: ../../catalysis/reproduction.rst:252
+#: ../../catalysis/reproduction.rst:254
 msgid "``delta_g_h.csv``"
 msgstr "``delta_g_h.csv``"
 
-#: ../../catalysis/reproduction.rst:253
+#: ../../catalysis/reproduction.rst:255
 #, python-brace-format
 msgid ""
 "フォノンのジョブごとのHの振動数、 :math:`\\Delta E_\\mathrm{H}` 、 :math:`\\Delta "
@@ -824,48 +828,48 @@ msgstr ""
 "calculations with only H displaced and ``all`` for calculations with all "
 "atoms displaced. Values for :numref:`tab-her-dg`"
 
-#: ../../catalysis/reproduction.rst:254
+#: ../../catalysis/reproduction.rst:256
 msgid "``lattice_constants.csv``"
 msgstr "``lattice_constants.csv``"
 
-#: ../../catalysis/reproduction.rst:255
+#: ../../catalysis/reproduction.rst:257
 msgid "バルクの格子定数と、比較に使った実験値と全電子法のPBEの値（ :numref:`tab-her-lattice` ）"
 msgstr ""
 "Bulk lattice constants, with the experimental value and the all-electron "
 "PBE value used for comparison (:numref:`tab-her-lattice`)"
 
-#: ../../catalysis/reproduction.rst:256
+#: ../../catalysis/reproduction.rst:258
 msgid "``delta_e_h_sites.png``"
 msgstr "``delta_e_h_sites.png``"
 
-#: ../../catalysis/reproduction.rst:257
+#: ../../catalysis/reproduction.rst:259
 msgid ":numref:`fig-her-de`"
 msgstr ":numref:`fig-her-de`"
 
-#: ../../catalysis/reproduction.rst:258
+#: ../../catalysis/reproduction.rst:260
 msgid "``pt111_sites.png``"
 msgstr "``pt111_sites.png``"
 
-#: ../../catalysis/reproduction.rst:259
+#: ../../catalysis/reproduction.rst:261
 msgid ":numref:`fig-her-sites`"
 msgstr ":numref:`fig-her-sites`"
 
-#: ../../catalysis/reproduction.rst:260
+#: ../../catalysis/reproduction.rst:262
 msgid "``volcano.png``"
 msgstr "``volcano.png``"
 
-#: ../../catalysis/reproduction.rst:261
+#: ../../catalysis/reproduction.rst:263
 msgid ":numref:`fig-her-volcano` 。交換電流と論文の計算値は、スクリプトに書き写した Nørskov らの Table I の値"
 msgstr ""
 ":numref:`fig-her-volcano`. The exchange currents and the paper's "
 "calculated values are those of Table I of Nørskov et al., transcribed "
 "into the script"
 
-#: ../../catalysis/reproduction.rst:262
+#: ../../catalysis/reproduction.rst:264
 msgid "``functional_comparison.csv``"
 msgstr "``functional_comparison.csv``"
 
-#: ../../catalysis/reproduction.rst:263
+#: ../../catalysis/reproduction.rst:265
 #, python-brace-format
 msgid ""
 "RPBE の出力があるときだけ書きます。金属ごとの格子定数と fcc の :math:`\\Delta E_\\mathrm{H}` "
@@ -877,7 +881,7 @@ msgstr ""
 " RPBE, and Nørskov et al. (:numref:`tab-her-rpbe`). The Ni value without "
 "spin polarization is in the ``delta_e_h_rpbe_nospin_eV`` column"
 
-#: ../../catalysis/reproduction.rst:265
+#: ../../catalysis/reproduction.rst:267
 msgid "スクリプトは、ファイル名ではなく出力の中身でジョブを見分けます。 格子を緩和した1原子の金属がバルク、金属を含まないものがH₂、それ以外がスラブです。吸着サイトは、緩和後のHの直下に、許容距離内で金属原子があるかを調べ、その原子が属する層から判定します。該当する原子がなければ、スクリプトは ``bridge`` と分類します。 ``QuloudJob.dyn1`` があればフォノンのジョブとして扱い、金属どうしの力の定数がすべて0ならHだけを動かした計算と判定します。 SCFが収束していないジョブ、構造最適化が収束していないジョブ、同じ金属の清浄なスラブが2件あるときは、理由を表示して止まります。 バルクの格子定数の最適化が数値の精度の限界で止まった場合（Quantum ESPRESSOが ``bfgs failed`` を出す）は、最後の圧力が1 kbar以下なら読み込みます。記事のNiとIrのバルクがこれに当たり、最後の圧力は0.55 kbarと0.19 kbarでした。"
 msgstr "The script identifies Jobs by the contents of their output, not by file name. A one-atom metal with a relaxed lattice is a bulk Job, a Job without metal is H₂, and any other Job is a slab. The script determines the adsorption site from the layer of a metal atom directly below the relaxed H, within a lateral distance tolerance. If no atom meets the criterion, the script classifies the site as ``bridge``. A Job with ``QuloudJob.dyn1`` is treated as a phonon Job, and if all force constants between metal atoms are 0, it is identified as a calculation with only H displaced. The script prints the reason and stops if it finds a Job whose SCF has not converged, a Job whose geometry optimization has not converged, or two clean slabs of the same metal. If the optimization of a bulk lattice constant stopped at the limit of numerical precision (Quantum ESPRESSO prints ``bfgs failed``), the script still reads the result as long as the last pressure is 1 kbar or less. The Ni and Ir bulk Jobs in the article fall into this case, with last pressures of 0.55 kbar and 0.19 kbar."
 
