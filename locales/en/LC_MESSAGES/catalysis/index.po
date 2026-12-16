@@ -25,16 +25,8 @@ msgid "金属表面の水素と触媒"
 msgstr "Hydrogen on Metal Surfaces and Catalysis"
 
 #: ../../catalysis/index.rst:5
-msgid ""
-"水を電気分解して水素を作るとき、電極の金属によって反応の進みやすさが大きく変わります。 8種の金属の (111) "
-"面に水素原子を1個置いて第一原理計算で吸着の強さを求め、測定された交換電流密度と並べて、触媒としての働きとの関係を調べます。"
-msgstr ""
-"When hydrogen is produced by electrolyzing water, how readily the "
-"reaction proceeds depends strongly on the electrode metal. We place one "
-"hydrogen atom on the (111) surface of each of eight metals, calculate the"
-" adsorption strength from first principles, and compare it with measured "
-"exchange current densities to examine how adsorption relates to catalytic"
-" activity."
+msgid "水を電気分解して水素を作るとき、電極の金属によって反応の進みやすさが大きく変わります。 8種の金属の (111) 面に水素原子を1個置くモデルで、吸着の強さを第一原理計算で求めます。計算した吸着の強さと、実験で報告された交換電流密度を比較し、水素吸着と触媒活性の関係を調べます。"
+msgstr "When hydrogen is produced by electrolyzing water, how readily the reaction proceeds depends strongly on the electrode metal. We use first-principles calculations to find how strongly a hydrogen atom binds to the (111) surface of each of eight metals. We then compare the calculated adsorption strengths with experimentally reported exchange current densities to examine the relationship between hydrogen adsorption and catalytic activity."
 
 #: ../../catalysis/index.rst:10
 msgid ":doc:`hydrogen_evolution`"

@@ -41,21 +41,8 @@ msgstr ""
 "on to H? Or does it become unable to let go of the H it has caught?"
 
 #: ../../catalysis/hydrogen_evolution.rst:10
-msgid ""
-"この記事では、Pt、Pd、Ni、Rh、Ir、Cu、Au、Ag の8種の金属で、原子が最も密に並んだ (111) 面に H "
-"を1個置き、吸着の強さを第一原理計算で求めます。 "
-"振動の計算から零点振動の補正を求め、エントロピーの補正と合わせて、吸着エネルギーを吸着自由エネルギーに直します。 最後に、その値を Nørskov"
-" ら [11]_ が集めた交換電流密度の測定値と並べ、吸着の強さと触媒としての働きの関係を確かめます。"
-msgstr ""
-"In this article, we place one H atom on the (111) surface of each of "
-"eight metals (Pt, Pd, Ni, Rh, Ir, Cu, Au, and Ag) and calculate the "
-"adsorption strength from first principles. The (111) surface is the plane"
-" in which the atoms are most densely packed. We obtain the zero-point "
-"vibration correction from vibrational calculations and, together with the"
-" entropy correction, convert the adsorption energy into the adsorption "
-"free energy. Finally, we compare these values with the measured exchange "
-"current densities collected by Nørskov et al. [11]_ to examine how the "
-"adsorption strength relates to catalytic activity."
+msgid "この記事では、Pt、Pd、Ni、Rh、Ir、Cu、Au、Ag の8種の金属について、最密面である (111) 面の2×2表面セルに H を1個置き（被覆率1/4）、吸着の強さを第一原理計算で求めます。 振動の計算から零点振動の補正を求め、エントロピーの補正と合わせて、吸着エネルギーを吸着自由エネルギーに直します。 最後に、その値を Nørskov ら [11]_ が集めた交換電流密度の測定値と並べ、吸着の強さと触媒としての働きの関係を確かめます。"
+msgstr "In this article, we place one H atom in a 2×2 surface cell on the close-packed (111) surface of each of eight metals (Pt, Pd, Ni, Rh, Ir, Cu, Au, and Ag), giving a coverage of 1/4. We calculate the adsorption strength from first principles. We obtain the zero-point vibration correction from vibrational calculations and, together with the entropy correction, convert the adsorption energy into the adsorption free energy. Finally, we compare these values with the measured exchange current densities collected by Nørskov et al. [11]_ to examine how the adsorption strength relates to catalytic activity."
 
 #: ../../catalysis/hydrogen_evolution.rst:17
 msgid "表面のモデルと計算条件"
@@ -1039,15 +1026,8 @@ msgstr ""
 "different positions in the two plots."
 
 #: ../../catalysis/hydrogen_evolution.rst:296
-msgid ""
-"同じ金属でも、測定によって :math:`i_0` が1桁以上違うことがあります。Ag の "
-":math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` は、(111) 単結晶で −5.0、多結晶で "
-"−7.85 です。"
-msgstr ""
-"Even for the same metal, :math:`i_0` can differ by more than an order of "
-"magnitude between measurements. For Ag, "
-":math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` is −5.0 for the (111) "
-"single crystal and −7.85 for the polycrystal."
+msgid "同じ金属でも、測定によって :math:`i_0` が1桁以上違うことがあります。Nørskov ら [11]_ の Table I では、Ag の :math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` は (111) 単結晶で −5.0、多結晶で −7.85 です。両者は別々の文献から集められた値で、−5.0 の出典は初期のプロトン放電（Volmer 段階）をパルス法で調べています。この差を結晶面だけの効果とはみなせません。"
+msgstr "Even for the same metal, :math:`i_0` can differ by more than an order of magnitude between measurements. Table I of Nørskov et al. [11]_ lists :math:`\\log_{10}(i_0/\\mathrm{A\\,cm^{-2}})` values of −5.0 for Ag(111) and −7.85 for polycrystalline Ag. The values come from different studies, and the source of the −5.0 entry used a pulse method to study the initial proton discharge (the Volmer step). The difference therefore cannot be attributed to the crystal surface alone."
 
 #: ../../catalysis/hydrogen_evolution.rst:298
 #, python-brace-format
